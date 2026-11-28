@@ -78,12 +78,23 @@ code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9e
 .cs-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .cs-table tr:hover td{background:var(--bg)}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.8rem;text-align:center}
+.fc-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.fc-grid{grid-template-columns:1fr 1fr}}
+.fc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:70px}
+.fc-front{font-weight:700;direction:ltr;text-align:left}
+.fc-back{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.fc.flipped{background:var(--accent-soft);border-color:var(--accent)}
+.fc.flipped .fc-back{display:block}
+.lesson-body h3{margin-top:16px}
+.lesson-body h4{margin:12px 0 4px;font-size:.98rem}
+.lesson-body table{margin:8px 0}
 .cat-tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.72rem;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <footer>MATLAB &amp; Symbolic Math Hub — Mechanics 37 &middot; <a href="index.html" style="color:var(--muted)">صفحة الدفعة</a></footer>
+<script src="module1.js"></script>
 <script>
 /* =========================================================
    DATA — content is filled lecture by lecture.
@@ -127,6 +138,16 @@ var MODULES = [
 var CHEATSHEET = [
  {m:1, cmd:"*",        ex:"A * B",        ar:"الضرب الجبري للمصفوفات (أبعاد داخلية متوافقة)"},
  {m:1, cmd:".* ./ .^", ex:"A .* B",       ar:"عمليات عنصرية: كل عنصر مع العنصر المقابلو، والأبعاد لازم تتطابق"},
+ {m:1, cmd:"zeros / ones", ex:"zeros(2,3)",  ar:"توليد مصفوفة أصفار أو آحاد بالأبعاد المطلوبة"},
+ {m:1, cmd:"rand",     ex:"rand(2,3)",     ar:"توليد مصفوفة أرقام عشوائية بين 0 و 1"},
+ {m:1, cmd:"linspace", ex:"linspace(0,1,5)",ar:"متجه من نقاط متساوية المسافات بين قيمتين بعدد محدد"},
+ {m:1, cmd:":",        ex:"2:-0.5:-1",     ar:"معامل النقطتين: توليد متسلسلة بداية:خطوة:نهاية"},
+ {m:1, cmd:";",        ex:"[1 2; 3 4]",    ar:"الفاصلة المنقوطة تفصل الصفوف داخل المصفوفة (وتكتم الإخراج بعد الأمر)"},
+ {m:1, cmd:"'",        ex:"x'",            ar:"المنقول (Transpose): قلب الصفوف لأعمدة"},
+ {m:1, cmd:"A(k)",     ex:"A(3)",          ar:"الفهرسة الخطية: الوصول للعناصر بترتيبها عموداً عموداً"},
+ {m:1, cmd:"diary",    ex:"diary file.txt",ar:"حفظ سجل أوامر الجلسة كلها في ملف نصي"},
+ {m:1, cmd:"help",     ex:"help plot",     ar:"عرض توثيق دالة تعرف اسمها"},
+ {m:1, cmd:"lookfor",  ex:"lookfor inverse",ar:"البحث عن دوال بكلمة مفتاحية لما ما تعرف الاسم"},
  {m:2, cmd:"format",   ex:"format short g",ar:"بتغير صيغة عرض الأرقام في نافذة الأوامر (ما بتغير القيمة المخزنة)"},
  {m:2, cmd:"fix",      ex:"fix(3.7) → 3",  ar:"تقريب تجاه الصفر (بيقص الجزء العشري)"},
  {m:2, cmd:"floor",    ex:"floor(3.7) → 3",ar:"تقريب لأقرب عدد صحيح أصغر أو يساوي"},
@@ -158,6 +179,8 @@ var CHEATSHEET = [
  {m:7, cmd:"Scope",    ex:"Scope block",   ar:"لبنة عرض الإشارة مع الزمن (زي الشاشة)"}
 ];
 
+if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
+
 var CATS = {syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
 var EXAM_MINUTES = 60;
 /* ---------- progress (localStorage) ---------- */
@@ -169,7 +192,7 @@ function prog(){ var p = loadProg(); p.read = p.read || {}; p.practice = p.pract
 function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
 function qCount(m){ return m.questions.length; }
-function lessonReady(m){ return m.lesson.length > 0; }
+function lessonReady(m){ return (m.lesson && m.lesson.length > 0) || !!m.lessonHtml; }
 function modulePct(m, p){
   var parts = 0, done = 0;
   parts++; if (p.read[m.id]) done++;
@@ -245,7 +268,8 @@ function moduleView(m){
   var readBadge = p.read[m.id] ? '<span class="badge ready">Lesson read ✓</span>' : '';
   var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">Best exam: ' + p.examBest[m.id] + '%</span>' : '';
   var lessonHtml;
-  if (lessonReady(m)){
+  if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body">' + m.lessonHtml + '</div>'; }
+  else if (lessonReady(m)){
     lessonHtml = m.lesson.map(function(b){
       if (b.t === 'h') return '<h3>' + esc(b.x) + '</h3>';
       if (b.t === 'p') return '<p>' + esc(b.x) + '</p>';
@@ -269,7 +293,19 @@ function moduleView(m){
                : '<span class="note">Quizzes unlock when the question bank is filled (50 questions per module).</span>') +
     '</div></section>' +
     '<section><h2>Lesson</h2>' + lessonHtml +
-    (lessonReady(m) ? markReadHtml(m) : '') + '</section>';
+    (lessonReady(m) ? markReadHtml(m) : '') + '</section>' + flashcardsHtml(m);
+}
+function flashcardsHtml(m){
+  if (!m.flashcards || !m.flashcards.length) return '';
+  var cards = m.flashcards.map(function(fc, i){
+    return '<div class="fc" data-i="' + i + '"><div class="fc-front">' + esc(fc.front) + '</div><div class="fc-back ar">' + esc(fc.back) + '</div></div>';
+  }).join('');
+  return '<section><h2>Flashcards (' + m.flashcards.length + ')</h2><p class="note">Tap a card to flip it.</p><div class="fc-grid">' + cards + '</div></section>';
+}
+function bindFlashcards(){
+  document.querySelectorAll('.fc').forEach(function(el){
+    el.addEventListener('click', function(){ el.classList.toggle('flipped'); });
+  });
 }
 function markReadHtml(m){
   var p = prog();
@@ -483,7 +519,7 @@ function route(){
   var app = document.getElementById('app');
   if (parts[0] === 'm' && parts[1]){
     var m = modById(parseInt(parts[1], 10));
-    if (m){ app.innerHTML = moduleView(m); bindDropdown(); bindArToggles(); bindMarkRead(m); window.scrollTo(0,0); return; }
+    if (m){ app.innerHTML = moduleView(m); bindDropdown(); bindArToggles(); bindMarkRead(m); bindFlashcards(); window.scrollTo(0,0); return; }
   }
   if (parts[0] === 'quiz'){ app.innerHTML = quizCenterView(); bindDropdown(); window.scrollTo(0,0); return; }
   if (parts[0] === 'practice' && parts[1]){
