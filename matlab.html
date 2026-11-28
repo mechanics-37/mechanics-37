@@ -98,6 +98,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 .lesson-body h3{margin-top:16px}
 .lesson-body h4{margin:12px 0 4px;font-size:.98rem}
 .lesson-body table{margin:8px 0}
+.lesson-body p,.lesson-body li,.lesson-body h3,.lesson-body h4,.lesson-body h5,.lesson-body td,.lesson-body th{unicode-bidi:plaintext}
 .qstrip{position:sticky;top:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:14px;display:flex;gap:6px;overflow-x:auto}
 .qstrip button{flex:0 0 auto;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-family:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
 .qstrip button.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
@@ -227,6 +228,10 @@ function prog(){ var p = loadProg(); p.read = p.read || {}; p.practice = p.pract
 function practiceDone(p, key){ var v = p.practice[key]; return v === true || (v && v.done); }
 function practiceScore(p, key){ var v = p.practice[key]; return (v && v.score != null) ? v : null; }
 
+/* wrap raw tables in lesson HTML so wide tables scroll sideways instead of clipping */
+function wrapTables(h){
+  return h.replace(/<table\b[^>]*>/g, function(m){ return '<div class="cs-wrap">' + m; }).replace(/<\/table>/g, '</table></div>');
+}
 function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
 function qCount(m){ return m.questions.length; }
@@ -355,7 +360,7 @@ function moduleView(m){
   var attempt = p.examAttempt[m.id];
   var resumeNote = (attempt && Date.now() < attempt.endsAt) ? '<p style="margin-top:8px"><a href="#/exam/' + m.id + '">▶ Resume your in-progress exam</a></p>' : '';
   var lessonHtml;
-  if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + m.lessonHtml + '</div>'; }
+  if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + wrapTables(m.lessonHtml) + '</div>'; }
   else if (lessonReady(m)){
     lessonHtml = m.lesson.map(function(b){
       if (b.t === 'h') return '<h3>' + esc(b.x) + '</h3>';
