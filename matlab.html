@@ -95,6 +95,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 <div class="wrap" id="app"></div>
 <footer>MATLAB &amp; Symbolic Math Hub — Mechanics 37 &middot; <a href="index.html" style="color:var(--muted)">صفحة الدفعة</a></footer>
 <script src="module1.js"></script>
+<script src="module2.js"></script>
 <script>
 /* =========================================================
    DATA — content is filled lecture by lecture.
@@ -151,6 +152,28 @@ var CHEATSHEET = [
  {m:2, cmd:"format",   ex:"format short g",ar:"بتغير صيغة عرض الأرقام في نافذة الأوامر (ما بتغير القيمة المخزنة)"},
  {m:2, cmd:"fix",      ex:"fix(3.7) → 3",  ar:"تقريب تجاه الصفر (بيقص الجزء العشري)"},
  {m:2, cmd:"floor",    ex:"floor(3.7) → 3",ar:"تقريب لأقرب عدد صحيح أصغر أو يساوي"},
+ {m:2, cmd:"ceil / round", ex:"ceil(2.1) → 3", ar:"ceil تقرب لفوق دايماً، round لأقرب عدد صحيح"},
+ {m:2, cmd:"rem",      ex:"rem(25,4) → 1", ar:"باقي قسمة x على y"},
+ {m:2, cmd:"sign",     ex:"sign(-7) → -1", ar:"إشارة الرقم: 1 أو -1 أو 0"},
+ {m:2, cmd:"log / log10 / exp", ex:"log(10)", ar:"log لوغاريتم طبيعي، log10 أساس 10، exp الأس الطبيعي e^x"},
+ {m:2, cmd:"sin cos",  ex:"sin(pi/2) → 1",  ar:"الدوال المثلثية بتشتغل بالراديان افتراضياً"},
+ {m:2, cmd:"atan2",    ex:"atan2(4,3)",     ar:"الظل العكسي بأربعة أرباع، بالراديان"},
+ {m:2, cmd:"abs",      ex:"abs(3+4i) → 5",  ar:"القيمة المطلقة أو مقدار العدد المركب"},
+ {m:2, cmd:"angle",    ex:"angle(3+4i)",    ar:"زاوية العدد المركب بالراديان"},
+ {m:2, cmd:"conj",     ex:"conj(3+4i)",     ar:"المرافق المركب: بيقلب إشارة الجزء التخيلي"},
+ {m:2, cmd:"real / imag", ex:"imag(3+4i) → 4", ar:"استخراج الجزء الحقيقي أو التخيلي من عدد مركب"},
+ {m:2, cmd:"eps",      ex:"eps",            ar:"دقة الفاصلة الطافية: أصغر فرق بين 1 والعدد اللي بعدو (≈2.22e-16)"},
+ {m:2, cmd:"NaN / inf", ex:"0/0 → NaN",     ar:"NaN مش رقم (0/0)، inf مالانهاية (1/0)"},
+ {m:2, cmd:"clock",    ex:"clock",          ar:"متجه فيه التاريخ والوقت الحالي [سنة شهر يوم ساعة دقيقة ثانية]"},
+ {m:2, cmd:"length",   ex:"length([5 9 2]) → 3", ar:"أكبر بُعد في المصفوفة (عدد العناصر في متجه)"},
+ {m:2, cmd:"size",     ex:"size(A) → [2 3]", ar:"أبعاد المصفوفة [صفوف أعمدة]"},
+ {m:2, cmd:"reshape",  ex:"reshape(A,3,2)", ar:"إعادة تشكيل المصفوفة عموداً عموداً لأبعاد جديدة"},
+ {m:2, cmd:"mean / median / std", ex:"mean([3 7 2])", ar:"المتوسط، الوسيط، والانحراف المعياري للمتجه"},
+ {m:2, cmd:"max",      ex:"[v,i]=max(A)",   ar:"أكبر قيمة، ومع مخرجين بيرجع القيمة وموقعها"},
+ {m:2, cmd:"sort",     ex:"sort([3 1 2])",  ar:"ترتيب العناصر تصاعدياً"},
+ {m:2, cmd:"det",      ex:"det(A)",         ar:"محدد المصفوفة المربعة"},
+ {m:2, cmd:"dot / cross", ex:"dot(a,b)",    ar:"الضرب القياسي (ناتج رقم) والاتجاهي لمتجهين (ناتج متجه 3D)"},
+ {m:2, cmd:"poly",     ex:"poly([1 2])",    ar:"عكس roots: إيجاد معاملات كثيرة الحدود من جذورها"},
  {m:2, cmd:"polyval",  ex:"polyval(p,2)",  ar:"حساب قيمة كثير حدود عند نقطة معينة"},
  {m:2, cmd:"roots",    ex:"roots([1 -3 2])",ar:"إيجاد جذور كثير الحدود من معاملاتو"},
  {m:2, cmd:"conv",     ex:"conv(p,q)",     ar:"ضرب كثيري حدود عن طريق الالتفاف المعاملات"},
@@ -179,6 +202,7 @@ var CHEATSHEET = [
  {m:7, cmd:"Scope",    ex:"Scope block",   ar:"لبنة عرض الإشارة مع الزمن (زي الشاشة)"}
 ];
 
+if (typeof HUB_MODULE_2 !== 'undefined'){ MODULES[1].lessonHtml = HUB_MODULE_2.lessonHtml; MODULES[1].questions = HUB_MODULE_2.questions; MODULES[1].flashcards = HUB_MODULE_2.flashcards; }
 if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
 
 var CATS = {syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
