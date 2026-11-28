@@ -1,6 +1,660 @@
-/* Module 2 content v2 - parsed from the replacement lecture file Mohamed sent (Nov 28, 2026) */
+/* Module 2 content - authored from Mohamed's lecture2.ppt slides (Nov 28, 2026) */
 var HUB_MODULE_2 = {
-  lessonHtml: "<h3>1. Overview & Learning Objectives (مقدمة وأهداف التعلم)</h3>\n<p>مرحباً بك في <strong>الوحدة الثانية (Module 2: Built-in Functions & Polynomial Mechanics)</strong>. تهدف هذه المحاضرة إلى توسيع مهاراتك في ماتلاب من مجرد إجراء العمليات الحسابية البسيطة للمصفوفات إلى استخدام <strong>الدوال الجاهزة (Built-in Functions)</strong>، والتحكم في <strong>صيغ عرض الأعداد (Display Formats)</strong>، والتعامل مع <strong>المتغيرات المسبقة بالنظام (Predefined Variables)</strong>، بالإضافة إلى الاحتراف في معالجة <strong>كثيرات الحدود (Polynomials)</strong> رياضياً وبرمجياً.</p>\n<p>بنهاية هذه الوحدة، ستكون قادراً على:</p>\n<p>1. <strong>التحكم في طريقة عرض النتائج الرقمية</strong> على شاشة الأوامر باستخدام صيغ <code>format</code> المتعددة.</p>\n<p>2. <strong>استخدام الدوال الرياضية والمثلثية ودوال التقريب</strong> وفهم الفروق الدقيقة بينها (خاصة عند التعامل مع الأعداد السالبة).</p>\n<p>3. <strong>التعامل مع الأعداد المركبة (Complex Numbers)</strong> وحساب قيمها المطلقة وزوايا الطور والأجزاء الحقيقية والتخيلية.</p>\n<p>4. <strong>التعرف على المتغيرات الثابتة في النظام</strong> مثل <code>eps</code> و <code>NaN</code> و <code>inf</code> و <code>clock</code>.</p>\n<p>5. <strong>استدعاء دوال المصفوفات الإحصائية والهندسية</strong> مثل <code>reshape</code> و <code>diag</code> و <code>dot</code> و <code>cross</code> و <code>max</code> و <code>min</code> و <code>std</code>.</p>\n<p>6. <strong>تمثيل كثيرات الحدود كمتجهات</strong> وفهم أهمية وضع الصفر للحدود المفقودة.</p>\n<p>7. <strong>إجراء عمليات كثيرات الحدود:</strong> التعويض العددي (<code>polyval</code>)، إيجاد الجذور (<code>roots</code>)، الضرب (<code>conv</code>)، والقسمة مع استخراج الباقي (<code>deconv</code>).</p>\n<h3>2. Comprehensive Arabic Explanation (الشرح التفصيلي للمحاضرة بالعربية)</h3>\n<h3>2.1 صيغ عرض البيانات (Numeric Display Formats)</h3>\n<p>في ماتلاب، تجرى جميع الحسابات الرقمية داخلياً بدقة مزدوجة (Double Precision floating-point arithmetic). ولكن طريقة إظهار الأرقام للمستخدم في نافذة الأوامر (Command Window) تختلف حسب أمر العرض المستخدم <code>format</code>:</p>\n<ul><li><strong><code>format short</code> (الافتراضي):</strong> يعرض الرقم بنظام النقطة الثابتة مع <strong>4 أرقام عشرية</strong>.</li><li>مثال: <code>351/7</code></li></ul>\n<p>→ <code>50.1429</code> [2].</p>\n<ul><li><strong><code>format long</code>:</strong> يعرض الرقم بنظام النقطة الثابتة مع <strong>14 رقم عشري</strong>.</li><li>مثال: <code>351/7</code></li></ul>\n<p>→ <code>50.14285714285715</code> [2].</p>\n<ul><li><strong><code>format short e</code>:</strong> يعرض الرقم بالصيغة العلمية (Scientific Notation / Exponential) مع <strong>4 أرقام عشرية</strong>.</li><li>مثال: <code>351/7</code></li></ul>\n<p>→ <code>5.0143e+001</code> [2].</p>\n<ul><li><strong><code>format long e</code>:</strong> يعرض الرقم بالصيغة العلمية مع <strong>15 رقم عشري</strong>.</li><li>مثال: <code>351/7</code></li></ul>\n<p>→ <code>5.014285714285715e+001</code> [2].</p>\n<ul><li><strong><code>format short g</code>:</strong> يختار ماتلاب أفضل صيغة لعرض الرقم (إما نقطة ثابتة أو صيغة علمية) بأفضل 5 أرقام معبرة.</li><li>مثال: <code>351/7</code></li></ul>\n<p>→ <code>50.143</code> [2].</p>\n<h3>2.2 الدوال الرياضية ودوال التقريب (Elementary Math & Round-off Functions)</h3>\n<h4>أولاً: الدوال الرياضية العامة</h4>\n<ul><li><strong><code>abs(x)</code>:</strong> تحسب القيمة المطلقة للمدخل x أو مقدار العدد المركب |z|.</li><li><strong><code>sqrt(x)</code>:</strong> تحسب الجذر التربيعي √(x).</li><li><strong><code>exp(x)</code>:</strong> تحسب الدالة الأسية الطبيعية e^x (حيث e ≈ 2.718282) [4].</li><li><strong><code>log(x)</code>:</strong> تحسب اللوجاريتم الطبيعي ln(x) للأساس e [4].</li><li><strong><code>log10(x)</code>:</strong> تحسب اللوجاريتم المعتاد log_{10}(x) للأساس 10 [4].</li><li><strong><code>rem(x, y)</code>:</strong> دالة باقي القسمة (Modulus Function) وتعود بباقي قسمة x على y.</li><li>مثال: <code>rem(25, 4)</code> يعود بـ <code>1</code> لأن 25 = (6 × 4) + 1 [4].</li><li>مثال: <code>rem(100, 21)</code> يعود بـ <code>16</code> [4].</li></ul>\n<h4>ثانياً: دوال التقريب (Round-off Functions) - فروق جوهرية</h4>\n<p>تُعتبر دوال التقريب من موضع الأسئلة الأساسية في الامتحانات:</p>\n<ul><li><strong><code>round(x)</code>:</strong> تقرب الرقم لأقرب عدد صحيح.</li><li>مثال: <code>round(20/6)</code></li></ul>\n<p>→ <code>round(3.333)</code></p>\n<p>→ <code>3</code> [6].</p>\n<ul><li><strong><code>fix(x)</code>:</strong> تقطع الكسر وتقرب الرقم باتجاه الصفر (Truncate toward zero).</li><li>مثال: <code>fix(13/6)</code></li></ul>\n<p>→ <code>fix(2.166)</code></p>\n<p>→ <code>2</code> [6].</p>\n<ul><li>مثال مع الأعداد السالبة: <code>fix(-2.9)</code></li></ul>\n<p>→ <code>-2</code>.</p>\n<ul><li><strong><code>floor(x)</code>:</strong> تقرب الرقم باتجاه السالم إنفينيتي (Toward -∞) / أقرب عدد صحيح أصغر منه.</li><li>مثال: <code>floor(-10/4)</code></li></ul>\n<p>→ <code>floor(-2.5)</code></p>\n<p>→ <code>-3</code> [6].</p>\n<ul><li><strong><code>ceil(x)</code>:</strong> تقرب الرقم باتجاه الموجب إنفينيتي (Toward +∞) / أقرب عدد صحيح أكبر منه.</li><li>مثال: <code>ceil(13/5)</code></li></ul>\n<p>→ <code>ceil(2.6)</code></p>\n<p>→ <code>3</code> [6].</p>\n<ul><li><strong><code>sign(x)</code>:</strong> دالة الإشارة؛ تعود بـ <code>1</code> إذا كان الرقم موجباً، و <code>0</code> إذا كان صفراً، و <code>-1</code> إذا كان سالباً [6].</li></ul>\n<h3>2.3 الدوال المثلثية والأعداد المركبة (Trigonometric & Complex Functions)</h3>\n<h4>الدوال المثلثية والشعبية</h4>\n<p>*ملاحظة هامة:* جميع الدوال المثلثية القياسية في ماتلاب تقبل المدخلات بـ <strong>التقدير الدائري (Radians)</strong> وليس بالدرجات.</p>\n<ul><li><strong><code>sin(x)</code> / <code>cos(x)</code> / <code>tan(x)</code>:</strong> الجيب، جيب التمام، والظلال [5].</li><li><strong><code>asin(x)</code> / <code>acos(x)</code> / <code>atan(x)</code>:</strong> معكوس الدوال المثلثية؛ وتعود بالزاوية بالتقدير الدائري [5].</li><li><strong><code>atan2(y, x)</code>:</strong> تحسب الظل العكسي لأربعة أرباع (Four-quadrant arctangent) للنسبة y/x وتعود بالزاوية بين -π و π حسب إشارات x و y [5].</li><li><strong>الدوال الزائدية:</strong> <code>sinh(x) = (e^x - e^-x)/2</code>, <code>cosh(x) = (e^x + e^-x)/2</code>, <code>tanh(x)</code> [5].</li></ul>\n<h4>التعامل مع الأعداد المركبة (Complex Numbers)</h4>\n<p>يمثل ماتلاب الأعداد المركبة بصورة طبيعية z = a + bi (حيث i = √(-1) أو j = √(-1)):</p>\n<ul><li><strong><code>real(z)</code>:</strong> تستخرج الجزء الحقيقي a [7].</li><li><strong><code>imag(z)</code>:</strong> تستخرج الجزء التخيلي b [7].</li><li><strong><code>abs(z)</code>:</strong> تحسب القوة/المقدار |z| = √(a^2 + b^2) [7].</li><li><strong><code>angle(z)</code>:</strong> تحسب زاوية الطور (Phase angle) بالراديان باستخدام الدالة <code>atan2(imag(z), real(z))</code> وتكون قيمتها بين -π و π [7].</li><li><strong><code>conj(z)</code>:</strong> تحسب المرافق المركب (Complex Conjugate) a - bi [7].</li></ul>\n<h3>2.4 المتغيرات المسبقة بالنظام (Predefined Variables)</h3>\n<p>يحتوي ماتلاب على ثوابت ومتغيرات جاهزة محجوزة في النظام [8]:</p>\n<ul><li><strong><code>ans</code>:</strong> اسم المتغير الافتراضي الذي تُخزن فيه نتيجة آخر عملية حسابية لم تُسند لمتغير مشخص.</li><li><strong><code>pi</code>:</strong> النسبة التقريبية π ≈ 3.14159265....</li><li><strong><code>eps</code>:</strong> دقة الأرقام ذات النقطة العائمة (Floating-point relative accuracy) وهي أصلح وأصغر فرق بين الرقم 1 والرقم الذي يليه في الذاكرة (≈ 2.2204 × 10^-16).</li><li><strong><code>inf</code>:</strong> يمثل ما لا نهاية (Infinity)، وينتج مثلاً عند القسمة على الصفر <code>1/0</code>.</li><li><strong><code>NaN</code>:</strong> تعني \"ليس رقماً\" (Not a Number)، وتظهر عند إجراء عمليات غير معرفة رياضياً مثل <code>0/0</code> أو <code>inf/inf</code>.</li><li><strong><code>i</code> / <code>j</code>:</strong> وحدة العدد التخيلي √(-1).</li><li><strong><code>clock</code>:</strong> متجه صفّي من 6 عناصر يحتوي على التوقيت الحالي: <code>[year month day hour minute seconds]</code>.</li><li><strong><code>date</code>:</strong> النص الممثل لتاريخ اليوم في النظام مثل <code>'28-Nov-2026'</code>.</li></ul>\n<h3>2.5 دوال المصفوفات والإحصاء (Built-in Array Functions)</h3>\n<h4>تشكيل وأبعاد المصفوفات</h4>\n<ul><li><strong><code>length(A)</code>:</strong> تُرجع عدد عناصر المتجه <code>A</code> (أو أكبر بعد في حالة المصفوفة) [9].</li><li>مثال: <code>length([5 9 2 4])</code></li></ul>\n<p>→ <code>4</code> [9].</p>\n<ul><li><strong><code>size(A)</code>:</strong> تُرجع متجهاً صفياً <code>[m, n]</code> يعبر عن عدد الصفوف m والأعمدة n [9].</li><li>مثال: مصفوفة صفين و5 أعمدة</li></ul>\n<p>→ <code>size(A)</code> يعود بـ <code>[2 5]</code> [9].</p>\n<ul><li><strong><code>reshape(A, m, n)</code>:</strong> تعيد تشكيل عناصر المصفوفة <code>A</code> لتصبح بمقاس m × n (يتم التجميع حسب الأعمدة العمود تلو الآخر Column-wise)، بشرط أن يكون إجمالي العناصر متساوياً (m × n = r × s) [9].</li><li><strong><code>diag(v)</code>:</strong> عند إدخال متجه <code>v</code> تدمجه في القطر الرئيسي لمصفوفة مربعة جديدة مفردة العناصر [9].</li><li><strong><code>diag(A)</code>:</strong> عند إدخال مصفوفة مربعة <code>A</code> تستخرج عناصر قطرها الرئيسي كمتجه عمودي [9].</li></ul>\n<h4>الدوال الإحصائية والعمليات الاتجاهية</h4>\n<ul><li><strong><code>mean(A)</code> / <code>median(A)</code> / <code>std(A)</code>:</strong> تحسب المتوسط الحسابي، الوسيط، والانحراف المعياري لمتجه أو صفوف المصفوفة [10].</li><li><strong><code>max(A)</code> / <code>min(A)</code>:</strong> تعود بأكبر/أصغر قيمة. وفي حال طلب قيمتين <code>[d, n] = max(A)</code>، فإن <code>d</code> هو الرقم الأكبر و <code>n</code> هو موقعه (الفهرس Index) [10].</li><li><strong><code>sum(A)</code> / <code>sort(A)</code>:</strong> تحسب مجموع العناصر أو ترتبها تصاعدياً [10].</li><li><strong><code>det(A)</code>:</strong> تحسب المحدد (Determinant) للمصفوفة المربعة [10].</li><li><strong><code>dot(a, b)</code>:</strong> تحسب الضرب القياسي (Scalar / Dot Product) لمتجهين a · b.</li><li>مثال: <code>a = [5 6 7]</code>, <code>b = [4 3 2]</code></li></ul>\n<p>→ <code>dot(a,b)</code> = (5× 4)+(6× 3)+(7× 2) = 20 + 18 + 14 = 52 [10].</p>\n<ul><li><strong><code>cross(a, b)</code>:</strong> تحسب الضرب الاتجاهي (Vector / Cross Product) لمتجهين ثلاثيي الأبعاد.</li><li>مثال: <code>cross([5 6 7], [4 3 2])</code></li></ul>\n<p>→ <code>[-9 18 -9]</code> [10].</p>\n<h3>2.6 التعامل مع كثيرات الحدود (Polynomials)</h3>\n<h4>1. التمثيل كمتجهات (Vector Representation)</h4>\n<p>في ماتلاب، تُكثف كثيرات الحدود كـ <strong>متجه صفّي</strong> يحتوي على معاملات الدالة مرتبة <strong>تنازلياً حسب القوة (Descending Order)</strong> [11].</p>\n<ul><li><strong>قاعدة ذهبية:</strong> إذا كان هناك حدّ مفقود في الدالة، يجب وضع الرقم <code>0</code> في موقعه!</li><li><strong>مثال المحاضرة:</strong> لكثيرة الحدود:</li></ul>\n<p>f(s) = 5s^5 + 7s^4 + 2s^2 - 6s + 10</p>\n<p>لاحظ أن الحد s^3 مفقود، لذا يمثل المتجه في ماتلاب كالتالي [11]:</p>\n<div class=\"code\">  x = [5 7 0 2 -6 10];</div>\n<h4>2. التعويض وإيجاد الجذور</h4>\n<ul><li><strong><code>polyval(p, x)</code> (التعويض العددي):</strong> تحسب قيمة كثيرة الحدود عند القيمة x.</li><li>مثال المحاضرة: التعويض عن s = 2 في المتجه <code>x = [5 7 0 2 -6 10]</code>:</li></ul>\n<div class=\"code\">    val = polyval([5 7 0 2 -6 10], 2)   % النتيجة: 278</div>\n<ul><li><strong><code>roots(p)</code> (إيجاد الجذور):</strong> تحسب جميع أصفار/جذور كثيرة الحدود (سواء كانت حقيقية أم مركبة).</li><li>مثال المحاضرة: <code>r = roots([5 7 0 2 -6 10])</code> يُرجع 5 جذور (جذر حقيقي ووزوجين من الجذور المركبة المترافقة) [13, 14].</li></ul>\n<h4>3. ضرب وقسمة كثيرات الحدود</h4>\n<ul><li><strong><code>conv(u, v)</code> (ضرب كثيرات الحدود Polynomial Multiplication):</strong></li><li>مثال المحاضرة: لضرب x = 2s + 5 في y = s^2 + 3s + 7:</li></ul>\n<div class=\"code\">    x = [2 5];\n    y = [1 3 7];\n    z = conv(x, y)\n    % النتيجة: z = [2 11 29 35] أي الدالة: 2s^3 + 11s^2 + 29s + 35</div>\n<ul><li><strong><code>deconv(z, u)</code> (قسمة كثيرات الحدود Polynomial Division):</strong></li><li>تُرجع القسمة مخرجين: خارج القسمة (Quotient) والباقي (Remainder).</li><li>مثال المحاضرة: لقسمة z على x:</li></ul>\n<div class=\"code\">    [g, t] = deconv(z, x)\n    % الناتج: g = [1 3 7] (خارج القسمة)\n    % الناتج: t = [0 0 0 0] (باقي القسمة صفري)</div>",
-  questions: [{"cat": "output", "q": "Which command sets the MATLAB display format to fixed-point with 4 decimal digits?", "options": ["format long", "format short", "format short e", "format short g"], "answer": 1, "ar": "الأمر format short هو الوضع الافتراضي لثوابت ماتلاب ويعرض الأرقام بـ 4 أرقام عشرية."}, {"cat": "output", "q": "What will be the output of `351/7` under `format short e`?", "options": ["50.1429", "50.143", "5.0143e+001", "5.014285714285715e+001"], "answer": 2, "ar": "صيغة format short e تعرض الأرقام بالصيغة العلمية مع 4 أرقام عشرية بعد العلامة."}, {"cat": "output", "q": "Which format command automatically chooses the best display between 5-digit fixed or floating point?", "options": ["format long g", "format short g", "format short", "format bank"], "answer": 1, "ar": "الأمر format short g يختار التنسيق الأنسب (ثابت أو علمي) بحد أقصى 5 أرقام معبرة."}, {"cat": "output", "q": "What is the value of `fix(-2.9)` in MATLAB?", "options": ["-3", "-2", "2", "0"], "answer": 1, "ar": "الدالة fix تقرب الرقم باتجاه الصفر، لذلك للرقم -2.9 تقطع الكسر وتعود بـ -2."}, {"cat": "output", "q": "What is the result of `floor(-10/4)`?", "options": ["-2", "-2.5", "-3", "2"], "answer": 2, "ar": "الدالة floor تقرب دائماً باتجاه السالب إنفينيتي، وحيث أن -10/4 = -2.5 فإن العدد الصحيح الأقل منها هو -3."}, {"cat": "syntax", "q": "Which function computes the natural logarithm (base e)?", "options": ["log10(x)", "ln(x)", "log(x)", "exp(x)"], "answer": 2, "ar": "في ماتلاب، الدالة log(x) تعبر عن اللوجاريتم الطبيعي للأساس e وليس اللوجاريتم المعتاد."}, {"cat": "output", "q": "What is the value returned by `rem(25, 4)`?", "options": ["6", "1", "0.25", "4"], "answer": 1, "ar": "الدالة rem(x,y) تعود بباقي القسمة الصحيح. قسمة 25 على 4 تعطي 6 والباقي 1."}, {"cat": "output", "q": "What does `sign(-15.8)` return?", "options": ["-15", "-1", "0", "1"], "answer": 1, "ar": "دالة الإشارة sign تعود بـ -1 لأي قيمة سالبة."}, {"cat": "concept", "q": "In MATLAB, input angles for trigonometric functions like `sin(x)` must be expressed in:", "options": ["Degrees", "Gradians", "Radians", "Revolutions"], "answer": 2, "ar": "جميع الدوال المثلثية الأساسية في ماتلاب تتطلب درجات الزوايا بـ Radians."}, {"cat": "syntax", "q": "Which function computes the arctangent in the full range [-π, π] considering quadrant signs?", "options": ["atan(x)", "atan2(y, x)", "acos(x)", "asin(x)"], "answer": 1, "ar": "الدالة atan2(y, x) تأخذ إشارات البسط والمقام لتعود بالزاوية في الأرباع الأربعة بين -pi و pi."}, {"cat": "output", "q": "If z = 3 + 4i, what is the output of `abs(z)`?", "options": ["7", "12", "5", "25"], "answer": 2, "ar": "الدالة abs للعدد المركب تحسب مقداره sqrt(3^2 + 4^2) = 5."}, {"cat": "syntax", "q": "Which command extracts the imaginary component b from a complex number z = a + bi?", "options": ["real(z)", "imag(z)", "conj(z)", "angle(z)"], "answer": 1, "ar": "الدالة imag(z) تستخرج الجزء التخيلي b فقط بدون حرف i."}, {"cat": "concept", "q": "What is the conjugate of z = 5 - 2i generated by `conj(z)`?", "options": ["-5 - 2i", "5 + 2i", "-5 + 2i", "5 - 2i"], "answer": 1, "ar": "المرافق المركب conj يعكس إشارة الجزء التخيلي لتصبح 5 + 2i."}, {"cat": "concept", "q": "Which predefined system variable represents floating-point relative accuracy (≈ 2.2204 × 10^-16)?", "options": ["ans", "pi", "eps", "NaN"], "answer": 2, "ar": "المتغير eps يعبر عن دقة النظام وأصغر فرق بين الرقم 1 والرقم التالي له."}, {"cat": "output", "q": "What is the result of dividing zero by zero (`0/0`) in MATLAB?", "options": ["inf", "0", "NaN", "Error"], "answer": 2, "ar": "العمليات غير المعرفة رياضياً كـ 0/0 تنتج المتغير NaN (Not a Number)."}, {"cat": "output", "q": "What does the predefined variable `clock` return?", "options": ["Current time as a string", "Elapsed time in seconds", "6-element row vector with date and time components", "A single number representing current hour"], "answer": 2, "ar": "المتغير clock يعود بمتجه صف من 6 عناصر [السنة، الشهر، اليوم، الساعة، الدقيقة، الثواني]."}, {"cat": "output", "q": "Given a vector `A = [5 9 2 4]`, what does `length(A)` return?", "options": ["1", "4", "20", "5"], "answer": 1, "ar": "الدالة length تعود بعدد عناصر المتجه، وهنا يضم المتجه 4 عناصر."}, {"cat": "concept", "q": "Given matrix A =  [2 3 0 8 11; 6 17 5 7 1], what is `size(A)`?", "options": ["[5 2]", "[10 1]", "[2 5]", "10"], "answer": 2, "ar": "الدالة size تعود بمتجه صف [عدد الصفوف، عدد الأعمدة] وهي صفين و 5 أعمدة [2 5]."}, {"cat": "concept", "q": "If A =  [3 1 4; 9 0 7], what is `B = reshape(A, 3, 2)`?", "options": ["B = [3 1; 9 0; 4 7]", "B = [3 0; 9 4; 1 7]", "B = [3 9; 1 0; 4 7]", "Error due to dimension mismatch"], "answer": 1, "ar": "يعيد reshape تجميع العناصر حسب الأعمدة. العمود الأول يأخذ (3,9,1) والعمود الثاني (0,4,7)."}, {"cat": "concept", "q": "If v = [3 2 1], what does `A = diag(v)` construct?", "options": ["A 1x3 row vector", "A 3x3 diagonal matrix with 3,2,1 on the main diagonal", "A scalar equal to 6", "A column vector [3; 2; 1]"], "answer": 1, "ar": "أمر diag عند إدخال متجه يحوله إلى مصفوفة مربعة قطرية أبعادها 3x3."}, {"cat": "concept", "q": "What does `diag(A)` do if A is a square matrix?", "options": ["Computes the determinant of A", "Reverses the matrix rows", "Extracts the main diagonal elements as a column vector", "Sets non-diagonal elements to zero"], "answer": 2, "ar": "عند إدخال مصفوفة لممر diag، فإنه يستخرج عناصر القطر الرئيسي في متجه عمودي."}, {"cat": "output", "q": "Given `A = [3 7 2 16]`, what does `[d, n] = max(A)` return?", "options": ["d = 16, n = 4", "d = 4, n = 16", "d = 16, n = 1", "d = 3, n = 1"], "answer": 0, "ar": "المخرج الأول d هو أكبر قيمة (16)، والمخرج الثاني n هو الفهرس/الموقع (4)."}, {"cat": "output", "q": "What is the result of `sum([3 7 2 16])`?", "options": ["28", "16", "7", "7. Correct average is 7."], "answer": 0, "ar": "تحسب sum مجموع كافة العناصر: 3 + 7 + 2 + 16 = 28."}, {"cat": "concept", "q": "What is the scalar product computed by `dot([5 6 7], [4 3 2])`?", "options": ["40", "52", "[20 18 14]", "60"], "answer": 1, "ar": "الضرب القياسي: (5*4) + (6*3) + (7*2) = 20 + 18 + 14 = 52."}, {"cat": "concept", "q": "What constraint exists on input vectors for `cross(a, b)`?", "options": ["Both must be scalars", "Both must be 2D matrices", "Both vectors must have exactly 3 elements", "Dimensions can be any size"], "answer": 2, "ar": "دالة الضرب الاتجاهي cross تتطلب متجهات ثلاثية الأبعاد (تتكون من 3 عناصر بالضبط)."}, {"cat": "concept", "q": "How is the polynomial P(s) = 5s^5 + 7s^4 + 2s^2 - 6s + 10 defined as a vector in MATLAB?", "options": ["[5 7 2 -6 10]", "[5 7 0 2 -6 10]", "[10 -6 2 0 7 5]", "[5 7 0 2 6 10]"], "answer": 1, "ar": "يمثل المتجه معاملات كثيرات الحدود تنازلياً، ويجب وضع 0 لموقع حد s^3 المفقود."}, {"cat": "syntax", "q": "Which command evaluates the polynomial vector `p` at x = 2?", "options": ["poly(p, 2)", "polyval(p, 2)", "roots(p, 2)", "eval(p, 2)"], "answer": 1, "ar": "الدالة polyval(p, x) تحسب القيمة العددية لكثيرة الحدود عند قيمة x المحددة."}, {"cat": "output", "q": "What is the output of `polyval([5 7 0 2 -6 10], 2)`?", "options": ["120", "278", "310", "0"], "answer": 1, "ar": "التعويض: 5*(32) + 7*(16) + 0 + 2*(4) - 6*(2) + 10 = 160 + 112 + 8 - 12 + 10 = 278."}, {"cat": "output", "q": "If a polynomial vector has 6 elements, how many roots will `roots(p)` return?", "options": ["6 roots", "5 roots", "4 roots", "1 root"], "answer": 1, "ar": "درجة كثيرة الحدود تساوي عدد المعاملات ناقص 1 (6 - 1 = 5)، لذا يوجد 5 جذور."}, {"cat": "syntax", "q": "To multiply two polynomials x = 2s + 5 (`[2 5]`) and y = s^2 + 3s + 7 (`[1 3 7]`), which command is used?", "options": ["x .* y", "x * y", "conv(x, y)", "deconv(x, y)"], "answer": 2, "ar": "تستخدم الدالة conv(x, y) لضرب متجهات كثيرات الحدود."}, {"cat": "concept", "q": "What is the resulting coefficient vector of `conv([2 5], [1 3 7])`?", "options": ["[2 6 14 35]", "[2 11 29 35]", "[2 15 35]", "[3 8 12]"], "answer": 1, "ar": "ضرب (2s+5)*(s^2+3s+7) يعطي 2s^3 + 11s^2 + 29s + 35 والمعاملات هي [2 11 29 35]."}, {"cat": "concept", "q": "What do the outputs `[g, t]` represent in `[g, t] = deconv(z, x)`?", "options": ["g = remainder, t = quotient", "g = quotient, t = remainder", "g = roots, t = values", "g = sum, t = product"], "answer": 1, "ar": "في أمر deconv، المتجه الأول g هو خارج القسمة والمتجه الثاني t هو باقي القسمة."}, {"cat": "output", "q": "What is the result of `ceil(13/5)`?", "options": ["2", "2.6", "3", "2.5"], "answer": 2, "ar": "تقرب الدالة ceil الناتج 2.6 لأعلى اتجاه الموجب إنفينيتي لتصل للعدد الصحيح 3."}, {"cat": "output", "q": "What is the output of `fix(13/6)`?", "options": ["2", "3", "2.1667", "2.2"], "answer": 0, "ar": "تقطع الدالة fix الكسر من 2.1667 وتقرب باتجاه الصفر لتصنع 2."}, {"cat": "concept", "q": "What command converts polynomial roots back into polynomial coefficients?", "options": ["polyval", "roots", "poly", "conv"], "answer": 2, "ar": "الدالة poly(r) تأخذ جذر أو متجهات الجذور r وتصنع منها معاملات كثيرة الحدود p."}, {"cat": "concept", "q": "What does `std(A)` compute for a vector A?", "options": ["Standard error", "Standard deviation", "Variance", "Median"], "answer": 1, "ar": "الدالة std تحسب الانحراف المعياري (Standard Deviation) لعناصر المتجه."}, {"cat": "output", "q": "Which variable stores the result of an unassigned calculation like `5 + 10`?", "options": ["temp", "res", "ans", "var"], "answer": 2, "ar": "الاسم المحجوز الافتراضي ans يحفظ قيمة العمليات غير المسندة لمتغير."}, {"cat": "output", "q": "What is the output of `sqrt(-16)` in MATLAB?", "options": ["Error", "NaN", "0 + 4.0000i", "4"], "answer": 2, "ar": "يدعم ماتلاب الأعداد المركبة تلقائياً، والجذر التربيعي لـ -16 يعود بـ 4i."}, {"cat": "output", "q": "What is the value of `round(20/6)`?", "options": ["3", "4", "3.3333", "3.5"], "answer": 0, "ar": "20/6 = 3.333، وبما أن الكسر أقل من 0.5 فإن round تقربه إلى 3."}, {"cat": "syntax", "q": "Which function computes e^x?", "options": ["exp(x)", "pow(e, x)", "e^x", "log(x)"], "answer": 0, "ar": "الدالة الاسية الطبيعية تكتب exp(x)."}, {"cat": "output", "q": "What is the value of `log10(1000)`?", "options": ["10", "3", "2.3026", "100"], "answer": 1, "ar": "اللوجاريتم الاعتيادي للأساس 10 لـ 1000 يساوي 3."}, {"cat": "output", "q": "What does `sort([3 7 2 16])` return?", "options": ["[16 7 3 2]", "[2 3 7 16]", "[3 7 2 16]", "[2 7 3 16]"], "answer": 1, "ar": "تقوم الدالة sort بترتيب العناصر تصاعدياً افتراضياً."}, {"cat": "concept", "q": "What does `det(A)` compute for a matrix A?", "options": ["Matrix Inverse", "Determinant", "Matrix Rank", "Trace"], "answer": 1, "ar": "الدالة det تحسب محدد (Determinant) المصفوفة المربعة."}, {"cat": "output", "q": "Given z = 3 + 4i, what does `real(z)` return?", "options": ["4", "3", "5", "3 + 4i"], "answer": 1, "ar": "الدالة real تستخرج الجزء الحقيقي (3)."}, {"cat": "concept", "q": "What is the angle returned by `angle(1 + 1i)` in radians?", "options": ["π / 2", "π / 4", "π", "0"], "answer": 1, "ar": "يحسب atan2(1,1) زاوية 45 درجة وهي تعادل pi/4 راديان."}, {"cat": "concept", "q": "Which format displays numbers with 14 decimal places in fixed-point representation?", "options": ["format short", "format long", "format long e", "format hex"], "answer": 1, "ar": "الصيغة format long تعرض الأرقام بعد 14 رقم عشري في صورة فاصلة ثابتة."}, {"cat": "output", "q": "What is the output of `rem(100, 21)`?", "options": ["4", "16", "21", "5"], "answer": 1, "ar": "100 = (21 * 4) + 16، وبذلك فإن الباقي هو 16."}, {"cat": "output", "q": "What is the value of `inf - inf` in MATLAB?", "options": ["0", "inf", "NaN", "Error"], "answer": 2, "ar": "طرح ما لا نهاية من ما لا نهاية هي كمية غير معينة تنتج NaN."}, {"cat": "concept", "q": "If p = [1 -4 4], what roots are generated by `roots(p)`?", "options": ["2 and 2", "-2 and -2", "4 and 0", "1 and -4"], "answer": 0, "ar": "المعادلة s^2 - 4s + 4 = (s-2)^2 = 0 لها جزر مكرر s = 2, 2."}, {"cat": "concept", "q": "If u = [2 5] and v = [1 3 7], what is the length of `conv(u, v)`?", "options": ["2", "3", "4", "5"], "answer": 2, "ar": "طول متجه ناتج ضرب كثيرتي حدود هو (m + n - 1) = 2 + 3 - 1 = 4 عناصر."}],
-  flashcards: [{"front": "What is the main difference between format short and format long in MATLAB?", "back": "format short displays numbers in fixed-point format with 4 decimal digits (e.g., 50.1429).\nformat long displays numbers in fixed-point format with 14 decimal digits (e.g., 50.14285714285715).\n*Note:* Both use double-precision internally; only the display varies."}, {"front": "What command formats 351/7 as 5.0143e+001?", "back": "Command: format short e.\nIt displays floating-point numbers in scientific exponential notation with 4 decimal places."}, {"front": "How do fix(-2.5) and floor(-2.5) differ in output?", "back": "fix(-2.5) returns -2 (truncates toward zero).\nfloor(-2.5) returns -3 (rounds down toward -∞)."}, {"front": "What are the outputs of rem(25, 4) and rem(14, 3)?", "back": "rem(25, 4) = 1 (since 25 = 4 × 6 + 1).\nrem(14, 3) = 2 (since 14 = 3 × 4 + 2)."}, {"front": "What unit of angle measurement is expected by standard MATLAB functions like sin(x) and cos(x)?", "back": "They strictly expect angles in Radians (not degrees)."}, {"front": "Why is atan2(y, x) preferred over atan(y/x) for complex numbers?", "back": "atan2(y, x) takes signs of both y and x into account, returning the angle in the full range [-π, π] across all 4 quadrants."}, {"front": "Given z = 3 + 4i, what do abs(z) and angle(z) compute?", "back": "abs(z) computes magnitude |z| = √(3^2 + 4^2) = 5.\nangle(z) computes phase angle heta = \text{atan2}(4, 3) ≈ 0.9273 \text{ rad}."}, {"front": "What do eps and NaN represent in MATLAB?", "back": "eps: Floating-point relative accuracy (≈ 2.22 × 10^-16), smallest difference between 1.0 and next double.\nNaN: \"Not a Number\", generated by undefined operations like 0/0."}, {"front": "What does the predefined variable clock return?", "back": "A 6-element row vector containing [year, month, day, hour, minute, seconds]."}, {"front": "Given A =  [3 1 4  9 0 7], what is the result of B = \text{reshape}(A, 3, 2)?", "back": "MATLAB reshapes column-wise: column 1 is [3; 9], column 2 is [1; 0], column 3 is [4; 7].\nTaking 3 elements for column 1 of B gives [3; 9; 1] and column 2 [0; 4; 7].\nOutput B =  [3 0  9 4  1 7]."}, {"front": "How does diag(x) behave when x is a vector versus when A is a matrix?", "back": "diag(v) (vector v)"}, {"front": "What does [d, n] = max(A) return for a vector A = [3 7 2 16]?", "back": "d = 16 (maximum value).\nn = 4 (1-based index position of maximum value)."}, {"front": "What is the output of dot([5 6 7], [4 3 2])?", "back": "(5 × 4) + (6 × 3) + (7 × 2) = 20 + 18 + 14 = 52."}, {"front": "What is the mathematical requirement for input vectors in cross(a, b)?", "back": "Both vectors a and b must have exactly 3 elements (3D vectors)."}, {"front": "How is the polynomial P(s) = 5s^5 + 7s^4 + 2s^2 - 6s + 10 represented as a vector?", "back": "p = [5 7 0 2 -6 10].\n*Critical:* Zero (0) must be inserted for the missing s^3 term!"}, {"front": "What command evaluates P(s) = [5 7 0 2 -6 10] at s = 2?", "back": "polyval([5 7 0 2 -6 10], 2)"}, {"front": "How many roots will roots([5 7 0 2 -6 10]) return, and of what degree is the polynomial?", "back": "It returns 5 roots because the polynomial vector has 6 elements, meaning degree n = 5."}, {"front": "What is the result of conv([2 5], [1 3 7])?", "back": "Multiplies (2s + 5)(s^2 + 3s + 7) = 2s^3 + 6s^2 + 14s + 5s^2 + 15s + 35 = 2s^3 + 11s^2 + 29s + 35.\nVector output: [2 11 29 35]."}, {"front": "What do g and t represent in [g, t] = deconv(z, x)?", "back": "g: Vector of quotient coefficients (خارج القسمة).\nt: Vector of remainder coefficients (باقي القسمة)."}, {"front": "If r = \text{roots}(p), what command reconstructs the polynomial coefficient vector p?", "back": "Command: p = poly(r).\nRebuilds polynomial coefficients from its roots."}]
+  lessonHtml: "<h3>1. مقدمة وأهداف المحاضرة (Overview &amp; Learning Objectives)</h3>\n<p>المحاضرة دي بتبني على الأساس اللي اتعلمناه في المحاضرة الأولى: ماتلاب فيه <strong>مكتبة ضخمة من الدوال الجاهزة (Built-in Functions)</strong> اللي بتوفر عليك كتابة الحسابات من الصفر، وفيها <strong>متغيرات معرفة مسبقاً</strong> زي pi و i، وبتتعامل مع <strong>كثيرات الحدود</strong> كمتجهات عادية.</p>\n<p>بنهاية المحاضرة ح تكون قادر على:</p>\n<ul><li>التحكم في صيغة عرض الأرقام بأوامر format.</li>\n<li>استخدام الدوال الرياضية الأساسية ودوال التقريب والدوال المثلثية ودوال الأعداد المركبة.</li>\n<li>التعامل مع المتغيرات المعرفة مسبقاً (ans, pi, eps, inf, NaN, i, j, clock, date).</li>\n<li>استخدام دوال المصفوفات: length, size, reshape, diag ودوال التحليل زي mean, max, sort, det, dot, cross.</li>\n<li>تمثيل كثيرات الحدود كمتجهات معاملات وحساب قيمتها وجذورها وضربها وقسمتها.</li></ul>\n<h3>2. صيغ عرض الأرقام (Display Formats)</h3>\n<p>أمر <code>format</code> بيغير <strong>شكل العرض</strong> في نافذة الأوامر فقط، القيمة المخزنة في الذاكرة ما بتتغير أبداً. الجدول ده بيبين الصيغ المختلفة على نفس المثال 351/7:</p>\n<table class=\"cs-table\">\n<tr><th>Command</th><th>الوصف</th><th>351/7 بتظهر كـ</th></tr>\n<tr><td><code>format short</code></td><td>فاصلة ثابتة بـ 4 خانات عشرية (الافتراضي)</td><td>50.1429</td></tr>\n<tr><td><code>format long</code></td><td>فاصلة ثابتة بـ 14 خانة عشرية</td><td>50.14285714285715</td></tr>\n<tr><td><code>format short e</code></td><td>ترميز علمي بـ 4 خانات عشرية</td><td>5.0143e+001</td></tr>\n<tr><td><code>format long e</code></td><td>ترميز علمي بـ 15 خانة عشرية</td><td>5.014285714285715e001</td></tr>\n<tr><td><code>format short g</code></td><td>أفضل عرض بـ 5 خانات (ثابت أو طافي)</td><td>50.143</td></tr>\n</table>\n<div class=\"code\">&gt;&gt; format long\n&gt;&gt; 351/7\nans = 50.14285714285715</div>\n<h3>3. الدوال الرياضية الأساسية (Elementary Math Functions)</h3>\n<ul><li><code>abs(x)</code>: القيمة المطلقة لـ x.</li>\n<li><code>sqrt(x)</code>: الجذر التربيعي.</li>\n<li><code>exp(x)</code>: بيحسب e^x، و e ≈ 2.718282 (أساس اللوغاريتم الطبيعي).</li>\n<li><code>log(x)</code>: اللوغاريتم الطبيعي ln x (الأساس e).</li>\n<li><code>log10(x)</code>: لوغاريتم عشري، الأساس 10.</li>\n<li><code>rem(x,y)</code>: باقي قسمة x على y، وبيتسمى كمان دالة الموديولس (modulus). مثال: rem(25,4) = 1 و rem(100,21) = 16.</li>\n<li><code>sign(x)</code>: بترجع -1 لو x سالبة، 0 لو x صفر، و 1 لو موجبة.</li></ul>\n<h3>4. دوال التقريب (Round-off Functions)</h3>\n<table class=\"cs-table\">\n<tr><th>Function</th><th>الاتجاه</th><th>مثال</th></tr>\n<tr><td><code>round(x)</code></td><td>لأقرب عدد صحيح</td><td>round(20/6) → 3</td></tr>\n<tr><td><code>fix(x)</code></td><td>تجاه الصفر (بيقص الكسر)</td><td>fix(13/6) → 2</td></tr>\n<tr><td><code>ceil(x)</code></td><td>تجاه الموجب ما لا نهاية (لفوق دايماً)</td><td>ceil(13/5) → 3</td></tr>\n<tr><td><code>floor(x)</code></td><td>تجاه السالب ما لا نهاية (لتحت دايماً)</td><td>floor(-10/4) → -3</td></tr>\n</table>\n<p>انتبه للفرق في الأرقام السالبة: fix(-10/4) = -2 لكن floor(-10/4) = -3.</p>\n<h3>5. الدوال المثلثية والهايبرولية (Trigonometric &amp; Hyperbolic)</h3>\n<ul><li><code>sin(x)</code> و <code>cos(x)</code> و <code>tan(x)</code>: الزاوية x <strong>بالراديان</strong>، مش بالدرجات.</li>\n<li><code>asin(x)</code>: الجيب العكسي، x لازم بين -1 و 1، والناتج بين -π/2 و π/2.</li>\n<li><code>acos(x)</code>: جيب التمام العكسي، x بين -1 و 1، والناتج بين 0 و π.</li>\n<li><code>atan(x)</code>: الظل العكسي، ناتج بين -π/2 و π/2.</li>\n<li><code>atan2(y,x)</code>: ظل عكسي للقيمة y/x بياخد إشارات x و y في الحسبان، فالناتج بين -π و π (بيميز الأربعة أرباع).</li>\n<li><code>sinh(x)</code> = (e^x − e^−x)/2، <code>cosh(x)</code> = (e^x + e^−x)/2، <code>tanh(x)</code> = sinh/cosh.</li>\n<li><code>asinh(x)</code> = ln(x + √(x²+1))، <code>acosh(x)</code> = ln(x + √(x²−1))، <code>atanh(x)</code> = ln√((1+x)/(1−x)) لـ |x| ≤ 1.</li></ul>\n<h3>6. دوال الأعداد المركبة (Complex Number Functions)</h3>\n<ul><li><code>conj(x)</code>: المرافق المركب، لو x = a + ib بيرجع a − ib.</li>\n<li><code>real(x)</code>: الجزء الحقيقي.</li>\n<li><code>imag(x)</code>: الجزء التخيلي.</li>\n<li><code>abs(x)</code>: المقدار (الماغنتيود) √(a²+b²).</li>\n<li><code>angle(x)</code>: زاوية العدد، بتحسبها كـ atan2(imag(x), real(x)) وبتكون بين -π و π.</li></ul>\n<h3>7. المتغيرات المعرفة مسبقاً (Predefined Variables)</h3>\n<table class=\"cs-table\">\n<tr><th>Variable</th><th>المعنى</th></tr>\n<tr><td><code>ans</code></td><td>نتيجة آخر تعبير ما اتخزن في متغير</td></tr>\n<tr><td><code>pi</code></td><td>العدد π</td></tr>\n<tr><td><code>eps</code></td><td>دقة الفاصلة الطافية: أصغر فرق بين رقمين</td></tr>\n<tr><td><code>inf</code></td><td>المالانهاية، بتظهر مثلاً من القسمة على صفر (مع رسالة تحذير)</td></tr>\n<tr><td><code>i</code> و <code>j</code></td><td>√(−1) يعني 0 + 1.0000i</td></tr>\n<tr><td><code>NaN</code></td><td>مش رقم (Not a Number)، بتظهر من تعبير غير معرف زي 0/0</td></tr>\n<tr><td><code>clock</code></td><td>الوقت الحالي كمتجه صف من 6 عناصر: [سنة شهر يوم ساعة دقيقة ثانية]</td></tr>\n<tr><td><code>date</code></td><td>التاريخ الحالي كنص (character string)</td></tr>\n</table>\n<h3>8. دوال التعامل مع المصفوفات (Handling Arrays)</h3>\n<ul><li><code>length(A)</code>: عدد عناصر المتجه. مثال: length([5 9 2 4]) → 4.</li>\n<li><code>size(A)</code>: بترجع متجه [m n] فيه عدد الصفوف والأعمدة. لمصفوفة 2×5 بترجع 2 5.</li>\n<li><code>reshape(A,m,n)</code>: بتعيد تشكيل مصفوفة r×s لأبعاد m×n، بشرط r×s = m×n (عدد العناصر ثابت). التعبئة بتتم <strong>عموداً عموداً</strong>.</li>\n<li><code>diag(v)</code>: لو v متجه، بتبني مصفوفة مربعة عناصر v في قطرها.</li>\n<li><code>diag(A)</code>: لو A مصفوفة، بتستخرج عناصر القطر كمتجه.</li></ul>\n<div class=\"code\">&gt;&gt; A = [3 1 4; 9 0 7];\n&gt;&gt; B = reshape(A, 3, 2)\nB =\n     3     0\n     9     4\n     1     7\n&gt;&gt; v = [3 2 1];\n&gt;&gt; diag(v)\nans =\n     3     0     0\n     0     2     0\n     0     0     1</div>\n<h3>9. دوال تحليل المصفوفات (Built-in Array Functions)</h3>\n<table class=\"cs-table\">\n<tr><th>Function</th><th>الوظيفة</th><th>مثال</th></tr>\n<tr><td><code>mean(A)</code></td><td>متوسط العناصر</td><td>mean([3 7 2 16]) → 7</td></tr>\n<tr><td><code>max(A)</code></td><td>أكبر عنصر</td><td>max([3 7 2 16 9 5 18 13 0 4]) → 18</td></tr>\n<tr><td><code>[d,n] = max(A)</code></td><td>القيمة وموقع أول ظهور ليها</td><td>d = 18, n = 7</td></tr>\n<tr><td><code>min(A)</code></td><td>أصغر عنصر</td><td>min([3 7 2 16]) → 2</td></tr>\n<tr><td><code>sum(A)</code></td><td>مجموع العناصر</td><td>sum([3 7 2 16]) → 28</td></tr>\n<tr><td><code>sort(A)</code></td><td>ترتيب تصاعدي</td><td>sort([3 7 2 16]) → [2 3 7 16]</td></tr>\n<tr><td><code>median(A)</code></td><td>الوسيط</td><td>median([3 7 2 16]) → 5</td></tr>\n<tr><td><code>std(A)</code></td><td>الانحراف المعياري</td><td>std([3 7 2 16]) → 6.3770</td></tr>\n<tr><td><code>det(A)</code></td><td>محدد المصفوفة المربعة</td><td>det([1 2; 3 4]) → -2</td></tr>\n<tr><td><code>dot(a,b)</code></td><td>الضرب القياسي (الناتج رقم)</td><td>dot([5 6 7],[4 3 2]) → 52</td></tr>\n<tr><td><code>cross(a,b)</code></td><td>الضرب الاتجاهي، المتجهين لازم 3 عناصر</td><td>cross([5 6 7],[4 3 2]) → [-9 18 -9]</td></tr>\n</table>\n<h3>10. تمرين: استخراج عناصر من مصفوفة (Matrix Extraction Exercise)</h3>\n<p>عندنا المصفوفة a (6×6) دي:</p>\n<div class=\"code\">a = [ 1  9 17 21 10  2;\n     13  5 27 30  6 14;\n     23 14 23  5 56 24;\n     25 29 47 67 32 26;\n     15  7 28 32  8 16;\n      3 11 20 22 12  4 ]</div>\n<p>المطلوب: اكتب تعبير ماتلاب مناسب لاستخراج كل جزء:</p>\n<table class=\"cs-table\">\n<tr><th>الجزء المطلوب</th><th>التعبير</th></tr>\n<tr><td>[13 5 27 30 6 14]</td><td><code>a(2,:)</code> (الصف الثاني كلو)</td></tr>\n<tr><td>[1 2; 3 4] (أركان المصفوفة)</td><td><code>a([1 6],[1 6])</code></td></tr>\n<tr><td>[17 30]</td><td><code>[a(1,3) a(2,4)]</code></td></tr>\n<tr><td>[6; 56; 32; 8]</td><td><code>a(2:5,5)</code></td></tr>\n<tr><td>[2 6 5 47 7 3] (القطر العكسي)</td><td><code>diag(flipud(a))'</code></td></tr>\n<tr><td>[56 5; 32 67]</td><td><code>a(3:4,[5 4])</code></td></tr>\n<tr><td>[13 30 14]</td><td><code>a(2,[1 4 6])</code></td></tr>\n</table>\n<h3>11. كثيرات الحدود (Polynomials)</h3>\n<p>كثيرة الحدود f(x) = a₀xⁿ + a₁xⁿ⁻¹ + ... + aₙ بتمثلها في ماتلاب <strong>كمتجه معاملات بالترتيب التنازلي للأسس</strong>، وأي حد ناقص بتحط مكانه صفر. الدرجة (degree) هي أكبر أس مستخدم.</p>\n<div class=\"code\">% 5s^5 + 7s^4 + 2s^2 - 6s + 10\n&gt;&gt; x = [5 7 0 2 -6 10]\nx =\n     5     7     0     2    -6    10</div>\n<ul><li><code>polyval(p, v)</code>: بتحسب قيمة كثيرة الحدود عند نقطة. polyval([5 7 0 2 -6 10], 2) → 278.</li>\n<li><code>roots(p)</code>: بتلاقي الجذور. كثيرة حدود من الدرجة الخامسة عندها 5 جذور (ممكن تكون مركبة).</li>\n<li><code>conv(x, y)</code>: ضرب كثيرتي حدود. مثال (2x+5)(x²+3x+7):</li></ul>\n<div class=\"code\">&gt;&gt; x = [2 5];\n&gt;&gt; y = [1 3 7];\n&gt;&gt; z = conv(x, y)\nz =  2    11    29    35</div>\n<ul><li><code>[g, t] = deconv(z, x)</code>: قسمة كثيرتي حدود. g ناتج القسمة و t الباقي. لو t كلو أصفار، القسمة تمامة:</li></ul>\n<div class=\"code\">&gt;&gt; [g, t] = deconv(z, x)\ng =  1     3     7\nt =  0     0     0     0</div>\n<h3>12. ملخص المحاضرة (Summary)</h3>\n<ul><li>format بيغير العرض فقط، مش القيمة المخزنة.</li><li>الدوال المثلثية بالراديان، وatan2(y,x) بيميز الأربعة أرباع.</li><li>دوال التقريب الأربعة بتختلف في الاتجاه، وبالذات مع السالب.</li><li>eps, inf, NaN, i, j, ans, pi, clock, date متغيرات جاهزة، ما تستخدمها كأسماء لمتغيراتك.</li><li>diag بيبني من متجه وبيستخرج من مصفوفة، وreshape لازم يحافظ على عدد العناصر.</li><li>كثيرة الحدود = متجه معاملات بأصفار للحدود الناقصة، و polyval/roots/conv/deconv بتكمل بعضها.</li></ul>\n",
+  questions: 
+[
+    {
+      "cat": "syntax",
+      "q": "Which command sets the display to fixed-point with 4 decimal digits?",
+      "options": [
+        "format short",
+        "format long",
+        "format brief",
+        "format 4"
+      ],
+      "answer": 0,
+      "ar": "format short هي الصيغة الافتراضية: فاصلة ثابتة بـ 4 خانات عشرية، زي 50.1429."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which command displays 351/7 as 5.0143e+001?",
+      "options": [
+        "format short",
+        "format long e",
+        "format short e",
+        "format short g"
+      ],
+      "answer": 2,
+      "ar": "الترميز العلمي بـ 4 خانات عشرية هو format short e، وبيديك 5.0143e+001."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function computes the square root of x?",
+      "options": [
+        "root(x)",
+        "sqrt(x)",
+        "sqr(x)",
+        "x^(1/2) only"
+      ],
+      "answer": 1,
+      "ar": "الجذر التربيعي في ماتلاب هو sqrt(x)، الدوال الجاهزة اسمها sqrt مش root."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function returns the remainder of x divided by y?",
+      "options": [
+        "mod(x/y)",
+        "rem(x,y)",
+        "rest(x,y)",
+        "div(x,y)"
+      ],
+      "answer": 1,
+      "ar": "rem(x,y) بترجع باقي قسمة x على y، زي rem(25,4) = 1، وبتتسمى كمان دالة الموديولس."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function computes e raised to the power x?",
+      "options": [
+        "e^x",
+        "pow(e,x)",
+        "exp(x)",
+        "ln(x)"
+      ],
+      "answer": 2,
+      "ar": "exp(x) بتحسب e^x، و e ≈ 2.718282 هو أساس اللوغاريتم الطبيعي. ما في دالة اسمها e^x."
+    },
+    {
+      "cat": "syntax",
+      "q": "In MATLAB, log(x) computes:",
+      "options": [
+        "log base 10 of x",
+        "log base 2 of x",
+        "the natural logarithm ln x",
+        "e^x"
+      ],
+      "answer": 2,
+      "ar": "log(x) هو اللوغاريتم الطبيعي (الأساس e)، ولو عايز الأساس 10 استخدم log10(x)."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which inverse tangent function takes (y, x) and returns an angle between -pi and pi?",
+      "options": [
+        "atan(x)",
+        "atan2(y,x)",
+        "tan(y/x)",
+        "asin(y/x)"
+      ],
+      "answer": 1,
+      "ar": "atan2(y,x) بتاخد y الأول وبعدين x، وبتستخدم إشاراتهم عشان تحدد الربع الصح، فالناتج بين -π و π."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function returns the complex conjugate of x?",
+      "options": [
+        "imag(x)",
+        "conj(x)",
+        "angle(x)",
+        "real(x)"
+      ],
+      "answer": 1,
+      "ar": "conj(x) بترجع المرافق المركب: لو x = a + ib الناتج a - ib (بقلب إشارة الجزء التخيلي)."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function extracts the imaginary portion of a complex number x?",
+      "options": [
+        "imag(x)",
+        "im(x)",
+        "real(x)",
+        "angle(x)"
+      ],
+      "answer": 0,
+      "ar": "imag(x) بترجع الجزء التخيلي، real(x) بترجع الجزء الحقيقي."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which two predefined variables represent the square root of -1?",
+      "options": [
+        "i and j",
+        "e and pi",
+        "inf and NaN",
+        "x and y"
+      ],
+      "answer": 0,
+      "ar": "i و j الاتنين معرفين مسبقاً كـ √(-1) يعني 0 + 1.0000i."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function returns the dimensions of array A as a row vector [m n]?",
+      "options": [
+        "length(A)",
+        "size(A)",
+        "dim(A)",
+        "reshape(A)"
+      ],
+      "answer": 1,
+      "ar": "size(A) بترجع متجه صف [m n] فيه عدد الصفوف والأعمدة، أما length بترجع أكبر بُعد."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which function rearranges an r-by-s matrix into an m-by-n matrix?",
+      "options": [
+        "resize(A,m,n)",
+        "diag(A)",
+        "reshape(A,m,n)",
+        "size(A,m,n)"
+      ],
+      "answer": 2,
+      "ar": "reshape(A,m,n) بتعيد تشكيل المصفوفة، بشرط r*s = m*n (عدد العناصر ما بيتغير)."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which command multiplies two polynomials given as coefficient vectors?",
+      "options": [
+        "poly(x,y)",
+        "conv(x,y)",
+        "deconv(x,y)",
+        "cross(x,y)"
+      ],
+      "answer": 1,
+      "ar": "conv(x,y) بضرب كثيرتي حدود (التلافف بين المعاملات)، و deconv بتقسمهم."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which command evaluates a polynomial p at the point 2?",
+      "options": [
+        "roots(p,2)",
+        "polyval(p,2)",
+        "value(p,2)",
+        "conv(p,2)"
+      ],
+      "answer": 1,
+      "ar": "polyval(p,2) بتحسب قيمة كثيرة الحدود p عند النقطة 2."
+    },
+    {
+      "cat": "syntax",
+      "q": "Which command finds the roots of a polynomial from its coefficient vector?",
+      "options": [
+        "roots(p)",
+        "zeros(p)",
+        "solve(p)",
+        "poly(p)"
+      ],
+      "answer": 0,
+      "ar": "roots(p) بترجع جذور كثيرة الحدود من متجه المعاملات."
+    },
+    {
+      "cat": "output",
+      "q": "With format short active, what does MATLAB display for 351/7?",
+      "options": [
+        "50.14285714285715",
+        "50.1429",
+        "5.0143e+001",
+        "50.143"
+      ],
+      "answer": 1,
+      "ar": "format short بتعرض فاصلة ثابتة بـ 4 خانات عشرية: 50.1429."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of round(20/6)?",
+      "options": [
+        "2",
+        "3",
+        "3.3333",
+        "4"
+      ],
+      "answer": 1,
+      "ar": "20/6 = 3.333، و round بتقرب لأقرب عدد صحيح فيكون الناتج 3."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of fix(13/6)?",
+      "options": [
+        "2",
+        "3",
+        "2.1667",
+        "2.5"
+      ],
+      "answer": 0,
+      "ar": "13/6 = 2.1667، و fix بتقص الجزء العشري (تقريب تجاه الصفر) فيكون الناتج 2."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of ceil(13/5)?",
+      "options": [
+        "2",
+        "2.6",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "ar": "13/5 = 2.6، و ceil بتقرب لفوق دايماً (تجاه الموجب ما لا نهاية) فيكون الناتج 3."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of floor(-10/4)?",
+      "options": [
+        "-2",
+        "-2.5",
+        "-3",
+        "-4"
+      ],
+      "answer": 2,
+      "ar": "-10/4 = -2.5، و floor بتقرب لتحت دايماً (تجاه السالب ما لا نهاية) فيكون الناتج -3، مش -2."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of rem(25,4)?",
+      "options": [
+        "6",
+        "1",
+        "0.25",
+        "4"
+      ],
+      "answer": 1,
+      "ar": "25 = 4×6 + 1، فباقي القسمة 1."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of sign(7)?",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "7"
+      ],
+      "answer": 2,
+      "ar": "sign بترجع 1 لأي رقم موجب، -1 للسالب، و 0 للصفر. 7 موجبة فالناتج 1."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of length([5 9 2 4])?",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "[1 4]"
+      ],
+      "answer": 1,
+      "ar": "المتجه فيه 4 عناصر، ف length بترجع 4."
+    },
+    {
+      "cat": "output",
+      "q": "For A = [2 3 0 8 11; 6 17 5 7 1], what does size(A) return?",
+      "options": [
+        "10",
+        "[5 2]",
+        "2     5",
+        "11"
+      ],
+      "answer": 2,
+      "ar": "المصفوفة فيها صفين و 5 أعمدة، ف size بترجع المتجه 2 5."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of mean([3 7 2 16])?",
+      "options": [
+        "5",
+        "7",
+        "28",
+        "6.3770"
+      ],
+      "answer": 1,
+      "ar": "المجموع 28 على 4 عناصر، فالمتوسط 7."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of sum([3 7 2 16])?",
+      "options": [
+        "28",
+        "7",
+        "16",
+        "5"
+      ],
+      "answer": 0,
+      "ar": "3 + 7 + 2 + 16 = 28."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of median([3 7 2 16])?",
+      "options": [
+        "7",
+        "5",
+        "4.5",
+        "2"
+      ],
+      "answer": 1,
+      "ar": "بعد الترتيب [2 3 7 16] العنصرين النص 3 و 7، ومتوسطهم 5."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of det([1 2; 3 4])?",
+      "options": [
+        "2",
+        "-2",
+        "10",
+        "-5"
+      ],
+      "answer": 1,
+      "ar": "محدد المصفوفة 2×2 هو 1×4 - 2×3 = 4 - 6 = -2."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of polyval([5 7 0 2 -6 10], 2)?",
+      "options": [
+        "35",
+        "278",
+        "10",
+        "5552"
+      ],
+      "answer": 1,
+      "ar": "نعوض s=2: 5(32) + 7(16) + 0 + 2(4) - 6(2) + 10 = 160 + 112 + 8 - 12 + 10 = 278."
+    },
+    {
+      "cat": "output",
+      "q": "What is the result of conv([2 5],[1 3 7])?",
+      "options": [
+        "[2 11 29 35]",
+        "[3 8 12]",
+        "[2 6 14 5 15 35]",
+        "[1 3 7 2 5]"
+      ],
+      "answer": 0,
+      "ar": "(2x+5)(x^2+3x+7) = 2x^3 + 11x^2 + 29x + 35، فالمعاملات [2 11 29 35]."
+    },
+    {
+      "cat": "debug",
+      "q": "A student types sin(90) expecting 1, but gets 0.8940. Why?",
+      "options": [
+        "sin is broken in MATLAB",
+        "sin expects the angle in radians, not degrees",
+        "90 is out of the domain of sin",
+        "format short is hiding the real answer"
+      ],
+      "answer": 1,
+      "ar": "الدوال المثلثية في ماتلاب بتشتغل بالراديان. sin(90) بتحسب جيب 90 راديان. عايز الدرجات استخدم sind(90) أو sin(pi/2)."
+    },
+    {
+      "cat": "debug",
+      "q": "A student enters 5s^5 + 7s^4 + 2s^2 - 6s + 10 as p = [5 7 2 -6 10]. What is wrong?",
+      "options": [
+        "Nothing, the vector is correct",
+        "The missing s^3 term must be entered as 0: [5 7 0 2 -6 10]",
+        "Coefficients must be in ascending order",
+        "Polynomials cannot have negative coefficients"
+      ],
+      "answer": 1,
+      "ar": "أي حد ناقص لازم يتحط مكانه صفر. المتجه الصح [5 7 0 2 -6 10] بالترتيب التنازلي للأسس، وبدون الصفر ماتلاب ح يفهمه ككثيرة حدود من الدرجة الرابعة."
+    },
+    {
+      "cat": "debug",
+      "q": "reshape([3 1 4; 9 0 7], 4, 2) produces an error. Why?",
+      "options": [
+        "reshape only works on square matrices",
+        "The new dimensions 4x2 = 8 elements do not match the 6 elements of the matrix",
+        "The matrix must be transposed first",
+        "4 and 2 must be strings"
+      ],
+      "answer": 1,
+      "ar": "قاعدة reshape: r*s لازم تساوي m*n. المصفوفة 2×3 فيها 6 عناصر، و 4×2 = 8، فالأبعاد ما متوافقة. الصح مثلاً reshape(A,3,2)."
+    },
+    {
+      "cat": "debug",
+      "q": "cross([1 2],[3 4]) returns an error. What is the cause?",
+      "options": [
+        "cross needs column vectors only",
+        "cross requires both vectors to have exactly 3 elements",
+        "The vectors must be sorted first",
+        "cross only works with complex numbers"
+      ],
+      "answer": 1,
+      "ar": "الضرب الاتجاهي cross معرف للمتجهات ثلاثية الأبعاد بس، فالمتجهين لازم يكون فيهم 3 عناصر بالضبط."
+    },
+    {
+      "cat": "debug",
+      "q": "Why does asin(2) fail to give a real angle?",
+      "options": [
+        "asin only accepts integers",
+        "The domain of asin is x between -1 and 1",
+        "asin works in degrees only",
+        "2 must be written as 2.0"
+      ],
+      "answer": 1,
+      "ar": "الجيب العكسي معرف بس لـ x بين -1 و 1 (لأن الجيب نفسه مداه [-1, 1])، فأي قيمة خارج النطاق ده ما بترجع زاوية حقيقية."
+    },
+    {
+      "cat": "debug",
+      "q": "A student runs diag([1 8 3; 4 2 6; 7 8 3]) expecting a diagonal matrix, but gets the vector [1; 2; 3]. Why?",
+      "options": [
+        "diag is broken for 3x3 matrices",
+        "Passing a matrix to diag extracts its diagonal; to build a diagonal matrix, pass a vector",
+        "The matrix must be symmetric",
+        "diag needs two arguments to build a matrix"
+      ],
+      "answer": 1,
+      "ar": "diag عندها سلوكين: لو دخلت ليها متجه بتبني مصفوفة قطرية، ولو دخلت ليها مصفوفة بتستخرج القطر كمتجه. عشان يبني مصفوفة لازم يدخل diag([1 2 3])."
+    },
+    {
+      "cat": "debug",
+      "q": "rem(4,25) returns 4 instead of the expected remainder 1. What went wrong?",
+      "options": [
+        "rem does not work with large numbers",
+        "The arguments are swapped: rem(x,y) computes the remainder of x/y, so rem(25,4) gives 1",
+        "rem rounds instead of dividing",
+        "4 and 25 must be complex"
+      ],
+      "answer": 1,
+      "ar": "ترتيب الوسيطات مهم: rem(x,y) بتحسب باقي قسمة x على y. rem(4,25) = 4 لأن 4 أصغر من 25، والمطلوب كان rem(25,4) = 1."
+    },
+    {
+      "cat": "debug",
+      "q": "A student wants -10/4 = -2.5 truncated to -2, but floor(-10/4) gives -3. Which function should they use?",
+      "options": [
+        "ceil",
+        "round",
+        "fix",
+        "sign"
+      ],
+      "answer": 2,
+      "ar": "fix بتقرب تجاه الصفر (بتقص الكسر) فبتديك -2. floor بتروح تجاه السالب ما لا نهاية فبتديك -3."
+    },
+    {
+      "cat": "debug",
+      "q": "log10(100) is expected to be 2, but the student typed log(100) and got 4.6052. What is the fix?",
+      "options": [
+        "Use format long",
+        "log computes the natural logarithm (base e); use log10(100) for base 10",
+        "Divide the result by 2",
+        "100 must be entered as 1e2 only"
+      ],
+      "answer": 1,
+      "ar": "log هو اللوغاريتم الطبيعي (الأساس e) و log10 هو العشري. ln(100) = 4.6052 أما log10(100) = 2."
+    },
+    {
+      "cat": "debug",
+      "q": "Typing formatlong returns an error. Why?",
+      "options": [
+        "format needs a semicolon first",
+        "format and long are two separate words and need a space: format long",
+        "long is not a valid option",
+        "Display format cannot be changed"
+      ],
+      "answer": 1,
+      "ar": "الصيغة الصحيحة format long بمسافة بينهم. formatlong كلمة واحدة وماتلاب ما بيعرفها كأمر."
+    },
+    {
+      "cat": "concept",
+      "q": "What does the format command actually change?",
+      "options": [
+        "The stored value of variables",
+        "Only how numbers are displayed in the Command Window",
+        "The precision of all calculations",
+        "The number of variables in the workspace"
+      ],
+      "answer": 1,
+      "ar": "format بيغير شكل العرض فقط. القيمة المخزنة في الذاكرة والحسابات الداخلية ما بتتأثر أبداً."
+    },
+    {
+      "cat": "concept",
+      "q": "What does the predefined variable eps represent?",
+      "options": [
+        "The number pi",
+        "Floating-point precision: the smallest difference between two numbers",
+        "An error message",
+        "The largest number MATLAB can store"
+      ],
+      "answer": 1,
+      "ar": "eps هي دقة الفاصلة الطافية للكمبيوتر: أصغر فرق بين رقمين، وقيمتها حوالي 2.22e-16."
+    },
+    {
+      "cat": "concept",
+      "q": "In MATLAB, 1/0 gives inf (with a warning). What does 0/0 give?",
+      "options": [
+        "0",
+        "1",
+        "NaN",
+        "inf"
+      ],
+      "answer": 2,
+      "ar": "0/0 تعبير غير معرف رياضياً، فماتلاب بيرجع NaN (Not a Number). القسمة على صفر لرقم غير الصفر بتديك inf."
+    },
+    {
+      "cat": "concept",
+      "q": "What does clock return?",
+      "options": [
+        "The current date as a string",
+        "A six-element row vector: [year month day hour minute seconds]",
+        "The time in seconds since startup",
+        "A random number"
+      ],
+      "answer": 1,
+      "ar": "clock بترجع الوقت الحالي كمتجه صف من 6 عناصر [سنة شهر يوم ساعة دقيقة ثانية]. date هي اللي بترجع التاريخ كنص."
+    },
+    {
+      "cat": "concept",
+      "q": "What does the predefined variable ans hold?",
+      "options": [
+        "The value of pi",
+        "The result of the last expression that was not assigned to a variable",
+        "The answer to the last roots command",
+        "The number of open figures"
+      ],
+      "answer": 1,
+      "ar": "أي تعبير بتنفذه بدون ما تخزنه في متغير، نتيجته بتتحط تلقائياً في ans."
+    },
+    {
+      "cat": "concept",
+      "q": "What is the main advantage of atan2(y,x) over atan(y/x)?",
+      "options": [
+        "It is faster",
+        "It uses the signs of x and y to return the angle in the correct quadrant (-pi to pi)",
+        "It works in degrees",
+        "It accepts complex numbers only"
+      ],
+      "answer": 1,
+      "ar": "atan(y/x) بترجع زاوية بين -π/2 و π/2 بس، أما atan2(y,x) بتستخدم إشارات x و y فبتديك الزاوية في الربع الصحيح بين -π و π."
+    },
+    {
+      "cat": "concept",
+      "q": "A polynomial of degree n is stored as a vector. How many coefficients does the vector have?",
+      "options": [
+        "n",
+        "n + 1",
+        "n - 1",
+        "2n"
+      ],
+      "answer": 1,
+      "ar": "المتجه بيبدأ من معامل x^n لحد الحد الثابت (أس صفر)، ففيه n+1 معامل، وأي حد ناقص بيتحط مكانه صفر."
+    },
+    {
+      "cat": "concept",
+      "q": "roots([5 7 0 2 -6 10]) returns 5 values, some of them complex. Why 5?",
+      "options": [
+        "The vector has 5 nonzero coefficients",
+        "A polynomial of degree 5 always has 5 roots, some possibly complex",
+        "roots always returns 5 values",
+        "The polynomial was entered incorrectly"
+      ],
+      "answer": 1,
+      "ar": "الدرجة بتساوي أكبر أس، وهنا 5، وكثيرة حدود من الدرجة الخامسة عندها 5 جذور بالضبط، وبعضها ممكن يكون أزواج مركبة."
+    },
+    {
+      "cat": "concept",
+      "q": "reshape(A,3,2) turns [3 1 4; 9 0 7] into [3 0; 9 4; 1 7]. In what order does reshape take the elements?",
+      "options": [
+        "Row by row",
+        "Column by column",
+        "Random order",
+        "Diagonal first"
+      ],
+      "answer": 1,
+      "ar": "ماتلاب بياخد العناصر عموداً عموداً (3, 9, 1, 0, 4, 7) وبيوزعها على الأبعاد الجديدة بنفس الطريقة."
+    },
+    {
+      "cat": "concept",
+      "q": "For A = [3 7 2 16 9 5 18 13 0 4], [d,n] = max(A) gives d = 18, n = 7. What is n?",
+      "options": [
+        "The number of elements in A",
+        "The position of the largest element (the first one if repeated)",
+        "The value of the smallest element",
+        "The number of elements larger than 10"
+      ],
+      "answer": 1,
+      "ar": "مع مخرجين، max بترجع القيمة d وموقعها n. 18 موجودة في الموقع 7، ولو القيمة اتكررت بيرجع موقع أول ظهور."
+    }
+  ]
+  ,
+  flashcards: 
+[
+    {
+      "front": "format short vs format long",
+      "back": "الاتنين بيغيروا شكل العرض فقط مش القيمة المخزنة. short فاصلة ثابتة بـ 4 خانات عشرية (50.1429)، long بـ 14 خانة (50.14285714285715)."
+    },
+    {
+      "front": "rem(x, y)",
+      "back": "باقي قسمة x على y، وبتتسمى دالة الموديولس. rem(25,4) = 1 و rem(100,21) = 16. ترتيب الوسيطات مهم."
+    },
+    {
+      "front": "round / fix / ceil / floor",
+      "back": "round لأقرب صحيح، fix بتقص تجاه الصفر، ceil لفوق دايماً، floor لتحت دايماً. مع السالب: fix(-2.5) = -2 لكن floor(-2.5) = -3."
+    },
+    {
+      "front": "log vs log10 vs exp",
+      "back": "log لوغاريتم طبيعي (الأساس e)، log10 عشري (الأساس 10)، exp بتحسب e^x و e ≈ 2.718282."
+    },
+    {
+      "front": "atan2(y, x)",
+      "back": "ظل عكسي بياخد y الأول ثم x، وبيستخدم إشاراتهم لتحديد الربع الصح، فالناتج بين -π و π. atan العادية بين -π/2 و π/2 بس."
+    },
+    {
+      "front": "Complex functions: conj, real, imag, abs, angle",
+      "back": "لو x = a+ib: conj بترجع a-ib، real الجزء الحقيقي، imag التخيلي، abs المقدار، angle الزاوية بين -π و π."
+    },
+    {
+      "front": "Predefined variables",
+      "back": "ans آخر نتيجة غير مخزنة، pi العدد π، eps أصغر فرق بين رقمين، inf مالانهاية (1/0)، NaN مش رقم (0/0)، i و j هي √(-1)."
+    },
+    {
+      "front": "clock vs date",
+      "back": "clock متجه صف من 6 عناصر [سنة شهر يوم ساعة دقيقة ثانية]، date التاريخ الحالي كنص."
+    },
+    {
+      "front": "length vs size vs reshape",
+      "back": "length عدد عناصر المتجه، size بترجع [صفوف أعمدة]، reshape بتعيد التشكيل عموداً عموداً بشرط ثبات عدد العناصر."
+    },
+    {
+      "front": "diag in both directions",
+      "back": "diag(متجه) بتبني مصفوفة مربعة قطرها المتجه، diag(مصفوفة) بتستخرج عناصر القطر كمتجه."
+    },
+    {
+      "front": "Polynomial as a vector",
+      "back": "كثيرة الحدود = متجه معاملات بالترتيب التنازلي، وأي حد ناقص صفر. 5s^5+7s^4+2s^2-6s+10 ← [5 7 0 2 -6 10]."
+    },
+    {
+      "front": "polyval / roots / conv / deconv",
+      "back": "polyval(p,v) قيمة كثيرة الحدود عند نقطة، roots الجذور، conv ضرب كثيرتين، deconv القسمة وبترجع الناتج والباقي."
+    }
+  ]
+
 };
