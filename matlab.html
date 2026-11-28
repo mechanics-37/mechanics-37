@@ -292,6 +292,10 @@ function bindArToggles(){
 }
 
 /* ---------- code blocks: copy button + light highlighting ---------- */
+/* inline `code` spans in question/option text -> styled <code> (input already escaped) */
+function fmtInline(txt){
+  return esc(txt).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+}
 function highlightCode(txt){
   var s = esc(txt);
   s = s.replace(/(%[^\n]*)/g, '<span class="tok-c">$1</span>');
@@ -475,10 +479,10 @@ function runQuestionList(origQs, onFinish, ctx){
     prog.textContent = 'Question ' + (i+1) + ' of ' + qs.length;
     bar.style.width = (i / qs.length * 100) + '%';
     var order = shuffle([0,1,2,3]);
-    var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question">' + esc(q.q) + '</div>';
+    var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question">' + fmtInline(q.q) + '</div>';
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += '<div id="opts">' + order.map(function(orig){
-      return '<button class="q-opt" type="button" data-orig="' + orig + '">' + esc(q.options[orig]) + '</button>';
+      return '<button class="q-opt" type="button" data-orig="' + orig + '">' + fmtInline(q.options[orig]) + '</button>';
     }).join('') + '</div>';
     h += '<div class="ar ar-box" id="ar-q" dir="rtl" lang="ar"></div><div id="q-foot"></div>';
     body.innerHTML = h;
@@ -591,11 +595,11 @@ function examEngine(m){
     var q = qs[qi];
     var h = '<div class="exam-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0">' +
       '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div>' +
-      '<fieldset><legend>' + (pos+1) + '. ' + esc(q.q) +
+      '<fieldset><legend>' + (pos+1) + '. ' + fmtInline(q.q) +
       '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>';
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += attempt.optOrder[qi].map(function(orig){
-      return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + orig + '"> ' + esc(q.options[orig]) + '</label>';
+      return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + orig + '"> ' + fmtInline(q.options[orig]) + '</label>';
     }).join('');
     return h + '</fieldset></div>';
   }).join('');
@@ -688,9 +692,9 @@ function examEngine(m){
         var mark = '';
         if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ correct</strong>';
         else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ your answer</strong>';
-        return '<div style="margin-inline-start:14px">' + esc(o) + mark + '</div>';
+        return '<div style="margin-inline-start:14px">' + fmtInline(o) + mark + '</div>';
       }).join('');
-      return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + esc(q.q) + '</strong>' +
+      return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + fmtInline(q.q) + '</strong>' +
         (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
         (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
         (q.ar ? '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:4px">' + esc(q.ar) + '</div>' : '') +
