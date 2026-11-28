@@ -80,8 +80,10 @@ code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9e
 .q-result{text-align:center;padding:16px 0}
 .q-review{text-align:left;margin-top:16px}
 .q-review .item{border-top:1px dashed var(--line);padding:9px 0;font-size:.92rem}
-.cs-search{width:100%;padding:10px 16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;margin-bottom:14px}
+.cs-search{width:100%;box-sizing:border-box;padding:10px 16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;margin-bottom:14px}
 .cs-wrap{overflow-x:auto}
+.cs-wrap.scrollable{background-image:linear-gradient(to left, rgba(31,47,44,.12), rgba(31,47,44,0) 32px);background-repeat:no-repeat;background-position:right top;background-size:32px 100%}
+code.code-long{white-space:normal}
 .cs-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 .cs-table th{background:var(--accent-soft);color:var(--accent);text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
 .cs-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -257,8 +259,12 @@ function practiceScore(p, key){ var v = p.practice[key]; return (v && v.score !=
 
 /* wrap raw tables in lesson HTML so wide tables scroll sideways instead of clipping */
 function wrapTables(h){
-  return h.replace(/<table\b[^>]*>/g, function(m){ return '<div class="cs-wrap">' + m; }).replace(/<\/table>/g, '</table></div>');
+  return h.replace(/<table\b[^>]*>/g, function(m){ return '<div class="cs-wrap">' + m; }).replace(/<\/table>/g, '</table></div>').replace(/<code>([^<]{30,})<\/code>/g, '<code class="code-long">$1</code>');
 }
+function markScrollable(){
+  document.querySelectorAll('.cs-wrap').forEach(function(w){ w.classList.toggle('scrollable', w.scrollWidth > w.clientWidth + 4); });
+}
+window.addEventListener('resize', markScrollable);
 function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
 function qCount(m){ return m.questions.length; }
@@ -326,7 +332,7 @@ function bindArToggles(){
 /* ---------- code blocks: copy button + light highlighting ---------- */
 /* inline `code` spans in question/option text -> styled <code> (input already escaped) */
 function fmtInline(txt){
-  return esc(txt).replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  return esc(txt).replace(/`([^`\n]+)`/g, function(m, g){ return g.length > 30 ? '<code class="code-long">' + g + '</code>' : '<code>' + g + '</code>'; });
 }
 function highlightCode(txt){
   var s = esc(txt);
@@ -754,7 +760,7 @@ function route(){
   var parts = h.split('/');
   var app = document.getElementById('app');
   var title = 'MATLAB & Symbolic Math Hub | Mechanics 37';
-  function go(html, t){ app.innerHTML = html; if (t) document.title = t + ' — ' + title; else document.title = title; window.scrollTo(0,0); }
+  function go(html, t){ app.innerHTML = html; if (t) document.title = t + ' — ' + title; else document.title = title; window.scrollTo(0,0); markScrollable(); }
   if (parts[0] === 'm' && parts[1]){
     var m = modById(parseInt(parts[1], 10));
     if (m){ go(moduleView(m), 'Module ' + m.id + ': ' + m.title); afterRender(); bindMarkRead(m); bindFlashcards(); return; }
