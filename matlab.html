@@ -15,6 +15,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo','Tajawal',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
 .topbar{background:linear-gradient(135deg,#0e7a5f,#0a5c48);color:#fff;border-radius:var(--radius);padding:22px 24px;margin-bottom:18px}
 .topbar h1{font-size:1.5rem;margin-bottom:4px}
@@ -23,9 +24,9 @@ body{font-family:'Cairo','Tajawal',Tahoma,Arial,sans-serif;background:var(--bg);
 .topnav a,.topnav .dd-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:4px 16px;font-size:.88rem;text-decoration:none;cursor:pointer;font-family:inherit}
 .topnav a:hover,.topnav .dd-btn:hover{background:rgba(255,255,255,.28)}
 .dd{position:relative}
-.dd-menu{display:none;position:absolute;top:110%;left:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,40,35,.15);min-width:280px;z-index:20;overflow:hidden}
+.dd-menu{display:none;position:absolute;top:110%;left:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,40,35,.15);min-width:min(280px,84vw);max-width:84vw;z-index:20;overflow:hidden}
 .dd-menu.open{display:block}
-.dd-menu a{display:block;padding:10px 16px;color:var(--ink);border-radius:0;border:none;font-size:.9rem}
+.dd-menu a{display:block;padding:10px 16px;color:var(--ink);border-radius:0;border:none;font-size:.9rem;white-space:normal}
 .dd-menu a:hover{background:var(--accent-soft)}
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
 section h2{font-size:1.15rem;color:var(--accent);margin-bottom:10px;border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
@@ -38,6 +39,7 @@ a.card{display:block;background:var(--card);border:1px solid var(--line);border-
 a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,40,35,.10)}
 a.card h3{font-size:1.05rem;margin-bottom:2px;color:var(--ink)}
 a.card .desc{color:var(--muted);font-size:.88rem;margin-top:6px}
+a.card.soon{opacity:.75;background:repeating-linear-gradient(135deg,#fff,#fff 12px,#fbfaf6 12px,#fbfaf6 24px)}
 .badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.72rem;margin-inline-start:6px}
 .badge.ready{background:var(--accent-soft);color:var(--accent)}
 .badge.wait{background:var(--warn-soft);color:var(--warn)}
@@ -45,7 +47,11 @@ a.card .desc{color:var(--muted);font-size:.88rem;margin-top:6px}
 nav.back{margin-bottom:14px}
 nav.back a{color:var(--accent);text-decoration:none;font-weight:600}
 code,.code{font-family:Consolas,'Courier New',monospace;direction:ltr;unicode-bidi:isolate}
-.code{display:block;background:#20302d;color:#d8efe6;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:.92rem;white-space:pre-wrap;text-align:left}
+.code{display:block;background:#20302d;color:#d8efe6;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:.92rem;white-space:pre-wrap;text-align:left;position:relative}
+.code .tok-c{color:#8fb8a8;font-style:italic}
+.code .tok-s{color:#f0c674}
+.copy-btn{position:absolute;top:6px;left:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#d8efe6;border-radius:8px;padding:1px 10px;font-size:.72rem;cursor:pointer;font-family:inherit;direction:ltr}
+.copy-btn:hover{background:rgba(255,255,255,.28)}
 code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9em}
 .ar{direction:rtl;text-align:right;font-size:.95rem}
 .ar-box{display:none;background:var(--warn-soft);border:1px solid #ecd9a8;border-radius:12px;padding:10px 16px;margin:8px 0}
@@ -56,6 +62,7 @@ code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9e
 .btn:disabled{opacity:.5;cursor:default}
 .progress-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .progress-row .lbl{flex:0 0 200px;font-size:.88rem}
+@media(max-width:560px){.progress-row .lbl{flex:0 0 120px}}
 .p-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
 .p-bar>div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
 .pct{flex:0 0 44px;text-align:left;font-size:.82rem;color:var(--muted)}
@@ -65,19 +72,22 @@ code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9e
 .q-opt:hover:not(:disabled){border-color:var(--accent)}
 .q-opt:disabled{cursor:default}
 .q-opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.q-opt.correct::before{content:"✓ ";font-weight:700}
 .q-opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q-opt.wrong::before{content:"✗ ";font-weight:700}
 .q-banner{background:var(--warn-soft);border:1px solid #ecd9a8;color:var(--warn);border-radius:12px;padding:10px 16px;font-size:.9rem;margin-bottom:16px}
 .q-score{font-size:3rem;font-weight:700;color:var(--accent)}
 .q-result{text-align:center;padding:16px 0}
 .q-review{text-align:left;margin-top:16px}
 .q-review .item{border-top:1px dashed var(--line);padding:9px 0;font-size:.92rem}
-.timer{font-weight:700;color:var(--bad);font-size:1.05rem}
 .cs-search{width:100%;padding:10px 16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;margin-bottom:14px}
-.cs-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cs-wrap{overflow-x:auto}
+.cs-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 .cs-table th{background:var(--accent-soft);color:var(--accent);text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
 .cs-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .cs-table tr:hover td{background:var(--bg)}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.8rem;text-align:center}
+.cat-tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.72rem;color:var(--muted);margin-bottom:6px}
 .fc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.fc-grid{grid-template-columns:1fr 1fr}}
 .fc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:70px}
@@ -88,7 +98,17 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 .lesson-body h3{margin-top:16px}
 .lesson-body h4{margin:12px 0 4px;font-size:.98rem}
 .lesson-body table{margin:8px 0}
-.cat-tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+.qstrip{position:sticky;top:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:14px;display:flex;gap:6px;overflow-x:auto}
+.qstrip button{flex:0 0 auto;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-family:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
+.qstrip button.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.qstrip button.flag{border-color:var(--warn);border-style:dashed}
+.qstrip button.ans.flag{background:var(--warn-soft)}
+.exam-bar{position:sticky;bottom:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(20,40,35,.08)}
+.exam-bar .timer{font-weight:700;color:var(--bad);font-size:1.05rem}
+.exam-q fieldset{border:none}
+.exam-q legend{font-weight:700;margin-bottom:8px;float:left;width:100%}
+.flag-btn{background:none;border:1px dashed var(--warn);color:var(--warn);border-radius:999px;padding:0 12px;font-size:.75rem;cursor:pointer;font-family:inherit;margin-inline-start:8px}
+.flag-btn.on{background:var(--warn-soft);border-style:solid;font-weight:700}
 </style>
 </head>
 <body>
@@ -97,12 +117,6 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 <script src="module1.js"></script>
 <script src="module2.js"></script>
 <script>
-/* =========================================================
-   DATA — content is filled lecture by lecture.
-   Each module: lesson blocks + 50-question bank
-   (15 syntax, 15 output prediction, 10 debugging, 10 conceptual).
-   Empty banks show a pending notice until lecture content arrives.
-   ========================================================= */
 var MODULES = [
  {id:1, title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
   desc:"MATLAB environment, vectors, matrices, and the core difference between algebraic multiplication (*) and element-wise operations (.* ./ .^).",
@@ -134,8 +148,6 @@ var MODULES = [
   lesson:[], questions:[]}
 ];
 
-/* Cheat sheet: command (English) + example + simple Arabic explanation.
-   Seeded from the commands named in the course structure; grows with each lecture. */
 var CHEATSHEET = [
  {m:1, cmd:"*",        ex:"A * B",        ar:"الضرب الجبري للمصفوفات (أبعاد داخلية متوافقة)"},
  {m:1, cmd:".* ./ .^", ex:"A .* B",       ar:"عمليات عنصرية: كل عنصر مع العنصر المقابلو، والأبعاد لازم تتطابق"},
@@ -176,8 +188,8 @@ var CHEATSHEET = [
  {m:2, cmd:"poly",     ex:"poly([1 2])",    ar:"عكس roots: إيجاد معاملات كثيرة الحدود من جذورها"},
  {m:2, cmd:"polyval",  ex:"polyval(p,2)",  ar:"حساب قيمة كثير حدود عند نقطة معينة"},
  {m:2, cmd:"roots",    ex:"roots([1 -3 2])",ar:"إيجاد جذور كثير الحدود من معاملاتو"},
- {m:2, cmd:"conv",     ex:"conv(p,q)",     ar:"ضرب كثيري حدود عن طريق الالتفاف المعاملات"},
- {m:2, cmd:"deconv",   ex:"deconv(p,q)",   ar:"قسمة كثيري حدود (عكس conv)"},
+ {m:2, cmd:"conv",     ex:"conv(p,q)",     ar:"ضرب كثيرتي حدود (التلافف بين المعاملات)"},
+ {m:2, cmd:"deconv",   ex:"deconv(p,q)",   ar:"قسمة كثيرتي حدود، وترجع ناتج القسمة والباقي"},
  {m:3, cmd:"diag",     ex:"diag(A)",       ar:"استخراج أو إنشاء القطر الرئيسي للمصفوفة"},
  {m:3, cmd:"triu",     ex:"triu(A)",       ar:"الجزء العلوي المثلث من المصفوفة"},
  {m:3, cmd:"tril",     ex:"tril(A)",       ar:"الجزء السفلي المثلث من المصفوفة"},
@@ -204,14 +216,16 @@ var CHEATSHEET = [
 
 if (typeof HUB_MODULE_2 !== 'undefined'){ MODULES[1].lessonHtml = HUB_MODULE_2.lessonHtml; MODULES[1].questions = HUB_MODULE_2.questions; MODULES[1].flashcards = HUB_MODULE_2.flashcards; }
 if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
-
 var CATS = {syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
 var EXAM_MINUTES = 60;
-/* ---------- progress (localStorage) ---------- */
+
+/* ---------- progress & exam attempt (localStorage) ---------- */
 var LS_KEY = 'm37-matlab-hub-v1';
 function loadProg(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ return {}; } }
 function saveProg(p){ try{ localStorage.setItem(LS_KEY, JSON.stringify(p)); }catch(e){} }
-function prog(){ var p = loadProg(); p.read = p.read || {}; p.practice = p.practice || {}; p.examBest = p.examBest || {}; return p; }
+function prog(){ var p = loadProg(); p.read = p.read || {}; p.practice = p.practice || {}; p.examBest = p.examBest || {}; p.examAttempt = p.examAttempt || {}; return p; }
+function practiceDone(p, key){ var v = p.practice[key]; return v === true || (v && v.done); }
+function practiceScore(p, key){ var v = p.practice[key]; return (v && v.score != null) ? v : null; }
 
 function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
@@ -220,7 +234,7 @@ function lessonReady(m){ return (m.lesson && m.lesson.length > 0) || !!m.lessonH
 function modulePct(m, p){
   var parts = 0, done = 0;
   parts++; if (p.read[m.id]) done++;
-  for (var s = 0; s < 5; s++){ parts++; if (p.practice[m.id + '-' + s]) done++; }
+  for (var s = 0; s < 5; s++){ parts++; if (practiceDone(p, m.id + '-' + s)) done++; }
   parts++; if (p.examBest[m.id] != null) done++;
   return Math.round(done / parts * 100);
 }
@@ -229,18 +243,24 @@ function overallPct(p){
   MODULES.forEach(function(m){ t += modulePct(m, p); n++; });
   return Math.round(t / n);
 }
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
 
 /* ---------- shared chrome ---------- */
-function topbar(active){
+var TITLES = {home:'Dashboard', quiz:'Quiz Center', cheatsheet:'Command Cheat Sheet'};
+function topbar(){
   var items = MODULES.map(function(m){
     return '<a href="#/m/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
   }).join('');
   return '<div class="topbar"><h1>MATLAB &amp; Symbolic Math Hub</h1>' +
     '<div class="sub">Computer Applications — Mechanics 37 · 7 modules · interactive quizzes</div>' +
     '<div class="topnav">' +
-    '<a href="#/" class="' + (active==='home'?'':'') + '">Dashboard</a>' +
-    '<span class="dd"><button class="dd-btn" id="dd-btn" type="button">Course Modules ▾</button>' +
-    '<span class="dd-menu" id="dd-menu">' + items + '</span></span>' +
+    '<a href="#/">Dashboard</a>' +
+    '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">Course Modules ▾</button>' +
+    '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span></span>' +
     '<a href="#/quiz">Quiz Center</a>' +
     '<a href="#/cheatsheet">Command Cheat Sheet</a>' +
     '<a href="index.html" title="Batch site">صفحة الدفعة ↗</a>' +
@@ -249,8 +269,15 @@ function topbar(active){
 function bindDropdown(){
   var b = document.getElementById('dd-btn'), m = document.getElementById('dd-menu');
   if (!b) return;
-  b.addEventListener('click', function(e){ e.stopPropagation(); m.classList.toggle('open'); });
-  document.addEventListener('click', function(){ m.classList.remove('open'); });
+  b.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); }
+  });
 }
 function arToggle(id){
   return '<button class="ar-toggle" type="button" data-ar="' + id + '">الشرح بالعربي</button>';
@@ -264,6 +291,30 @@ function bindArToggles(){
   });
 }
 
+/* ---------- code blocks: copy button + light highlighting ---------- */
+function highlightCode(txt){
+  var s = esc(txt);
+  s = s.replace(/(%[^\n]*)/g, '<span class="tok-c">$1</span>');
+  s = s.replace(/(&#39;[^&\n]*?&#39;|'[^'\n]*?')/g, '<span class="tok-s">$1</span>');
+  return s;
+}
+function enhanceCodeBlocks(){
+  document.querySelectorAll('.code:not([data-done])').forEach(function(el){
+    el.setAttribute('data-done', '1');
+    el.innerHTML = highlightCode(el.textContent);
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function(){
+      var txt = el.innerText.replace(/^Copy\n?/, '');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500);
+    });
+    el.appendChild(btn);
+  });
+}
+function afterRender(){
+  bindDropdown(); bindArToggles(); enhanceCodeBlocks();
+}
 /* ---------- views ---------- */
 function homeView(){
   var p = prog(), ov = overallPct(p);
@@ -274,12 +325,18 @@ function homeView(){
   }).join('');
   var cards = MODULES.map(function(m){
     var ready = lessonReady(m), qs = qCount(m);
+    if (!ready && !qs){
+      return '<a class="card soon" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
+        '<span class="badge wait">⏳ Coming soon</span>' +
+        '<div class="desc">' + esc(m.desc) + '</div>' +
+        '<div class="desc"><em>Content arrives lecture by lecture.</em></div></a>';
+    }
     return '<a class="card" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
-      '<span class="badge ' + (ready ? 'ready' : 'wait') + '">' + (ready ? 'Lesson ready' : 'Awaiting lecture') + '</span>' +
-      '<span class="badge ' + (qs ? 'ready' : 'wait') + '">' + qs + '/50 questions</span>' +
+      '<span class="badge ' + (ready ? 'ready' : 'wait') + '">' + (ready ? 'Lesson ready' : 'Awaiting lesson') + '</span>' +
+      '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + (qs >= 50 ? '50 questions ready' : qs + '/50 questions') + '</span>' +
       '<div class="desc">' + esc(m.desc) + '</div></a>';
   }).join('');
-  return topbar('home') +
+  return topbar() +
     '<section><h2>Course Progress Tracker</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>Overall</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
     rows +
@@ -291,45 +348,35 @@ function moduleView(m){
   var p = prog();
   var readBadge = p.read[m.id] ? '<span class="badge ready">Lesson read ✓</span>' : '';
   var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">Best exam: ' + p.examBest[m.id] + '%</span>' : '';
+  var attempt = p.examAttempt[m.id];
+  var resumeNote = (attempt && Date.now() < attempt.endsAt) ? '<p style="margin-top:8px"><a href="#/exam/' + m.id + '">▶ Resume your in-progress exam</a></p>' : '';
   var lessonHtml;
-  if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body">' + m.lessonHtml + '</div>'; }
+  if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + m.lessonHtml + '</div>'; }
   else if (lessonReady(m)){
     lessonHtml = m.lesson.map(function(b){
       if (b.t === 'h') return '<h3>' + esc(b.x) + '</h3>';
       if (b.t === 'p') return '<p>' + esc(b.x) + '</p>';
       if (b.t === 'code') return '<div class="code">' + esc(b.x) + '</div>';
       if (b.t === 'ul') return '<ul>' + b.x.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
-      if (b.t === 'ar') return '<div class="ar ar-box" id="ar-' + b.id + '">' + esc(b.x) + '</div>' + arToggle('ar-' + b.id);
+      if (b.t === 'ar') return '<div class="ar ar-box" id="ar-' + b.id + '" dir="rtl" lang="ar">' + esc(b.x) + '</div>' + arToggle('ar-' + b.id);
       return '';
     }).join('');
   } else {
-    lessonHtml = '<div class="q-banner">Lecture content lands here as soon as it is sent — the module is wired and ready.</div>';
+    lessonHtml = '<div class="q-banner">⏳ Coming soon — the lecture content lands here as soon as it is sent.</div>';
   }
   return topbar() +
     '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>Module ' + m.id + ': ' + esc(m.title) + '</h2>' +
     '<p><span class="badge wait">' + esc(m.lecture) + '</span>' + readBadge + examBest + '</p>' +
     '<p>' + esc(m.desc) + '</p>' +
-    '<div class="ar ar-box" id="ar-mod-' + m.id + '">' + esc(m.ar) + '</div>' + arToggle('ar-mod-' + m.id) +
+    '<div class="ar ar-box" id="ar-mod-' + m.id + '" dir="rtl" lang="ar">' + esc(m.ar) + '</div>' + arToggle('ar-mod-' + m.id) +
     '<div style="margin-top:14px">' +
     (qCount(m) ? '<a class="btn" href="#/practice/' + m.id + '">Practice Sets (5 × 10)</a>' +
                  '<a class="btn ghost" href="#/exam/' + m.id + '">Full Module Exam (50 questions)</a>'
                : '<span class="note">Quizzes unlock when the question bank is filled (50 questions per module).</span>') +
-    '</div></section>' +
+    '</div>' + resumeNote + '</section>' +
     '<section><h2>Lesson</h2>' + lessonHtml +
     (lessonReady(m) ? markReadHtml(m) : '') + '</section>' + flashcardsHtml(m);
-}
-function flashcardsHtml(m){
-  if (!m.flashcards || !m.flashcards.length) return '';
-  var cards = m.flashcards.map(function(fc, i){
-    return '<div class="fc" data-i="' + i + '"><div class="fc-front">' + esc(fc.front) + '</div><div class="fc-back ar">' + esc(fc.back) + '</div></div>';
-  }).join('');
-  return '<section><h2>Flashcards (' + m.flashcards.length + ')</h2><p class="note">Tap a card to flip it.</p><div class="fc-grid">' + cards + '</div></section>';
-}
-function bindFlashcards(){
-  document.querySelectorAll('.fc').forEach(function(el){
-    el.addEventListener('click', function(){ el.classList.toggle('flipped'); });
-  });
 }
 function markReadHtml(m){
   var p = prog();
@@ -340,23 +387,45 @@ function bindMarkRead(m){
   var b = document.getElementById('mark-read');
   if (!b) return;
   b.addEventListener('click', function(){
-    var p = prog(); p.read[m.id] = true; saveProg(p); route();
+    var p = prog(); p.read[m.id] = true; saveProg(p);
+    /* update in place — no re-render, keeps the scroll position */
+    var note = document.createElement('p');
+    note.className = 'note'; note.style.marginTop = '10px'; note.textContent = '✓ Marked as read.';
+    b.replaceWith(note);
   });
 }
+function flashcardsHtml(m){
+  if (!m.flashcards || !m.flashcards.length) return '';
+  var cards = m.flashcards.map(function(fc, i){
+    return '<div class="fc" data-i="' + i + '" tabindex="0" role="button"><div class="fc-front">' + esc(fc.front) + '</div><div class="fc-back ar" dir="rtl" lang="ar">' + esc(fc.back) + '</div></div>';
+  }).join('');
+  return '<section><h2>Flashcards (' + m.flashcards.length + ')</h2><p class="note">Tap a card to flip it.</p><div class="fc-grid">' + cards + '</div></section>';
+}
+function bindFlashcards(){
+  document.querySelectorAll('.fc').forEach(function(el){
+    function flip(){ el.classList.toggle('flipped'); }
+    el.addEventListener('click', flip);
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } });
+  });
+}
+
+/* ---------- quiz center ---------- */
 function quizCenterView(){
   var p = prog();
   var rows = MODULES.map(function(m){
     var qs = qCount(m);
+    if (!qs){
+      return '<a class="card soon" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
+        '<span class="badge wait">⏳ Coming soon</span><div class="desc">The 50-question bank arrives with the lecture.</div></a>';
+    }
     var best = (p.examBest[m.id] != null) ? ' · best exam ' + p.examBest[m.id] + '%' : '';
-    var done = [0,1,2,3,4].filter(function(s){ return p.practice[m.id + '-' + s]; }).length;
+    var done = [0,1,2,3,4].filter(function(s){ return practiceDone(p, m.id + '-' + s); }).length;
     return '<a class="card" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
-      '<div class="desc">' + qs + '/50 questions · ' + done + '/5 practice sets done' + best + '</div>' +
-      (qs ? '' : '<span class="badge wait">Awaiting lecture</span>') + '</a>';
+      '<div class="desc">' + qs + '/50 questions · ' + done + '/5 practice sets done' + best + '</div></a>';
   }).join('');
   return topbar() + '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>Quiz Center</h2>' +
-    '<p>Per module: <strong>5 practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed exam</strong> of 50 questions with a detailed report. Banks are classified: ' +
-    '15 Syntax &amp; Operators, 15 Code Output Prediction, 10 Error Debugging, 10 Conceptual &amp; Modeling.</p></section>' +
+    '<p>Per module: <strong>5 practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed exam</strong> of 50 questions with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
     '<div class="grid">' + rows + '</div>';
 }
 
@@ -364,9 +433,10 @@ function quizCenterView(){
 function practiceHomeView(m){
   var p = prog();
   var sets = [0,1,2,3,4].map(function(s){
-    var done = p.practice[m.id + '-' + s];
+    var sc = practiceScore(p, m.id + '-' + s);
+    var done = practiceDone(p, m.id + '-' + s);
     return '<a class="card" href="#/practice/' + m.id + '/' + s + '"><h3>Set ' + (s+1) + '</h3>' +
-      '<div class="desc">10 questions · instant feedback' + (done ? ' · ✓ done' : '') + '</div></a>';
+      '<div class="desc">10 questions · instant feedback' + (sc ? ' · best ' + sc.score + '/' + sc.total : (done ? ' · ✓ done' : '')) + '</div></a>';
   }).join('');
   return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section><h2>Practice Sets — Module ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
@@ -385,142 +455,83 @@ function runPractice(m, setIdx){
 function practiceEngine(m, setIdx){
   var qs = m.questions.slice(setIdx*10, setIdx*10+10);
   if (qs.length < 10) return;
-  var i = 0, score = 0, answered = false;
+  runQuestionList(qs, function(score, wrong){
+    var p = prog();
+    var key = m.id + '-' + setIdx;
+    var prev = practiceScore(p, key);
+    if (!prev || score > prev.score) p.practice[key] = {done: true, score: score, total: qs.length};
+    else p.practice[key] = {done: true, score: prev.score, total: prev.total};
+    saveProg(p);
+  }, {back: '#/practice/' + m.id, backLabel: 'Back to sets', mid: m.id});
+}
+/* Shared practice runner with option shuffle, marks, and redo-wrong. */
+function runQuestionList(origQs, onFinish, ctx){
+  var qs = origQs;
+  var i = 0, score = 0, answered = false, wrong = [];
   var body = document.getElementById('q-body'), prog = document.getElementById('q-progress'), bar = document.getElementById('q-bar');
   function render(){
     answered = false;
     var q = qs[i];
     prog.textContent = 'Question ' + (i+1) + ' of ' + qs.length;
     bar.style.width = (i / qs.length * 100) + '%';
+    var order = shuffle([0,1,2,3]);
     var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question">' + esc(q.q) + '</div>';
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
-    h += '<div id="opts">' + q.options.map(function(o, j){ return '<button class="q-opt" type="button" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div>';
-    h += '<div class="ar ar-box" id="ar-q"></div><div id="q-foot"></div>';
+    h += '<div id="opts">' + order.map(function(orig){
+      return '<button class="q-opt" type="button" data-orig="' + orig + '">' + esc(q.options[orig]) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="ar ar-box" id="ar-q" dir="rtl" lang="ar"></div><div id="q-foot"></div>';
     body.innerHTML = h;
+    enhanceCodeBlocks();
     body.querySelectorAll('.q-opt').forEach(function(b){
-      b.addEventListener('click', function(){ pick(parseInt(b.getAttribute('data-j'), 10)); });
+      b.addEventListener('click', function(){ pick(parseInt(b.getAttribute('data-orig'), 10)); });
     });
   }
-  function pick(j){
+  function pick(origIdx){
     if (answered) return; answered = true;
-    var q = qs[i], ok = j === q.answer;
-    if (ok) score++;
-    body.querySelectorAll('.q-opt').forEach(function(b, jj){
+    var q = qs[i], ok = origIdx === q.answer;
+    if (ok) score++; else wrong.push(q);
+    body.querySelectorAll('.q-opt').forEach(function(b){
       b.disabled = true;
-      if (jj === q.answer) b.classList.add('correct');
-      else if (jj === j) b.classList.add('wrong');
+      var o = parseInt(b.getAttribute('data-orig'), 10);
+      if (o === q.answer) b.classList.add('correct');
+      else if (o === origIdx) b.classList.add('wrong');
     });
     if (q.ar){ var ab = document.getElementById('ar-q'); ab.textContent = q.ar; ab.classList.add('show'); }
     var foot = document.getElementById('q-foot');
     var nb = document.createElement('button');
     nb.className = 'btn'; nb.style.marginTop = '10px';
-    nb.textContent = (i + 1 < qs.length) ? 'Next question' : 'Finish set';
+    nb.textContent = (i + 1 < qs.length) ? 'Next question' : 'Finish';
     nb.addEventListener('click', function(){ if (i + 1 < qs.length){ i++; render(); } else finish(); });
     foot.appendChild(nb);
   }
   function finish(){
     bar.style.width = '100%';
-    var p = prog2(); p.practice[m.id + '-' + setIdx] = true; saveProg(p);
-    body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
-      '<p>' + Math.round(score / qs.length * 100) + '%</p>' +
-      '<a class="btn" href="#/practice/' + m.id + '">Back to sets</a> <a class="btn ghost" href="#/m/' + m.id + '">Module page</a></div>';
+    onFinish(score, wrong);
+    var h = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
+      '<p>' + Math.round(score / qs.length * 100) + '%</p><div style="margin-top:10px">';
+    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">Redo the ' + wrong.length + ' you missed</button> ';
+    h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/m/' + ctx.mid + '">Module page</a></div></div>';
+    body.innerHTML = h;
+    var rb = document.getElementById('redo-wrong');
+    if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; i = 0; score = 0; render(); });
   }
-  function prog2(){ return prog ? (function(){ var p = loadProg(); p.read = p.read||{}; p.practice = p.practice||{}; p.examBest = p.examBest||{}; return p; })() : {}; }
   render();
-}
-/* ---------- full module exam ---------- */
-function examView(m){
-  if (qCount(m) < 50){
-    return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-      '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
-      '<div class="q-banner">The full exam unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
-  }
-  return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-    '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
-    '<p><span class="timer" id="timer"></span></p>' +
-    '<div class="q-banner">50 questions, one sitting, ' + EXAM_MINUTES + ' minutes. The timer submits automatically when it ends. No feedback until the report.</div>' +
-    '<div id="exam-body"></div>' +
-    '<button class="btn" id="exam-submit" type="button">Submit exam</button></section>';
-}
-var examTimer = null;
-function examEngine(m){
-  var qs = m.questions;
-  if (qs.length < 50) return;
-  var answers = new Array(qs.length).fill(-1);
-  var body = document.getElementById('exam-body');
-  body.innerHTML = qs.map(function(q, i){
-    var h = '<div style="border-top:1px solid var(--line);padding:12px 0">' +
-      '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div>' +
-      '<div style="font-weight:700;margin-bottom:6px">' + (i+1) + '. ' + esc(q.q) + '</div>';
-    if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
-    h += q.options.map(function(o, j){
-      return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + i + '" value="' + j + '"> ' + esc(o) + '</label>';
-    }).join('') + '</div>';
-    return h;
-  }).join('');
-  body.addEventListener('change', function(e){
-    var nm = e.target.name;
-    if (nm && nm.indexOf('eq') === 0) answers[parseInt(nm.slice(2), 10)] = parseInt(e.target.value, 10);
-  });
-  var remaining = EXAM_MINUTES * 60;
-  var tEl = document.getElementById('timer');
-  function tick(){
-    var mm = Math.floor(remaining/60), ss = remaining%60;
-    tEl.textContent = '⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
-    if (remaining <= 0){ clearInterval(examTimer); submit(); return; }
-    remaining--;
-  }
-  examTimer = setInterval(tick, 1000); tick();
-  var submitted = false;
-  function submit(){
-    if (submitted) return; submitted = true;
-    clearInterval(examTimer);
-    var score = 0, perCat = {}, review = [];
-    qs.forEach(function(q, i){
-      var ok = answers[i] === q.answer;
-      if (ok) score++;
-      var c = q.cat; perCat[c] = perCat[c] || {n:0, ok:0};
-      perCat[c].n++; if (ok) perCat[c].ok++;
-      if (!ok) review.push({i:i, q:q, chosen: answers[i] >= 0 ? q.options[answers[i]] : '—'});
-    });
-    var pct = Math.round(score / qs.length * 100);
-    var p = loadProg(); p.read = p.read||{}; p.practice = p.practice||{}; p.examBest = p.examBest||{};
-    if (p.examBest[m.id] == null || pct > p.examBest[m.id]) p.examBest[m.id] = pct;
-    saveProg(p);
-    var catRows = Object.keys(perCat).map(function(c){
-      return '<div class="progress-row"><span class="lbl">' + esc(CATS[c] || c) + '</span>' +
-        '<span class="p-bar"><div style="width:' + Math.round(perCat[c].ok/perCat[c].n*100) + '%"></div></span>' +
-        '<span class="pct">' + perCat[c].ok + '/' + perCat[c].n + '</span></div>';
-    }).join('');
-    var revHtml = review.length ? '<h3 style="margin-top:14px">Review (' + review.length + ' to fix)</h3>' +
-      review.map(function(r){
-        return '<div class="item" style="border-top:1px dashed var(--line);padding:9px 0;font-size:.92rem"><strong>' + (r.i+1) + '. ' + esc(r.q.q) + '</strong><br>' +
-          'Your answer: ' + esc(r.chosen) + ' — Correct: ' + esc(r.q.options[r.q.answer]) +
-          (r.q.ar ? '<div class="ar" style="color:var(--muted)">' + esc(r.q.ar) + '</div>' : '') + '</div>';
-      }).join('') : '<p style="margin-top:12px">Full mark — nothing to review.</p>';
-    document.getElementById('exam-submit').style.display = 'none';
-    body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div><p>' + pct + '%</p>' +
-      '<p>' + (pct >= 80 ? 'Excellent.' : pct >= 50 ? 'Good — review the misses below.' : 'Go back through the lesson, then retake.') + '</p></div>' +
-      '<h3 style="text-align:left">Report by category</h3>' + catRows + '<div class="q-review">' + revHtml + '</div>' +
-      '<div style="margin-top:14px"><a class="btn" href="#/m/' + m.id + '">Module page</a></div>';
-    window.scrollTo(0, 0);
-  }
-  document.getElementById('exam-submit').addEventListener('click', submit);
 }
 
 /* ---------- cheat sheet ---------- */
 function cheatsheetView(){
   var rows = CHEATSHEET.map(function(c, i){
     return '<tr data-i="' + i + '"><td><code>' + esc(c.cmd) + '</code></td>' +
-      '<td class="code-cell"><code>' + esc(c.ex) + '</code></td>' +
-      '<td class="ar">' + esc(c.ar) + '</td><td style="white-space:nowrap;color:var(--muted);font-size:.78rem">M' + c.m + '</td></tr>';
+      '<td><code>' + esc(c.ex) + '</code></td>' +
+      '<td class="ar" dir="rtl" lang="ar">' + esc(c.ar) + '</td><td style="white-space:nowrap;color:var(--muted);font-size:.78rem">M' + c.m + '</td></tr>';
   }).join('');
   return topbar() + '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>MATLAB Command Cheat Sheet</h2>' +
     '<input class="cs-search" id="cs-q" type="search" placeholder="Search a command or topic… / ابحث عن أمر…">' +
-    '<table class="cs-table"><thead><tr><th>Command</th><th>Example</th><th class="ar">الشرح</th><th>Module</th></tr></thead>' +
-    '<tbody id="cs-body">' + rows + '</tbody></table>' +
-    '<p class="note" style="margin-top:10px">Seeded from the course structure commands; grows with every lecture.</p></section>';
+    '<div class="cs-wrap"><table class="cs-table"><thead><tr><th>Command</th><th>Example</th><th class="ar">الشرح</th><th>Module</th></tr></thead>' +
+    '<tbody id="cs-body">' + rows + '</tbody></table></div>' +
+    '<p class="note" style="margin-top:10px">Grows with every lecture.</p></section>';
 }
 function bindCheatsheet(){
   var q = document.getElementById('cs-q');
@@ -534,6 +545,171 @@ function bindCheatsheet(){
     });
   });
 }
+/* ---------- full module exam ---------- */
+function examView(m){
+  if (qCount(m) < 50){
+    return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
+      '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
+      '<div class="q-banner">The full exam unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
+  }
+  return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
+    '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
+    '<div class="q-banner">50 questions, ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
+    '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
+    '<div id="exam-body"></div>' +
+    '<div class="exam-bar"><span class="timer" id="timer"></span>' +
+    '<span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
+    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">Submit exam</button></div></section>';
+}
+var examTimer = null;
+function newAttempt(m){
+  var order = shuffle(m.questions.map(function(_, i){ return i; }));
+  var optOrder = {};
+  order.forEach(function(qi){ optOrder[qi] = shuffle([0,1,2,3]); });
+  return {order: order, optOrder: optOrder, answers: {}, flags: {}, endsAt: Date.now() + EXAM_MINUTES * 60000};
+}
+function examEngine(m){
+  var qs = m.questions;
+  if (qs.length < 50) return;
+  var p = prog();
+  var attempt = p.examAttempt[m.id];
+  if (!attempt || !attempt.order || attempt.order.length !== 50) attempt = null;
+  var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
+  if (!attempt) { attempt = newAttempt(m); }
+  var submitted = false;
+
+  function saveAttempt(){
+    var pp = prog(); pp.examAttempt[m.id] = attempt; saveProg(pp);
+  }
+  function clearAttempt(){
+    var pp = prog(); delete pp.examAttempt[m.id]; saveProg(pp);
+  }
+  function answeredCount(){ return Object.keys(attempt.answers).length; }
+
+  var body = document.getElementById('exam-body');
+  body.innerHTML = attempt.order.map(function(qi, pos){
+    var q = qs[qi];
+    var h = '<div class="exam-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0">' +
+      '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div>' +
+      '<fieldset><legend>' + (pos+1) + '. ' + esc(q.q) +
+      '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>';
+    if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
+    h += attempt.optOrder[qi].map(function(orig){
+      return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + orig + '"> ' + esc(q.options[orig]) + '</label>';
+    }).join('');
+    return h + '</fieldset></div>';
+  }).join('');
+  enhanceCodeBlocks();
+
+  /* restore saved answers + flags */
+  Object.keys(attempt.answers).forEach(function(pos){
+    var inp = body.querySelector('input[name="eq' + pos + '"][value="' + attempt.answers[pos] + '"]');
+    if (inp) inp.checked = true;
+  });
+  Object.keys(attempt.flags).forEach(function(pos){
+    if (attempt.flags[pos]){
+      var fb = body.querySelector('.flag-btn[data-pos="' + pos + '"]');
+      if (fb) fb.classList.add('on');
+    }
+  });
+
+  var strip = document.getElementById('qstrip');
+  function renderStrip(){
+    strip.innerHTML = attempt.order.map(function(qi, pos){
+      var cls = (attempt.answers[pos] != null ? 'ans' : '') + (attempt.flags[pos] ? ' flag' : '');
+      return '<button type="button" class="' + cls.trim() + '" data-pos="' + pos + '">' + (pos+1) + '</button>';
+    }).join('');
+    strip.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var el = document.getElementById('eq' + b.getAttribute('data-pos'));
+        if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+    });
+    document.getElementById('answered-count').textContent = 'Answered ' + answeredCount() + ' of 50';
+  }
+  renderStrip();
+
+  body.addEventListener('change', function(e){
+    var nm = e.target.name;
+    if (nm && nm.indexOf('eq') === 0){
+      attempt.answers[parseInt(nm.slice(2), 10)] = parseInt(e.target.value, 10);
+      saveAttempt(); renderStrip();
+    }
+  });
+  body.addEventListener('click', function(e){
+    var fb = e.target.closest('.flag-btn');
+    if (!fb) return;
+    var pos = fb.getAttribute('data-pos');
+    attempt.flags[pos] = !attempt.flags[pos];
+    if (!attempt.flags[pos]) delete attempt.flags[pos];
+    fb.classList.toggle('on');
+    saveAttempt(); renderStrip();
+  });
+
+  var tEl = document.getElementById('timer');
+  function tick(){
+    var remaining = Math.max(0, Math.round((attempt.endsAt - Date.now()) / 1000));
+    var mm = Math.floor(remaining/60), ss = remaining%60;
+    tEl.textContent = '⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+    if (remaining <= 0){ clearInterval(examTimer); submit(true); }
+  }
+  examTimer = setInterval(tick, 1000); tick();
+
+  function submit(auto){
+    if (submitted) return;
+    var n = answeredCount();
+    if (!auto && n < 50){
+      if (!window.confirm('You answered ' + n + ' of 50. Submit anyway?')) return;
+    }
+    submitted = true;
+    clearInterval(examTimer);
+    var score = 0, perCat = {};
+    attempt.order.forEach(function(qi, pos){
+      var q = qs[qi], ok = attempt.answers[pos] === q.answer;
+      if (ok) score++;
+      var c = q.cat; perCat[c] = perCat[c] || {n:0, ok:0};
+      perCat[c].n++; if (ok) perCat[c].ok++;
+    });
+    var pct = Math.round(score / 50 * 100);
+    var pp = prog();
+    if (pp.examBest[m.id] == null || pct > pp.examBest[m.id]) pp.examBest[m.id] = pct;
+    delete pp.examAttempt[m.id]; saveProg(pp);
+
+    var catRows = Object.keys(perCat).map(function(c){
+      return '<div class="progress-row"><span class="lbl">' + esc(CATS[c] || c) + '</span>' +
+        '<span class="p-bar"><div style="width:' + Math.round(perCat[c].ok/perCat[c].n*100) + '%"></div></span>' +
+        '<span class="pct">' + perCat[c].ok + '/' + perCat[c].n + '</span></div>';
+    }).join('');
+    var reviewHtml = attempt.order.map(function(qi, pos){
+      var q = qs[qi];
+      var yours = attempt.answers[pos];
+      var ok = yours === q.answer;
+      var opts = q.options.map(function(o, j){
+        var mark = '';
+        if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ correct</strong>';
+        else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ your answer</strong>';
+        return '<div style="margin-inline-start:14px">' + esc(o) + mark + '</div>';
+      }).join('');
+      return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + esc(q.q) + '</strong>' +
+        (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
+        (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
+        (q.ar ? '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:4px">' + esc(q.ar) + '</div>' : '') +
+        '</div>';
+    }).join('');
+    document.querySelector('.exam-bar').style.display = 'none';
+    strip.style.display = 'none';
+    body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / 50</div><p>' + pct + '%</p>' +
+      '<p>' + (pct >= 80 ? 'Excellent.' : pct >= 50 ? 'Good — review below.' : 'Go back through the lesson, then retake.') + '</p></div>' +
+      '<h3 style="text-align:left">Report by topic</h3>' + catRows +
+      '<h3 style="text-align:left;margin-top:14px">Full review (all 50)</h3><div class="q-review">' + reviewHtml + '</div>' +
+      '<div style="margin-top:14px"><a class="btn" href="#/exam/' + m.id + '">Retake (shuffled)</a> <a class="btn ghost" href="#/m/' + m.id + '">Module page</a></div>';
+    enhanceCodeBlocks();
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('exam-submit').addEventListener('click', function(){ submit(false); });
+  if (expiredOnLoad) submit(true);
+  else saveAttempt();
+}
 
 /* ---------- router ---------- */
 function route(){
@@ -541,25 +717,27 @@ function route(){
   var h = location.hash.replace(/^#\/?/, '');
   var parts = h.split('/');
   var app = document.getElementById('app');
+  var title = 'MATLAB & Symbolic Math Hub | Mechanics 37';
+  function go(html, t){ app.innerHTML = html; if (t) document.title = t + ' — ' + title; else document.title = title; window.scrollTo(0,0); }
   if (parts[0] === 'm' && parts[1]){
     var m = modById(parseInt(parts[1], 10));
-    if (m){ app.innerHTML = moduleView(m); bindDropdown(); bindArToggles(); bindMarkRead(m); bindFlashcards(); window.scrollTo(0,0); return; }
+    if (m){ go(moduleView(m), 'Module ' + m.id + ': ' + m.title); afterRender(); bindMarkRead(m); bindFlashcards(); return; }
   }
-  if (parts[0] === 'quiz'){ app.innerHTML = quizCenterView(); bindDropdown(); window.scrollTo(0,0); return; }
+  if (parts[0] === 'quiz'){ go(quizCenterView(), TITLES.quiz); afterRender(); return; }
   if (parts[0] === 'practice' && parts[1]){
     var m2 = modById(parseInt(parts[1], 10));
     if (m2){
-      if (parts[2] != null){ app.innerHTML = runPractice(m2, parseInt(parts[2], 10)); bindDropdown(); practiceEngine(m2, parseInt(parts[2], 10)); }
-      else { app.innerHTML = practiceHomeView(m2); bindDropdown(); }
-      window.scrollTo(0,0); return;
+      if (parts[2] != null){ go(runPractice(m2, parseInt(parts[2], 10)), 'Practice Set ' + (parseInt(parts[2], 10)+1) + ' — Module ' + m2.id); afterRender(); practiceEngine(m2, parseInt(parts[2], 10)); }
+      else { go(practiceHomeView(m2), 'Practice Sets — Module ' + m2.id); afterRender(); }
+      return;
     }
   }
   if (parts[0] === 'exam' && parts[1]){
     var m3 = modById(parseInt(parts[1], 10));
-    if (m3){ app.innerHTML = examView(m3); bindDropdown(); examEngine(m3); window.scrollTo(0,0); return; }
+    if (m3){ go(examView(m3), 'Full Exam — Module ' + m3.id); afterRender(); examEngine(m3); return; }
   }
-  if (parts[0] === 'cheatsheet'){ app.innerHTML = cheatsheetView(); bindDropdown(); bindCheatsheet(); window.scrollTo(0,0); return; }
-  app.innerHTML = homeView(); bindDropdown(); window.scrollTo(0,0);
+  if (parts[0] === 'cheatsheet'){ go(cheatsheetView(), TITLES.cheatsheet); afterRender(); bindCheatsheet(); return; }
+  go(homeView(), TITLES.home); afterRender();
 }
 window.addEventListener('hashchange', route);
 route();
