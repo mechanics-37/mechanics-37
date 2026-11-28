@@ -92,7 +92,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 @media(min-width:640px){.fc-grid{grid-template-columns:1fr 1fr}}
 .fc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:70px}
 .fc-front{font-weight:700;direction:ltr;text-align:left}
-.fc-back{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.fc-back{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;white-space:pre-line}
 .fc.flipped{background:var(--accent-soft);border-color:var(--accent)}
 .fc.flipped .fc-back{display:block}
 .lesson-body h3{margin-top:16px}
@@ -117,6 +117,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 <footer>MATLAB &amp; Symbolic Math Hub — Mechanics 37 &middot; <a href="index.html" style="color:var(--muted)">صفحة الدفعة</a></footer>
 <script src="module1.js"></script>
 <script src="module2.js"></script>
+<script src="module3.js"></script>
 <script>
 var MODULES = [
  {id:1, title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
@@ -212,10 +213,35 @@ var CHEATSHEET = [
  {m:6, cmd:"solve",    ex:"solve(x^2==4,x)",ar:"حل المعادلات رمزياً بدون قيم عددية"},
  {m:7, cmd:"Integrator",ex:"1/s block",    ar:"لبنة التكامل في Simulink — بتحول المعدل لقيمة متراكمة"},
  {m:7, cmd:"Gain",     ex:"Gain = k",      ar:"لبنة ضرب الإشارة في ثابت"},
- {m:7, cmd:"Scope",    ex:"Scope block",   ar:"لبنة عرض الإشارة مع الزمن (زي الشاشة)"}
+ {m:7, cmd:"Scope",    ex:"Scope block",   ar:"لبنة عرض الإشارة مع الزمن (زي الشاشة)"},
+ {m:2, cmd:"diag", ex:"diag([1 2 3])", ar:"بيطلع العناصر القطرية من مصفوفة، أو بيبني مصفوفة قطرية من متجه"},
+ {m:2, cmd:"sum / min", ex:"sum([1 2 3]) → 6", ar:"sum مجموع العناصر، min أصغر عنصر"},
+ {m:2, cmd:"sqrt", ex:"sqrt(25) → 5", ar:"الجذر التربيعي"},
+ {m:3, cmd:"triu / tril", ex:"triu(A)", ar:"بتاخد الجزء العلوي (triu) أو السفلي (tril) من المصفوفة وتصفّر الباقي"},
+ {m:3, cmd:"fliplr / flipud", ex:"flipud(A)", ar:"قلب المصفوفة أفقي (يمين-شمال) أو رأسي (فوق-تحت)"},
+ {m:3, cmd:"inv", ex:"inv(A)*B", ar:"المعكوس المصفوفي: بيحل AX=B لكن أبطأ وأقل دقة من القسمة اليسارية"},
+ {m:3, cmd:"find", ex:"find(A>5)", ar:"بيرجع الأدلة الخطية للعناصر المتحققة للشرط (العد عمود بعمود)"},
+ {m:3, cmd:"A \\ B", ex:"x = A\\B", ar:"القسمة اليسارية: الطريقة المعتمدة لحل أنظمة المعادلات الخطية (أسرع وأدق من inv)"},
+ {m:3, cmd:"plot", ex:"plot(x,y,'r--o')", ar:"رسم منحنى ثنائي الأبعاد؛ النمط بيحدد اللون وشكل الخط ورمز النقاط"},
+ {m:3, cmd:"grid on", ex:"grid on", ar:"بتظهر خطوط الشبكة في نافذة الرسم"},
+ {m:3, cmd:"xlabel / ylabel / title", ex:"xlabel('Time')", ar:"عناوين المحاور وعنوان الرسم"},
+ {m:3, cmd:"axis", ex:"axis([0 10 -1 1])", ar:"تحديد حدود المحاور يدوياً؛ axis equal بيساوي المقاييس"},
+ {m:3, cmd:"hold on / off", ex:"hold on", ar:"تثبيت الرسم الحالي عشان الأوامر الجاية ترسم فوقه، وhold off بيلغي التثبيت"},
+ {m:3, cmd:"legend", ex:"legend('y1','y2')", ar:"مربع توضيحي بيسمي المنحنيات في الرسم"},
+ {m:3, cmd:"stairs / stem", ex:"stem(n,x)", ar:"stairs رسم درجي، stem نقاط منفصلة بسيقان رأسية"},
+ {m:3, cmd:"pie", ex:"pie([30 50 20])", ar:"رسم دائري (فطيرة) للنسب"},
+ {m:3, cmd:"scatter / area", ex:"scatter(x,y)", ar:"scatter نقاط مبعثرة، area مساحة معبأة تحت المنحنى"},
+ {m:3, cmd:"semilogx / semilogy / loglog", ex:"loglog(x,y)", ar:"محاور لوغاريتمية: x بس، y بس، أو الاثنين مع بعض"},
+ {m:3, cmd:"fplot", ex:"fplot('sin(x)',[0 pi])", ar:"رسم دالة مباشرة من نصها على مجال محدد بدون متجهات"},
+ {m:3, cmd:"quiver", ex:"quiver(x,y,u,v)", ar:"رسم المجالات المتجهة بأسهم اتجاهية"},
+ {m:3, cmd:"comet", ex:"comet(x,y)", ar:"رسم متحرك لمسار نقطة على المنحنى"},
+ {m:3, cmd:"compass / rose", ex:"compass(3+4i)", ar:"compass أعداد مركبة كأسهم من الأصل، rose مدرج اتجاهي"},
+ {m:3, cmd:"cla / close", ex:"close all", ar:"cla بتمسح محتوى الشكل الحالي، close بتقفل نافذة الرسم"},
+
 ];
 
 if (typeof HUB_MODULE_2 !== 'undefined'){ MODULES[1].lessonHtml = HUB_MODULE_2.lessonHtml; MODULES[1].questions = HUB_MODULE_2.questions; MODULES[1].flashcards = HUB_MODULE_2.flashcards; }
+if (typeof HUB_MODULE_3 !== 'undefined'){ MODULES[2].lessonHtml = HUB_MODULE_3.lessonHtml; MODULES[2].questions = HUB_MODULE_3.questions; MODULES[2].flashcards = HUB_MODULE_3.flashcards; }
 if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
 var CATS = {syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
 var EXAM_MINUTES = 60;
