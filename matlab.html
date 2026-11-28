@@ -118,6 +118,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 <script src="module1.js"></script>
 <script src="module2.js"></script>
 <script src="module3.js"></script>
+<script src="module4.js"></script>
 <script>
 var MODULES = [
  {id:1, title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
@@ -230,10 +231,17 @@ var CHEATSHEET = [
  {m:3, cmd:"comet", ex:"comet(x,y)", ar:"رسم متحرك لمسار نقطة على المنحنى"},
  {m:3, cmd:"compass / rose", ex:"compass(3+4i)", ar:"compass أعداد مركبة كأسهم من الأصل، rose مدرج اتجاهي"},
  {m:3, cmd:"cla / close", ex:"close all", ar:"cla بتمسح محتوى الشكل الحالي، close بتقفل نافذة الرسم"},
+ {m:4, cmd:"edit", ex:"edit cone", ar:"بيفتح المحرر لإنشاء أو تعديل ملف M"},
+ {m:4, cmd:"F5 / Run", ex:"F5", ar:"تشغيل ملف M من المحرر (أو كتابة اسم الملف في نافذة الأوامر)"},
+ {m:4, cmd:"type", ex:"type cone", ar:"بيطبع محتوى ملف M في نافذة الأوامر للقراءة بس، بيحميك من التعديل بالغلط"},
+ {m:4, cmd:"tic / toc", ex:"tic, toc", ar:"مؤقت: tic بتبدأ وtoc بترجع الزمن المنقضي"},
+ {m:4, cmd:"[a,b] = f(...)", ex:"[a,f] = calc(x)", ar:"استقبال مخارج متعددة من دالة: متغيرات بعدد المخارج وبنفس الترتيب"},
+ {m:4, cmd:"global", ex:"global h", ar:"متغير عام بتشوفو الدوال ومساحة العمل مع بعض (استخدمو بحذر)"},
 
 ];
 
 if (typeof HUB_MODULE_2 !== 'undefined'){ MODULES[1].lessonHtml = HUB_MODULE_2.lessonHtml; MODULES[1].questions = HUB_MODULE_2.questions; MODULES[1].flashcards = HUB_MODULE_2.flashcards; }
+if (typeof HUB_MODULE_4 !== 'undefined'){ MODULES[3].lessonHtml = HUB_MODULE_4.lessonHtml; MODULES[3].questions = HUB_MODULE_4.questions; MODULES[3].flashcards = HUB_MODULE_4.flashcards; }
 if (typeof HUB_MODULE_3 !== 'undefined'){ MODULES[2].lessonHtml = HUB_MODULE_3.lessonHtml; MODULES[2].questions = HUB_MODULE_3.questions; MODULES[2].flashcards = HUB_MODULE_3.flashcards; }
 if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
 var CATS = {syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
