@@ -34,3 +34,19 @@ No changes to `js/app.js` or `css/main.css`: tabs, routes, the dashboard, and th
 ## Deploy
 
 Every push to `main` deploys via GitHub Pages. The live site must stay deployable after every commit: one fix per commit, no absolute production-domain links.
+
+## الإصدارات والتحديث التلقائي (Releases)
+
+Every push to `main` triggers the **Stamp version on deploy** workflow (`.github/workflows/stamp.yml`), which:
+
+1. writes the new version (UTC timestamp + short commit SHA) into `version.json`;
+2. rewrites every `?v=` asset URL in `index.html` and `404.html`, the baked `window.M37_VERSION` in `index.html`, and the icon URLs in `manifest.json` to that version;
+3. commits the stamp (`chore: stamp version … [skip ci]`), which GitHub Pages then deploys.
+
+Nobody bumps `?v=` by hand: edit any file, commit, and the stamp follows automatically.
+
+Returning visitors always get the newest build: `js/update.js` fetches `version.json` with `cache: 'no-store'` on every load and whenever the tab regains focus. If it differs from the `window.M37_VERSION` baked into the running page, the page reloads once through a cache-busting `?u=<version>` URL; a sessionStorage guard prevents reload loops. Exam attempts and all progress live in `localStorage` (`js/state.js`), so the reload loses nothing.
+
+There is no service worker and no offline cache. The only caches are the browser's normal HTTP cache (GitHub Pages sends `max-age=600`) and the versioned `?v=` URLs, which change on every deploy.
+
+When adding a new asset, reference it with any `?v=x` suffix in `index.html` (or `404.html` / `manifest.json`); the workflow replaces the value on the next deploy.
