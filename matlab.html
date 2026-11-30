@@ -72,6 +72,7 @@ code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9e
 .p-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
 .p-bar>div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
 .pct{flex:0 0 44px;text-align:left;font-size:.82rem;color:var(--muted)}
+.progress-row .soon-note{flex:1;background:#faf9f5;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-progress{color:var(--muted);font-size:.9rem;margin-bottom:8px}
 .q-question{font-size:1.15rem;font-weight:700;margin-bottom:14px}
 .q-opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 16px;font-size:1rem;font-family:inherit;color:inherit;cursor:pointer;margin-bottom:9px;transition:border-color .15s,background .15s}
@@ -374,7 +375,7 @@ function homeView(){
   var rows = MODULES.map(function(m){
     if (!moduleHasContent(m)){
       return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">Module ' + m.id + ': ' + esc(m.title.split(':')[0]) + '</span>' +
-        '<span class="pct" dir="rtl" lang="ar" style="color:var(--muted);font-size:.85rem">لسه ما اترفع ليها محتوى</span></div>';
+        '<span class="soon-note" dir="rtl" lang="ar">لسه ما اترفع ليها محتوى</span></div>';
     }
     var pct = modulePct(m, p);
     return '<div class="progress-row"><span class="lbl">Module ' + m.id + ': ' + esc(m.title.split(':')[0]) + '</span>' +
