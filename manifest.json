@@ -1,0 +1,16 @@
+{
+  "name": "صفحة ميكانيكا ٣٧",
+  "short_name": "ميكانيكا ٣٧",
+  "description": "مواد السمستر كلها في مكان واحد: شرح، بنك أسئلة، وامتحانات تفاعلية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/mechanics-37/",
+  "scope": "/mechanics-37/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0a5c48",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
