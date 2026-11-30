@@ -23,13 +23,9 @@ function homeView(){
 
   ${openHtml}
 
-  <!-- ===== Subjects: name-only cards for the seven upcoming subjects ===== -->
+  <!-- ===== Divider + coming-soon subjects ===== -->
+  <div class="divider" id="subjects-title"><span class="tick steel"></span><span class="divider-label">قريباً · قيد التجهيز</span></div>
   <section id="subjects" aria-labelledby="subjects-title">
-    <div class="sec-head">
-      <div>
-        <h2 class="sec-title"><span class="tick steel"></span><span id="subjects-title">مواد السمستر — قريباً</span></h2>
-      </div>
-    </div>
 
     <div class="tools">
       <label class="search">
