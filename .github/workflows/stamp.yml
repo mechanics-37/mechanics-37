@@ -1,0 +1,39 @@
+name: Stamp version on deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version-stamp
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    if: "!contains(github.event.head_commit.message, 'chore: stamp version')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp version into version.json, index.html, 404.html and manifest.json
+        run: |
+          set -e
+          V="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          printf '{"version":"%s"}\n' "$V" > version.json
+          sed -i -E "s/\?v=[A-Za-z0-9._-]+/?v=$V/g" index.html 404.html
+          sed -i -E "s/window\.M37_VERSION=\"[^\"]*\"/window.M37_VERSION=\"$V\"/" index.html
+          sed -i -E "s#\"(icon[-a-z0-9]*\.(svg|png))(\?v=[A-Za-z0-9._-]+)?\"#\"\1?v=$V\"#g" manifest.json
+          echo "stamped $V"
+      - name: Commit the stamp
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add version.json index.html 404.html manifest.json
+          if git diff --cached --quiet; then
+            echo "already stamped; nothing to do"
+          else
+            git commit -m "chore: stamp version $V [skip ci]"
+            git push
+          fi
