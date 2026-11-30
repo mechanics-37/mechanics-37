@@ -70,7 +70,7 @@ function homeHeaderHtml(){
 function subjectHeaderHtml(subj){
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
-      var items = MODULES.map(function(m){
+      var items = (subj.modules || []).map(function(m){
         return '<a href="#/' + subj.id + '/module/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
       }).join('');
       return '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' + esc(sec.title) + ' ▾</button>' +
