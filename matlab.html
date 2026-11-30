@@ -246,7 +246,7 @@ if (typeof HUB_MODULE_2 !== 'undefined'){ MODULES[1].lessonHtml = HUB_MODULE_2.l
 if (typeof HUB_MODULE_4 !== 'undefined'){ MODULES[3].lessonHtml = HUB_MODULE_4.lessonHtml; MODULES[3].questions = HUB_MODULE_4.questions; MODULES[3].flashcards = HUB_MODULE_4.flashcards; }
 if (typeof HUB_MODULE_3 !== 'undefined'){ MODULES[2].lessonHtml = HUB_MODULE_3.lessonHtml; MODULES[2].questions = HUB_MODULE_3.questions; MODULES[2].flashcards = HUB_MODULE_3.flashcards; }
 if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
-var CATS = {syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
+var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
 var EXAM_MINUTES = 60;
 
 /* ---------- progress & exam attempt (localStorage) ---------- */
@@ -413,7 +413,7 @@ function moduleView(m){
     '<p>' + esc(m.desc) + '</p>' +
     '<div class="ar ar-box" id="ar-mod-' + m.id + '" dir="rtl" lang="ar">' + esc(m.ar) + '</div>' + arToggle('ar-mod-' + m.id) +
     '<div style="margin-top:14px">' +
-    (qCount(m) ? '<a class="btn" href="#/practice/' + m.id + '">Practice Sets (5 × 10)</a>' +
+    (qCount(m) ? '<a class="btn" href="#/practice/' + m.id + '">Practice Sets (' + Math.ceil(qCount(m)/10) + ' × 10)</a>' +
                  '<a class="btn ghost" href="#/exam/' + m.id + '">Full Module Exam (50 questions)</a>'
                : '<span class="note">Quizzes unlock when the question bank is filled (50 questions per module).</span>') +
     '</div>' + resumeNote + '</section>' +
@@ -461,25 +461,30 @@ function quizCenterView(){
         '<span class="badge wait">⏳ Coming soon</span><div class="desc">The 50-question bank arrives with the lecture.</div></a>';
     }
     var best = (p.examBest[m.id] != null) ? ' · best exam ' + p.examBest[m.id] + '%' : '';
-    var done = [0,1,2,3,4].filter(function(s){ return practiceDone(p, m.id + '-' + s); }).length;
+    var nSets = Math.ceil(qs/10);
+    var done = 0;
+    for (var s = 0; s < nSets; s++){ if (practiceDone(p, m.id + '-' + s)) done++; }
     return '<a class="card" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
-      '<div class="desc">' + qs + '/50 questions · ' + done + '/5 practice sets done' + best + '</div></a>';
+      '<div class="desc">' + qs + ' questions · ' + done + '/' + nSets + ' practice sets done' + best + '</div></a>';
   }).join('');
   return topbar() + '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>Quiz Center</h2>' +
-    '<p>Per module: <strong>5 practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed exam</strong> of 50 questions with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
+    '<p>Per module: <strong>practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed exam</strong> of 50 questions drawn at random from the module bank, with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
     '<div class="grid">' + rows + '</div>';
 }
 
 /* ---------- practice ---------- */
 function practiceHomeView(m){
   var p = prog();
-  var sets = [0,1,2,3,4].map(function(s){
+  var nSets = Math.ceil(qCount(m)/10);
+  var cards = [];
+  for (var s = 0; s < nSets; s++){
     var sc = practiceScore(p, m.id + '-' + s);
     var done = practiceDone(p, m.id + '-' + s);
-    return '<a class="card" href="#/practice/' + m.id + '/' + s + '"><h3>Set ' + (s+1) + '</h3>' +
-      '<div class="desc">10 questions · instant feedback' + (sc ? ' · best ' + sc.score + '/' + sc.total : (done ? ' · ✓ done' : '')) + '</div></a>';
-  }).join('');
+    cards.push('<a class="card" href="#/practice/' + m.id + '/' + s + '"><h3>Set ' + (s+1) + '</h3>' +
+      '<div class="desc">10 questions · instant feedback' + (sc ? ' · best ' + sc.score + '/' + sc.total : (done ? ' · ✓ done' : '')) + '</div></a>');
+  }
+  var sets = cards.join('');
   return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section><h2>Practice Sets — Module ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
 }
@@ -516,7 +521,7 @@ function runQuestionList(origQs, onFinish, ctx){
     var q = qs[i];
     prog.textContent = 'Question ' + (i+1) + ' of ' + qs.length;
     bar.style.width = (i / qs.length * 100) + '%';
-    var order = shuffle([0,1,2,3]);
+    var order = shuffle(q.options.map(function(_, j){ return j; }));
     var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question">' + fmtInline(q.q) + '</div>';
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += '<div id="opts">' + order.map(function(orig){
@@ -596,7 +601,7 @@ function examView(m){
   }
   return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
-    '<div class="q-banner">50 questions, ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
+    '<div class="q-banner">50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
     '<div id="exam-body"></div>' +
     '<div class="exam-bar"><span class="timer" id="timer"></span>' +
@@ -605,17 +610,17 @@ function examView(m){
 }
 var examTimer = null;
 function newAttempt(m){
-  var order = shuffle(m.questions.map(function(_, i){ return i; }));
+  var order = shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
   var optOrder = {};
-  order.forEach(function(qi){ optOrder[qi] = shuffle([0,1,2,3]); });
-  return {order: order, optOrder: optOrder, answers: {}, flags: {}, endsAt: Date.now() + EXAM_MINUTES * 60000};
+  order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
+  return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, endsAt: Date.now() + EXAM_MINUTES * 60000};
 }
 function examEngine(m){
   var qs = m.questions;
   if (qs.length < 50) return;
   var p = prog();
   var attempt = p.examAttempt[m.id];
-  if (!attempt || !attempt.order || attempt.order.length !== 50) attempt = null;
+  if (!attempt || !attempt.order || attempt.order.length !== 50 || attempt.bank !== m.questions.length) attempt = null;
   var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
   if (!attempt) { attempt = newAttempt(m); }
   var submitted = false;
