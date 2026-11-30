@@ -48,7 +48,7 @@ function homeView(){
 }
 function homeCards(){
   var cards = window.M37_REGISTRY.subjects.filter(function(s){ return !s.open; }).map(function(s){
-    return '<article class="card" data-name="' + s.dataName + '">' +
+    return '<article class="card soon-card" data-name="' + s.dataName + '">' +
       '<div class="card-top"><span class="icon-box">' + s.icon + '</span>' +
       '<span class="status soon">قريباً</span></div>' +
       '<h3>' + s.title + '</h3>' +
