@@ -125,7 +125,7 @@ function examView(m){
       '<div class="q-banner">The full exam unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
   }
   return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-    '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
+    '<section class="exam-sec"><h2>Full Module Exam — Module ' + m.id + '</h2>' +
     '<div class="q-banner">50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
     '<div id="exam-body"></div>' +
