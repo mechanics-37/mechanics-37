@@ -95,7 +95,7 @@ function homeView(){
   var cards = DATA.map(function(s){
     var inner = '<span class="icon">' + s.icon + '</span>' +
       '<h2>' + esc(s.name) + '</h2><div class="en">' + esc(s.en) + '</div>' +
-      '<div class="meta">' + (s.soon ? 'بنفتحها أول ما يوصلنا محتواها' : esc(s.status)) + ' ' + badge(s) + '</div>';
+      '<div class="meta">' + (s.soon ? 'لسه ما اترفع ليها محتوى' : esc(s.status)) + ' ' + badge(s) + '</div>';
     if (s.soon) return '<div class="card soon">' + inner + '</div>';
     return '<a class="card" href="' + (s.href || ('#/s/' + s.slug)) + '">' + inner + '</a>';
   }).join('');
