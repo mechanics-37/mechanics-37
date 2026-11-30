@@ -5,14 +5,18 @@ function quizCenterView(){
   var rows = MODULES.map(function(m){
     var qs = qCount(m);
     if (!qs){
-      return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
+      return '<a class="card soon"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
         '<span class="badge wait">⏳ Coming soon</span><div class="desc">The 50-question bank arrives with the lecture.</div></a>';
     }
     var best = (p.examBest[m.id] != null) ? ' · best exam ' + p.examBest[m.id] + '%' : '';
     var nSets = Math.ceil(qs/10);
-    var done = 0;
-    for (var s = 0; s < nSets; s++){ if (practiceDone(p, m.id + '-' + s)) done++; }
-    return '<a class="card" href="#/matlab/module/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
+    var done = 0, target = 0, found = false;
+    for (var s = 0; s < nSets; s++){
+      if (practiceDone(p, m.id + '-' + s)) done++;
+      else if (!found){ target = s; found = true; }
+    }
+    /* card starts a quiz: the module's first unfinished practice set (set 0 when all are done) */
+    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
       '<div class="desc">' + qs + ' questions · ' + done + '/' + nSets + ' practice sets done' + best + '</div></a>';
   }).join('');
   return '<nav class="back"><a href="#/matlab">← Dashboard</a></nav>' +
