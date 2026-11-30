@@ -102,7 +102,7 @@
   .mark-37 .n3{fill:#b7bcc2}
   .mark-37 .n7{fill:#d3af37}
 
-  /* ---------- Top bar (dark charcoal, sticky, with search) ---------- */
+  /* ---------- Top bar (dark charcoal, sticky) ---------- */
   .topbar{
     position:sticky;top:0;z-index:50;
     background:var(--char-2);
@@ -119,19 +119,6 @@
   .brand-sub{font-size:12.5px;color:#b6ad97;line-height:1.35}
   .brand-sub .latin{font-size:11.5px;color:#d9c98f}
   .brand-sub .sep{color:var(--gold-bright);font-weight:700}
-  .hsearch{
-    flex:1 1 190px;max-width:350px;margin-inline-start:auto;
-    display:flex;align-items:center;gap:9px;
-    background:rgba(255,255,255,.07);border:1px solid rgba(245,239,221,.28);
-    border-radius:6px;padding:0 13px;min-height:46px;
-  }
-  .hsearch:focus-within{border-color:var(--gold-bright);background:rgba(255,255,255,.11)}
-  .hsearch svg{color:#b6ad97;flex:none}
-  .hsearch input{
-    border:none;outline:none;background:transparent;color:#f5efdd;
-    font-family:inherit;font-size:16px;width:100%;min-height:44px;
-  }
-  .hsearch input::placeholder{color:#a29a83}
   .topnav{display:flex;align-items:center;gap:2px}
   .topnav a{
     text-decoration:none;font-weight:600;font-size:14.5px;color:#d8d0ba;
@@ -145,9 +132,6 @@
     color:#f2c94c;display:grid;place-items:center;
   }
   .theme-btn:hover{background:rgba(255,255,255,.14)}
-  @media (max-width:640px){
-    .hsearch{order:5;flex-basis:100%;max-width:none;margin-inline-start:0}
-  }
 
   /* ---------- Shared buttons ---------- */
   .btn{
@@ -156,12 +140,6 @@
     border:1px solid transparent;transition:transform .15s ease, background .15s ease;
   }
   .btn:active{transform:scale(.98)}
-  .btn-gold{background:var(--gold-bright);color:#221a04}
-  .btn-gold:hover{background:#e9c65a}
-  .btn-ghost{background:rgba(255,255,255,.05);color:var(--hero-ink);border-color:rgba(245,239,221,.32)}
-  .btn-ghost:hover{background:rgba(255,255,255,.12)}
-  .btn-dark{background:var(--char);color:#f5efdd;text-align:center;justify-content:center}
-  .btn-dark:hover{background:#000;color:#f2c94c}
 
   /* ---------- Course-nav dropdown in the shared header ---------- */
   .dd{position:relative}
@@ -197,106 +175,45 @@
 
 
 /* ===== Home (batch page) — scoped under .m37home ===== */
-.m37home /* ---------- Hero (the dark section) ---------- */
-  .hero{
-    margin-top:22px;border-radius:8px;overflow:hidden;position:relative;
-    background:
-      radial-gradient(720px 340px at 85% -60px, rgba(211,175,55,.15), transparent 62%),
-      linear-gradient(155deg, #2a2822 0%, var(--char-2) 78%);
-    color:var(--hero-ink);
-    box-shadow:var(--shadow);
-    border-top:3px solid var(--gold-bright);
-  }
-.m37home .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 44px),
-      repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 44px);
-  }
-.m37home .hero-in{position:relative;display:grid;grid-template-columns:1.22fr .98fr;gap:38px;padding:46px 42px 42px}
-@media (max-width:900px){.m37home .hero-in{grid-template-columns:1fr;padding:32px 22px 28px;gap:30px}
- }
-.m37home .hero-id{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.m37home .hero-mark{
-    width:112px;height:112px;flex:none;border-radius:50%;overflow:hidden;
-    background:#1c1c1c;border:1px solid rgba(211,175,55,.45);
-  }
-.m37home .hero-mark img{width:100%;height:100%;object-fit:cover;display:block}
-.m37home .hero-lockup .latin{font-size:clamp(19px,2.6vw,24px);font-weight:700;line-height:1.15;color:#f5efdd}
-.m37home .hero-lockup .latin .sust{color:#c3c8ce}
-.m37home .hero-lockup .latin .mech{color:var(--gold-bright)}
-.m37home .hero-lockup .latin .pipe{color:#8f8875;font-weight:500}
-.m37home .hero-lockup .ar{font-size:13.5px;color:var(--hero-muted);font-weight:600;margin-top:3px}
-.m37home .hero h1{
-    margin:22px 0 12px;font-size:clamp(29px,4.4vw,44px);font-weight:900;line-height:1.4;
-  }
-.m37home .hero h1 .hl{color:var(--gold-bright)}
-.m37home .hero p.lead{margin:0;color:var(--hero-muted);font-size:clamp(16px,2vw,17.5px);max-width:34em}
-.m37home .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.m37home /* countdown card */
-  .count-card{
-    background:rgba(255,255,255,.05);border:1px solid rgba(211,175,55,.38);
-    border-radius:8px;padding:24px 22px;align-self:start;
-  }
-.m37home .count-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
-.m37home .count-label .date{font-size:13px;font-weight:600;color:var(--hero-muted)}
-.m37home .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
-.m37home .count-cell{
-    background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--gold-bright);
-    border-radius:6px;padding:12px 4px 9px;text-align:center;
-  }
-.m37home .count-num{font-family:"Cairo",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-variant-numeric:tabular-nums;color:#f2c94c}
-.m37home .count-unit{font-size:12px;color:var(--hero-muted);font-weight:600}
-.m37home /* ---------- Stats band (light) ---------- */
-  .stats{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:22px;
-    background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;
-    box-shadow:var(--shadow-sm);
-  }
-.m37home .stat{padding:20px 18px;text-align:center}
-.m37home .stat + .stat{border-inline-start:1px solid var(--line-soft)}
-.m37home .stat-num{font-family:"Cairo",sans-serif;font-weight:900;font-size:28px;line-height:1.2;color:var(--gold)}
-.m37home .stat-lbl{font-size:13px;color:var(--muted);font-weight:600;margin-top:2px}
 .m37home /* ---------- Sections ---------- */
   section{margin-top:54px}
 .m37home .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .m37home .sec-title{display:flex;align-items:center;gap:11px;margin:0;font-size:clamp(21px,3vw,26px);font-weight:800;line-height:1.4}
 .m37home .sec-title .tick{width:10px;height:10px;background:var(--gold-bright);flex:none;transform:skewX(-18deg)}
 .m37home .sec-title .tick.steel{background:var(--steel)}
-.m37home /* ---------- Featured (MATLAB, .m37home the one available subject) ---------- */
-  .featured{
+.m37home /* ---------- Available subject link-cards (the whole card is the link) ---------- */
+  .open-card{
+    display:block;text-decoration:none;color:inherit;
     background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold-bright);border-radius:8px;
-    box-shadow:var(--shadow);overflow:hidden;
+    box-shadow:var(--shadow);padding:22px 24px 20px;margin-bottom:16px;max-width:640px;
+    transition:transform .15s ease, box-shadow .15s ease;
   }
-.m37home .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),460px));gap:16px}
-  .m37home .featured-main{padding:24px 24px 20px}
-@media (max-width:640px){.m37home .featured-main{padding:20px 18px 16px}
+.m37home .open-card:hover{transform:translateY(-2px);box-shadow:0 22px 46px -18px rgba(35,33,27,.30)}
+@media (max-width:640px){.m37home .open-card{padding:18px 20px 16px}
  }
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-.m37home .featured h3{margin:0 0 2px;font-size:clamp(20px,2.6vw,25px);font-weight:900;line-height:1.4}
-.m37home .featured .en{color:var(--muted);font-size:13.5px;font-weight:600}
-.m37home .featured p.desc{color:var(--ink-2);margin:10px 0 0;font-size:15px;max-width:36em}
-  .m37home .featured .btn{margin-top:16px}
-  .m37home .feat-prog{display:flex;align-items:center;gap:10px;margin-top:16px}
-  .m37home .feat-prog .lbl{font-size:13.5px;font-weight:700;color:var(--ink-2);flex:none}
-  .m37home .feat-prog .p-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
-  .m37home .feat-prog .p-bar>div{height:100%;background:var(--gold-bright);border-radius:999px;transition:width .3s ease}
-  .m37home .feat-prog .pct{flex:none;font-size:13px;color:var(--muted)}
-.m37home /* ---------- Subjects (name-only cards) ---------- */
-  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
-.m37home .search{
-    flex:1 1 260px;display:flex;align-items:center;gap:10px;
-    background:var(--surface);border:1px solid var(--line);border-radius:6px;
-    padding:0 16px;min-height:52px;
+.m37home .open-card h3{margin:0 0 2px;font-size:clamp(20px,2.6vw,25px);font-weight:900;line-height:1.4}
+.m37home .open-card .en{color:var(--muted);font-size:13.5px;font-weight:600}
+.m37home .open-card p.desc{color:var(--ink-2);margin:10px 0 0;font-size:15px;max-width:36em}
+.m37home .open-card .enter{display:inline-block;margin-top:14px;font-weight:700;font-size:14.5px;color:var(--gold)}
+.m37home /* ---------- Divider between available and coming soon ---------- */
+  .divider{
+    display:flex;align-items:center;gap:14px;margin:64px 0 34px;color:var(--muted);
   }
-.m37home .search:focus-within{border-color:var(--gold-bright);box-shadow:0 0 0 3px var(--gold-tint)}
-.m37home .search svg{color:var(--muted);flex:none}
-.m37home .search input{
-    border:none;outline:none;background:transparent;color:var(--ink);
-    font-family:inherit;font-size:16px;width:100%;min-height:48px;
+.m37home .divider::before,.m37home .divider::after{
+    content:"";flex:1;border-top:2px dashed var(--line);
   }
-.m37home .search input::placeholder{color:var(--muted)}
-.m37home .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.m37home .divider .divider-label{font-weight:800;font-size:clamp(18px,2.6vw,22px);color:var(--ink-2)}
+.m37home .divider .tick{width:10px;height:10px;background:var(--steel);flex:none;transform:skewX(-18deg)}
+.m37home /* ---------- Countdown badge in the top bar (days only) ---------- */
+  .count-badge{
+    margin-inline-start:auto;
+    font-family:"Cairo",sans-serif;font-weight:800;font-size:13.5px;line-height:1.4;
+    color:#f2c94c;background:rgba(211,175,55,.13);
+    border:1px solid rgba(211,175,55,.45);border-radius:999px;
+    padding:6px 14px;white-space:nowrap;
+  }
+.m37home /* ---------- Subjects grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:960px){.m37home .grid{grid-template-columns:repeat(2,1fr)}
  }
 @media (max-width:600px){.m37home .grid{grid-template-columns:1fr}
@@ -306,6 +223,19 @@
     padding:22px 20px;display:flex;flex-direction:column;
     box-shadow:var(--shadow-sm);
   }
+.m37home /* coming-soon cards: decoration kept, clearly not clickable (no :hover rule on purpose) */
+  .soon-card{
+    opacity:.6;cursor:default;
+    background-image:repeating-linear-gradient(45deg, transparent 0 8px, rgba(0,0,0,.04) 8px 16px);
+  }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .m37home .soon-card{
+    background-image:repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,.05) 8px 16px);
+  }
+}
+:root[data-theme="dark"] .m37home .soon-card{
+  background-image:repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,.05) 8px 16px);
+}
 .m37home .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .m37home .icon-box{
     width:52px;height:52px;border-radius:6px;flex:none;
@@ -318,15 +248,6 @@
 .m37home .status.soon{background:var(--steel-tint);color:var(--steel)}
 .m37home .card h3{margin:15px 0 1px;font-size:19px;font-weight:800;line-height:1.45}
 .m37home .card .en{color:var(--muted);font-size:12.5px;font-weight:600}
-.m37home .empty{
-    display:none;text-align:center;padding:44px 20px;color:var(--ink-2);
-    background:var(--surface);border:1px dashed var(--line);border-radius:8px;
-  }
-.m37home .empty.show{display:block}
-.m37home .empty b{font-family:"Cairo",sans-serif;font-size:18px;color:var(--ink);display:block;margin-bottom:4px}
-.m37home .empty .matlab-hint{display:none;margin-top:12px}
-.m37home .empty .matlab-hint.show{display:block}
-.m37home .empty .matlab-hint a{color:var(--gold);font-weight:700}
 .m37home /* soon-note inside closed course cards */
   .card .soon-note{margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:500}
 
@@ -434,6 +355,13 @@
 .m37hub .flag-btn.on{background:var(--warn-soft);border-style:solid;font-weight:700}
 :focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:6px}
 
+
+/* ===== Available-subject card: saved-progress bar (fed by each subject's own progress hook) ===== */
+.m37home .feat-prog{display:flex;align-items:center;gap:10px;margin-top:14px}
+.m37home .feat-prog .prog-lbl{font-size:13.5px;font-weight:700;color:var(--ink-2);flex:none}
+.m37home .feat-prog .p-bar{flex:1;display:block;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.m37home .feat-prog .p-fill{display:block;height:100%;background:var(--gold-bright);border-radius:999px;transition:width .3s ease}
+.m37home .feat-prog .pct{flex:none;font-size:13px;color:var(--muted);direction:ltr}
 
 /* ===== Compact subject header (hub): slimmer brand row, theme button inline, tighter nav strip ===== */
 .m37hub .topbar-in{min-height:56px;padding-block:6px;gap:8px 12px}
