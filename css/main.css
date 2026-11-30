@@ -418,6 +418,7 @@
 .m37hub .qstrip button.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
 .m37hub .qstrip button.flag{border-color:var(--warn);border-style:dashed}
 .m37hub .qstrip button.ans.flag{background:var(--warn-soft)}
+.m37hub .exam-sec{padding-bottom:140px} /* room for the sticky exam bar: question text never ends up unreachable behind it */
 .m37hub .exam-bar{position:sticky;bottom:0;z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(35,33,27,.10)}
 .m37hub .exam-bar .timer{font-weight:700;color:var(--bad);font-size:1.05rem}
 .m37hub .exam-q fieldset{border:none}
