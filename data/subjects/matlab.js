@@ -143,3 +143,5 @@ var CHEATSHEET = [
 var CS_SORTED = CHEATSHEET.slice().sort(function(a, b){ return a.m - b.m; });
 var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
 var EXAM_MINUTES = 60;
+/* the subject owns its modules: the shell (js/app.js) reads them from here, never from the global */
+window.M37_SUBJECT_MATLAB.modules = MODULES;
