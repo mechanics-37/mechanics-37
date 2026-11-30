@@ -1,0 +1,196 @@
+/* ===== Mechanics 37 — shared identity: black, gold, silver (SUST Mechanics) =====
+   Loaded by every page on the site. Page-specific styles stay in the page. */
+
+  :root{
+    color-scheme: light;
+    --bg:#f6f3ec;
+    --bg-soft:#efeadd;
+    --surface:#ffffff;
+    --surface-2:#faf7ef;
+    --ink:#23211b;
+    --ink-2:#514b3e;
+    --muted:#7f7867;
+    --line:#ddd5c0;
+    --line-soft:#eae3d0;
+    --gold:#8a6508;
+    --gold-bright:#d3af37;
+    --gold-deep:#6d5105;
+    --gold-tint:#f7edd0;
+    --gold-tint-2:#eeda9f;
+    --steel:#5b636d;
+    --steel-tint:#e9ebed;
+    --char:#26241f;
+    --char-2:#1c1c1c;
+    --hero-ink:#f5efdd;
+    --hero-muted:#c9bfa4;
+    --shadow:0 18px 40px -18px rgba(35,33,27,.22);
+    --shadow-sm:0 8px 22px -10px rgba(35,33,27,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --bg:#161513;
+      --bg-soft:#1b1a17;
+      --surface:#201f1c;
+      --surface-2:#26241f;
+      --ink:#efe9d7;
+      --ink-2:#c4bba3;
+      --muted:#968e7a;
+      --line:#3a362b;
+      --line-soft:#2c2a23;
+      --gold:#e2ba41;
+      --gold-bright:#e9c65a;
+      --gold-deep:#cfa62e;
+      --gold-tint:#33290e;
+      --gold-tint-2:#453713;
+      --steel:#a7aeb6;
+      --steel-tint:#282a2d;
+      --char:#26241f;
+      --char-2:#1c1c1c;
+      --hero-ink:#f5efdd;
+      --hero-muted:#c9bfa4;
+      --shadow:0 18px 40px -18px rgba(0,0,0,.55);
+      --shadow-sm:0 8px 22px -10px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#161513;
+    --bg-soft:#1b1a17;
+    --surface:#201f1c;
+    --surface-2:#26241f;
+    --ink:#efe9d7;
+    --ink-2:#c4bba3;
+    --muted:#968e7a;
+    --line:#3a362b;
+    --line-soft:#2c2a23;
+    --gold:#e2ba41;
+    --gold-bright:#e9c65a;
+    --gold-deep:#cfa62e;
+    --gold-tint:#33290e;
+    --gold-tint-2:#453713;
+    --steel:#a7aeb6;
+    --steel-tint:#282a2d;
+    --char:#26241f;
+    --char-2:#1c1c1c;
+    --hero-ink:#f5efdd;
+    --hero-muted:#c9bfa4;
+    --shadow:0 18px 40px -18px rgba(0,0,0,.55);
+    --shadow-sm:0 8px 22px -10px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.head-font{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--gold-bright);color:#221a04}
+  .latin{font-family:"Oswald","Cairo",sans-serif;letter-spacing:.06em}
+
+  .wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+
+  /* ---------- 37 mark ---------- */
+  .mark-37{display:block}
+  .mark-37 .n3{fill:#b7bcc2}
+  .mark-37 .n7{fill:#d3af37}
+
+  /* ---------- Top bar (dark charcoal, sticky, with search) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--char-2);
+    border-bottom:2px solid var(--gold-bright);
+  }
+  .topbar-in{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-block:9px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px;color:#f5efdd}
+  .brand-emblem{
+    width:58px;height:58px;flex:none;border-radius:50%;overflow:hidden;
+    border:2px solid var(--gold-bright);background:#1c1c1c;
+  }
+  .brand-emblem img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand-name{font-family:"Cairo",sans-serif;font-weight:800;font-size:18px;line-height:1.25}
+  .brand-sub{font-size:12.5px;color:#b6ad97;line-height:1.35}
+  .brand-sub .latin{font-size:11.5px;color:#d9c98f}
+  .brand-sub .sep{color:var(--gold-bright);font-weight:700}
+  .hsearch{
+    flex:1 1 190px;max-width:350px;margin-inline-start:auto;
+    display:flex;align-items:center;gap:9px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(245,239,221,.28);
+    border-radius:6px;padding:0 13px;min-height:46px;
+  }
+  .hsearch:focus-within{border-color:var(--gold-bright);background:rgba(255,255,255,.11)}
+  .hsearch svg{color:#b6ad97;flex:none}
+  .hsearch input{
+    border:none;outline:none;background:transparent;color:#f5efdd;
+    font-family:inherit;font-size:16px;width:100%;min-height:44px;
+  }
+  .hsearch input::placeholder{color:#a29a83}
+  .topnav{display:flex;align-items:center;gap:2px}
+  .topnav a{
+    text-decoration:none;font-weight:600;font-size:14.5px;color:#d8d0ba;
+    padding:10px 11px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .topnav a:hover{background:rgba(255,255,255,.08);color:#fff}
+  @media (max-width:1020px){ .topnav{display:none} }
+  .theme-btn{
+    width:46px;height:46px;flex:none;border-radius:6px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(245,239,221,.28);
+    color:#f2c94c;display:grid;place-items:center;
+  }
+  .theme-btn:hover{background:rgba(255,255,255,.14)}
+  @media (max-width:640px){
+    .hsearch{order:5;flex-basis:100%;max-width:none;margin-inline-start:0}
+  }
+
+  /* ---------- Shared buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font-weight:700;font-size:15.5px;border-radius:6px;padding:12px 22px;min-height:50px;
+    border:1px solid transparent;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:var(--gold-bright);color:#221a04}
+  .btn-gold:hover{background:#e9c65a}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--hero-ink);border-color:rgba(245,239,221,.32)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-dark{background:var(--char);color:#f5efdd;text-align:center;justify-content:center}
+  .btn-dark:hover{background:#000;color:#f2c94c}
+
+  /* ---------- Course-nav dropdown in the shared header ---------- */
+  .dd{position:relative}
+  .dd-btn{background:none;border:none;color:#d8d0ba;font-weight:600;font-size:14.5px;padding:10px 11px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center;font-family:inherit;cursor:pointer}
+  .dd-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+  .dd-menu{display:none;position:absolute;top:100%;inset-inline-start:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);min-width:min(300px,86vw);max-width:86vw;z-index:60;overflow:hidden;padding:6px 0}
+  .dd-menu.open{display:block}
+  .dd-menu a{display:block;padding:10px 16px;color:var(--ink);font-size:14px;text-decoration:none;white-space:normal}
+  .dd-menu a:hover{background:var(--gold-tint)}
+
+  /* ---------- Semantic status colors (course pages) ---------- */
+  :root{
+    --ok:#1d7a43; --ok-soft:#e2f2e7;
+    --bad:#b3362b; --bad-soft:#fbe7e4;
+    --warn:#8a6508; --warn-soft:#f7edd0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ok:#7cc79a; --ok-soft:#1e3329;
+      --bad:#e08a7e; --bad-soft:#3a2220;
+      --warn:#e2ba41; --warn-soft:#33290e;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ok:#7cc79a; --ok-soft:#1e3329;
+    --bad:#e08a7e; --bad-soft:#3a2220;
+    --warn:#e2ba41; --warn-soft:#33290e;
+  }
+
+/* ---------- Footer (light) ---------- */
+  footer{margin-top:46px;border-top:1px solid var(--line);padding:26px 0 40px}
+  .foot{color:var(--muted);font-size:13.5px}
