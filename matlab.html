@@ -435,8 +435,7 @@ function moduleView(m){
   } else {
     lessonHtml = '<div class="q-banner">⏳ Coming soon — the lecture content lands here as soon as it is sent.</div>';
   }
-  return
-    '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
+  return '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>Module ' + m.id + ': ' + esc(m.title) + '</h2>' +
     '<p><span class="badge wait">' + esc(m.lecture) + '</span>' + readBadge + examBest + '</p>' +
     '<p>' + esc(m.desc) + '</p>' +
