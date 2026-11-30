@@ -1,7 +1,5 @@
 /* Batch home renderer: hero, finals countdown, subject search, subject grid (from registry). */
 function homeView(){
-  var AR0 = "٠١٢٣٤٥٦٧٨٩";
-  function toArN(n){ return String(n).replace(/[0-9]/g, function(d){ return AR0[+d]; }); }
   var reg = window.M37_REGISTRY;
   var openSubs = reg.openSubjects();
   var feat = openSubs[0] || null;
@@ -26,12 +24,6 @@ function homeView(){
     </article>
   </section>` : '';
   return `
-
-  <!-- ===== Stats ===== -->
-  <div class="stats" aria-label="أرقام السمستر">
-    <div class="stat"><div class="stat-num" id="stat-days">٥٤</div><div class="stat-lbl">يوماً على الفاينل</div></div>
-    <div class="stat"><div class="stat-num">${toArN(openSubs.length)} من ${toArN(reg.subjects.length)}</div><div class="stat-lbl">مواد جاهزة</div></div>
-  </div>
 
   ${featHtml}
 
