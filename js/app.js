@@ -50,18 +50,11 @@ function brandHtml(sub){
     '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span> · ' + sub + '</span></span></a>';
 }
 
-/* ---------- home header (search + in-page scroll nav) ---------- */
+/* ---------- home header (brand + theme toggle only) ---------- */
 function homeHeaderHtml(){
   return '<div class="wrap topbar-in">' +
     brandHtml('مواد السمستر في مكان واحد') +
-    '<label class="hsearch">' +
-      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>' +
-      '<input id="header-search" type="search" placeholder="ابحث عن مادة…" aria-label="ابحث عن مادة من الشريط العلوي" />' +
-    '</label>' +
-    '<nav class="topnav" aria-label="التنقل الرئيسي">' +
-      '<a href="#/" data-scroll="subjects">المواد</a>' +
-      '<a href="#/" data-scroll="countdown">العدّاد</a>' +
-    '</nav>' +
+    '<span class="count-badge" id="count-badge" role="status"></span>' +
     THEME_BTN +
   '</div>';
 }
@@ -134,15 +127,6 @@ function goHome(){
   initHome();
 }
 
-/* in-header nav on home scrolls instead of routing */
-document.addEventListener('click', function(e){
-  var a = e.target && e.target.closest ? e.target.closest('a[data-scroll]') : null;
-  if (!a) return;
-  e.preventDefault();
-  var el = document.getElementById(a.getAttribute('data-scroll'));
-  if (el) el.scrollIntoView({behavior:'smooth'});
-});
-
 /* ---------- subject routing ---------- */
 function routeSubject(subj, parts){
   setChrome('m37hub', subj);
@@ -176,7 +160,6 @@ function routeSubject(subj, parts){
 /* ---------- router ---------- */
 function route(){
   if (window.examTimer){ clearInterval(examTimer); examTimer = null; }
-  if (window.M37HomeTimer){ clearInterval(window.M37HomeTimer); window.M37HomeTimer = null; }
   var h = location.hash.replace(/^#\/?/, '');
   /* legacy hub hashes from the pre-SPA site */
   var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
@@ -186,7 +169,6 @@ function route(){
     location.replace('#/matlab/' + mapped);
     return;
   }
-  if (h === 'subjects' || h === 'countdown' || h === 'top'){ location.replace('#/'); return; }
   var parts = h.split('/').filter(function(x){ return x; });
   if (!parts.length){ goHome(); return; }
   var entry = window.M37_REGISTRY.byId(parts[0]);
