@@ -79,7 +79,7 @@
     --shadow-sm:0 8px 22px -10px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:auto}
+  html{scroll-behavior:smooth}
   body{
     margin:0;
     background:var(--bg);
@@ -271,7 +271,7 @@
 .m37home .featured-main{padding:30px 30px 26px}
 @media (max-width:640px){.m37home .featured-main{padding:24px 20px 20px}
  }
-@media (prefers-reduced-motion: reduce){ }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 .m37home .featured h3{margin:0 0 2px;font-size:clamp(23px,3.2vw,30px);font-weight:900;line-height:1.4}
 .m37home .featured .en{color:var(--muted);font-size:13.5px;font-weight:600}
 .m37home .featured p.desc{color:var(--ink-2);margin:12px 0 0;font-size:15.5px;max-width:36em}
@@ -328,8 +328,8 @@
 /* ===== MATLAB subject views — scoped under .m37hub ===== */
 .m37hub /* ===== MATLAB hub: course components on the shared identity (identity.css) ===== */
 .wrap{max-width:860px;margin-inline:auto;padding:20px 16px 64px}
-@media (max-width:1020px){.topnav{display:flex;order:6;flex-basis:100%;overflow-x:auto;padding-bottom:6px}
-.topnav a, .dd-btn{white-space:nowrap}
+@media (max-width:1020px){.m37hub .topnav{display:flex;order:6;flex-basis:100%;overflow-x:auto;padding-bottom:6px}
+.m37hub .topnav a, .m37hub .dd-btn{white-space:nowrap}
 
 }
 .m37hub .intro{margin:22px 0 18px}
