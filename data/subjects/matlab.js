@@ -10,7 +10,12 @@ window.M37_SUBJECT_MATLAB = {
     { id: "modules",    title: "Course Modules",  type: "modules" },
     { id: "quiz",       title: "Quiz Center",     type: "exam-center" },
     { id: "cheatsheet", title: "Cheat Sheet",     type: "cheatsheet" }
-  ]
+  ],
+  /* overall % of this subject's available content finished (lesson read + practice sets + exam),
+     the same metric as the hub dashboard tracker; the batch home reads this hook per open subject. */
+  progress: function(){
+    try{ return overallPct(prog()); }catch(e){ return null; }
+  }
 };
 var MODULES = [
  {id:1, title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
