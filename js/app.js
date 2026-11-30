@@ -190,7 +190,13 @@ function route(){
   routeSubject(subj, parts.slice(1));
 }
 
+/* same-page in-app links (href equals current hash) fire no hashchange - re-run the router so they still work (e.g. exam-result Retake) */
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+  if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); }
+});
 window.addEventListener('hashchange', route);
 route();
 })();
+
 
