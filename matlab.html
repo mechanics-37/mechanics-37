@@ -278,17 +278,19 @@ function esc(s){ var d = document.createElement('div'); d.textContent = s; retur
 function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
 function qCount(m){ return m.questions.length; }
 function lessonReady(m){ return (m.lesson && m.lesson.length > 0) || !!m.lessonHtml; }
+function moduleHasContent(m){ return lessonReady(m) || qCount(m) > 0; }
 function modulePct(m, p){
   var parts = 0, done = 0;
+  var sets = Math.ceil(qCount(m) / 10);
   parts++; if (p.read[m.id]) done++;
-  for (var s = 0; s < 5; s++){ parts++; if (practiceDone(p, m.id + '-' + s)) done++; }
+  for (var s = 0; s < sets; s++){ parts++; if (practiceDone(p, m.id + '-' + s)) done++; }
   parts++; if (p.examBest[m.id] != null) done++;
   return Math.round(done / parts * 100);
 }
 function overallPct(p){
   var t = 0, n = 0;
-  MODULES.forEach(function(m){ t += modulePct(m, p); n++; });
-  return Math.round(t / n);
+  MODULES.forEach(function(m){ if (!moduleHasContent(m)) return; t += modulePct(m, p); n++; });
+  return n ? Math.round(t / n) : 0;
 }
 function shuffle(arr){
   var a = arr.slice();
@@ -303,7 +305,7 @@ function topbar(){
     return '<a href="#/m/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
   }).join('');
   return '<div class="topbar"><h1>MATLAB &amp; Symbolic Math Hub</h1>' +
-    '<div class="sub">Computer Applications — Mechanics 37 · 7 modules · interactive quizzes</div>' +
+    '<div class="sub">Computer Applications — Mechanics 37 · ' + MODULES.filter(moduleHasContent).length + ' of 7 modules live · interactive quizzes</div>' +
     '<div class="topnav">' +
     '<a href="#/">Dashboard</a>' +
     '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">Course Modules ▾</button>' +
@@ -370,6 +372,10 @@ function afterRender(){
 function homeView(){
   var p = prog(), ov = overallPct(p);
   var rows = MODULES.map(function(m){
+    if (!moduleHasContent(m)){
+      return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">Module ' + m.id + ': ' + esc(m.title.split(':')[0]) + '</span>' +
+        '<span class="pct" dir="rtl" lang="ar" style="color:var(--muted);font-size:.85rem">لسه ما اترفع ليها محتوى</span></div>';
+    }
     var pct = modulePct(m, p);
     return '<div class="progress-row"><span class="lbl">Module ' + m.id + ': ' + esc(m.title.split(':')[0]) + '</span>' +
       '<span class="p-bar"><div style="width:' + pct + '%"></div></span><span class="pct">' + pct + '%</span></div>';
@@ -391,7 +397,7 @@ function homeView(){
     '<section><h2>Course Progress Tracker</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>Overall</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
     rows +
-    '<p class="note">Progress is saved on this device: lesson reading, the 5 practice sets, and the full exam per module.</p></section>' +
+    '<p class="note">Progress is saved on this device: lesson reading, practice sets, and the full exam — for each module that has content.</p></section>' +
     '<div class="grid">' + cards + '</div>';
 }
 
