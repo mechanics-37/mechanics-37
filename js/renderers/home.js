@@ -27,46 +27,6 @@ function homeView(){
   </section>` : '';
   return `
 
-  <!-- ===== Hero ===== -->
-  <div class="hero" id="countdown">
-    <div class="hero-in">
-      <div>
-        <div class="hero-id">
-          <span class="hero-mark">
-            <img src="" data-emblem alt="شعار دفعة ميكانيكا ٣٧ — الرقم ٣٧ بالفضي والذهبي" />
-          </span>
-          <div class="hero-lockup">
-            <div class="latin" dir="ltr"><span class="sust">SUST</span> <span class="pipe">|</span> <span class="mech">MECHANICS</span></div>
-            <div class="ar">دفعة ٣٧ · هندسة ميكانيكية · جامعة السودان</div>
-          </div>
-        </div>
-        <h1>كل مواد السمستر،<br />في مكان واحد — <span class="hl">من غير لفّ ودوران.</span></h1>
-        <p class="lead">مواد السمستر الثمانية وعدّاد الفاينل — في مكان واحد.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#/matlab">افتح مادة ماتلاب
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#subjects">تصفّح المواد
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="count-card" role="timer" aria-label="العد التنازلي للفاينل">
-        <div class="count-label">
-          <span>المتبقّي على الفاينل</span>
-          <span class="date">السبت ٢٣ يناير ٢٠٢٧</span>
-        </div>
-        <div class="count-grid">
-          <div class="count-cell"><div class="count-num" id="cd-days">٥٤</div><div class="count-unit">يوم</div></div>
-          <div class="count-cell"><div class="count-num" id="cd-hours">٠٠</div><div class="count-unit">ساعة</div></div>
-          <div class="count-cell"><div class="count-num" id="cd-mins">٠٠</div><div class="count-unit">دقيقة</div></div>
-          <div class="count-cell"><div class="count-num" id="cd-secs">٠٠</div><div class="count-unit">ثانية</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ===== Stats ===== -->
   <div class="stats" aria-label="أرقام السمستر">
     <div class="stat"><div class="stat-num" id="stat-days">٥٤</div><div class="stat-lbl">يوماً على الفاينل</div></div>
@@ -124,28 +84,14 @@ function initHome(){
     return s.replace(/[0-9]/g, function(d){ return AR[+d]; });
   }
 
-  /* ---- Countdown to finals: Sat 23 Jan 2027, 08:00 Khartoum (UTC+2) ---- */
+  /* ---- Finals countdown badge (top bar): days only, computed once on load ---- */
   var target = new Date("2027-01-23T08:00:00+02:00").getTime();
-  var elD = document.getElementById("cd-days"),
-      elH = document.getElementById("cd-hours"),
-      elM = document.getElementById("cd-mins"),
-      elS = document.getElementById("cd-secs"),
-      elStat = document.getElementById("stat-days");
-  function tick(){
+  var badge = document.getElementById("count-badge");
+  if (badge){
     var diff = target - Date.now();
     if (diff < 0) diff = 0;
-    var d = Math.floor(diff / 86400000),
-        h = Math.floor(diff % 86400000 / 3600000),
-        m = Math.floor(diff % 3600000 / 60000),
-        s = Math.floor(diff % 60000 / 1000);
-    elD.textContent = toAr(d);
-    elH.textContent = toAr(h, true);
-    elM.textContent = toAr(m, true);
-    elS.textContent = toAr(s, true);
-    if (elStat) elStat.textContent = toAr(d);
+    badge.textContent = "الفاينل بعد " + toAr(Math.floor(diff / 86400000)) + " يوماً";
   }
-  tick();
-  window.M37HomeTimer = setInterval(tick, 1000);
 
   /* ---- Subjects search by name (header search stays in sync) ---- */
   var input = document.getElementById("search"),
