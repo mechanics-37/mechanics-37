@@ -189,8 +189,11 @@ function route(){
   if (h === 'subjects' || h === 'countdown' || h === 'top'){ location.replace('#/'); return; }
   var parts = h.split('/').filter(function(x){ return x; });
   if (!parts.length){ goHome(); return; }
-  var subj = window.M37_REGISTRY.byId(parts[0]);
-  if (!subj || !subj.open){ location.replace('#/'); return; }
+  var entry = window.M37_REGISTRY.byId(parts[0]);
+  if (!entry || !entry.open){ location.replace('#/'); return; }
+  var data = window['M37_SUBJECT_' + entry.id.toUpperCase().replace(/-/g, '_')];
+  if (!data || !data.sections){ location.replace('#/'); return; }
+  var subj = Object.assign({}, entry, data);
   routeSubject(subj, parts.slice(1));
 }
 
