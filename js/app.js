@@ -54,6 +54,7 @@ function brandHtml(sub){
 function homeHeaderHtml(){
   return '<div class="wrap topbar-in">' +
     brandHtml('مواد السمستر في مكان واحد') +
+    '<span class="count-badge" id="count-badge" role="status"></span>' +
     THEME_BTN +
   '</div>';
 }
@@ -159,7 +160,6 @@ function routeSubject(subj, parts){
 /* ---------- router ---------- */
 function route(){
   if (window.examTimer){ clearInterval(examTimer); examTimer = null; }
-  if (window.M37HomeTimer){ clearInterval(window.M37HomeTimer); window.M37HomeTimer = null; }
   var h = location.hash.replace(/^#\/?/, '');
   /* legacy hub hashes from the pre-SPA site */
   var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
