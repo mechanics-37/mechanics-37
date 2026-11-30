@@ -95,12 +95,12 @@ function homeView(){
   var cards = DATA.map(function(s){
     var inner = '<span class="icon">' + s.icon + '</span>' +
       '<h2>' + esc(s.name) + '</h2><div class="en">' + esc(s.en) + '</div>' +
-      '<div class="meta">' + esc(s.status) + ' ' + badge(s) + '</div>';
+      '<div class="meta">' + (s.soon ? 'بنفتحها أول ما يوصلنا محتواها' : esc(s.status)) + ' ' + badge(s) + '</div>';
     if (s.soon) return '<div class="card soon">' + inner + '</div>';
     return '<a class="card" href="' + (s.href || ('#/s/' + s.slug)) + '">' + inner + '</a>';
   }).join('');
   return '<header class="hero"><h1>صفحة ميكانيكا ٣٧</h1>' +
-    '<p>مواد السمستر كلها في مكان واحد: هيكل كل مادة وشكل امتحانها، بنك أسئلة، وامتحان تفاعلي بتصحيح فوري لكل مادة. الامتحانات النهائية بتبدأ ٢٣ يناير ٢٠٢٧.</p>' +
+    '<p>مواد السمستر كلها في مكان واحد، والمحتوى بينزل مادة مادة: شرح، بنك أسئلة، وامتحان تفاعلي بتصحيح فوري. المفتوح حالياً: تطبيقات الحاسوب (ماتلاب). الامتحانات النهائية بتبدأ ٢٣ يناير ٢٠٢٧.</p>' +
     '<span class="pill">٨ مواد</span> <span class="pill">النهائي: ٢٣ يناير ٢٠٢٧</span></header>' +
     '<div class="phase-box"><h2>خطة المذاكرة</h2><ul>' +
     '<li><strong>المرحلة ١ (حتى ٢١ ديسمبر):</strong> الاقتصاد، التصميم ٢، الاحتراق، انتقال الحرارة</li>' +
