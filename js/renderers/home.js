@@ -1,5 +1,30 @@
 /* Batch home renderer: hero, finals countdown, subject search, subject grid (from registry). */
 function homeView(){
+  var AR0 = "٠١٢٣٤٥٦٧٨٩";
+  function toArN(n){ return String(n).replace(/[0-9]/g, function(d){ return AR0[+d]; }); }
+  var reg = window.M37_REGISTRY;
+  var openSubs = reg.openSubjects();
+  var feat = openSubs[0] || null;
+  var featHtml = feat ? `
+  <!-- ===== Featured: the open subject (from the registry) ===== -->
+  <section aria-labelledby="feat-title">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title"><span class="tick"></span><span id="feat-title">المتاح الآن</span></h2>
+      </div>
+    </div>
+
+    <article class="featured">
+      <div class="featured-main">
+        <h3>${feat.title}</h3>
+        <div class="en latin" dir="ltr" style="text-align:right">${feat.en}</div>
+        <p class="desc">${feat.desc}</p>
+        <a class="btn btn-dark" href="#/${feat.id}" style="margin-top:20px">${feat.cta}
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+        </a>
+      </div>
+    </article>
+  </section>` : '';
   return `
 
   <!-- ===== Hero ===== -->
@@ -45,28 +70,10 @@ function homeView(){
   <!-- ===== Stats ===== -->
   <div class="stats" aria-label="أرقام السمستر">
     <div class="stat"><div class="stat-num" id="stat-days">٥٤</div><div class="stat-lbl">يوماً على الفاينل</div></div>
-    <div class="stat"><div class="stat-num">١ من ٨</div><div class="stat-lbl">مواد جاهزة</div></div>
+    <div class="stat"><div class="stat-num">${toArN(openSubs.length)} من ${toArN(reg.subjects.length)}</div><div class="stat-lbl">مواد جاهزة</div></div>
   </div>
 
-  <!-- ===== Featured: MATLAB (the single MATLAB card on the page) ===== -->
-  <section aria-labelledby="feat-title">
-    <div class="sec-head">
-      <div>
-        <h2 class="sec-title"><span class="tick"></span><span id="feat-title">المتاح الآن</span></h2>
-      </div>
-    </div>
-
-    <article class="featured">
-      <div class="featured-main">
-        <h3>تطبيقات الحاسوب (ماتلاب)</h3>
-        <div class="en latin" dir="ltr" style="text-align:right">COMPUTER APPLICATIONS — MATLAB</div>
-        <p class="desc">٤ وحدات جاهزة من ٧ · محاضرة مباشرة كل جمعة</p>
-        <a class="btn btn-dark" href="#/matlab" style="margin-top:20px">افتح مادة ماتلاب
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
-        </a>
-      </div>
-    </article>
-  </section>
+  ${featHtml}
 
   <!-- ===== Subjects: name-only cards for the seven upcoming subjects ===== -->
   <section id="subjects" aria-labelledby="subjects-title">
