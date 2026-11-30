@@ -2,128 +2,133 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="MATLAB & Symbolic Math Hub — Computer Applications, Mechanics 37 (SUST): lessons, practice sets, timed exams, flashcards and a command cheat sheet.">
 <title>MATLAB &amp; Symbolic Math Hub | Mechanics 37</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a5c48">
+<meta name="theme-color" content="#26241f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ميكانيكا ٣٧">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="emblem-192.png" type="image/png">
+<link rel="apple-touch-icon" href="emblem-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="identity.css">
+<script src="identity.js"></script>
 <style>
-:root{
-  --bg:#f6f4ef; --card:#ffffff; --ink:#1d2b2a; --muted:#5f6d6b;
-  --accent:#0e7a5f; --accent-soft:#e2f2ec; --warn:#9a6a00; --warn-soft:#fdf3dd;
-  --line:#e6e2d8; --radius:16px;
-  --ok:#137a3f; --ok-soft:#e3f4e9; --bad:#b3362b; --bad-soft:#fbe7e4;
+/* ===== MATLAB hub: course components on the shared identity (identity.css) ===== */
+.wrap{max-width:860px;margin-inline:auto;padding:20px 16px 64px}
+@media (max-width:1020px){
+  .topnav{display:flex;order:6;flex-basis:100%;overflow-x:auto;padding-bottom:6px}
+  .topnav a,.dd-btn{white-space:nowrap}
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo','Tajawal',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
-.topbar{background:linear-gradient(135deg,#0e7a5f,#0a5c48);color:#fff;border-radius:var(--radius);padding:22px 24px;margin-bottom:18px}
-.topbar h1{font-size:1.5rem;margin-bottom:4px}
-.topbar .sub{opacity:.92;font-size:.95rem}
-.topnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.topnav a,.topnav .dd-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:4px 16px;font-size:.88rem;text-decoration:none;cursor:pointer;font-family:inherit}
-.topnav a:hover,.topnav .dd-btn:hover{background:rgba(255,255,255,.28)}
-.dd{position:relative}
-.dd-menu{display:none;position:absolute;top:110%;left:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,40,35,.15);min-width:min(280px,84vw);max-width:84vw;z-index:20;overflow:hidden}
-.dd-menu.open{display:block}
-.dd-menu a{display:block;padding:10px 16px;color:var(--ink);border-radius:0;border:none;font-size:.9rem;white-space:normal}
-.dd-menu a:hover{background:var(--accent-soft)}
-section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
-section h2{font-size:1.15rem;color:var(--accent);margin-bottom:10px;border-bottom:2px solid var(--accent-soft);padding-bottom:6px}
+.intro{margin:22px 0 18px}
+.intro h1{margin:0 0 4px;font-size:clamp(24px,3.6vw,32px);font-weight:900;line-height:1.4;display:flex;align-items:center;gap:11px}
+.intro h1 .tick{width:10px;height:10px;background:var(--gold-bright);flex:none;transform:skewX(-18deg)}
+.intro .sub{margin:0;color:var(--muted);font-size:14.5px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-sm);padding:20px 22px;margin:0 0 16px}
+section h2{font-size:1.15rem;color:var(--gold);margin:0 0 10px;border-bottom:2px solid var(--gold-tint);padding-bottom:6px}
 section h3{font-size:1rem;margin:12px 0 4px}
 section ul,section ol{padding-inline-start:24px}
 section li{margin-bottom:5px}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
-a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,40,35,.10)}
-a.card h3{font-size:1.05rem;margin-bottom:2px;color:var(--ink)}
+a.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-sm);padding:18px 20px;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+a.card:hover{transform:translateY(-2px);border-color:var(--gold-bright);box-shadow:var(--shadow)}
+a.card h3{font-size:1.05rem;margin:0 0 2px;color:var(--ink)}
 a.card .desc{color:var(--muted);font-size:.88rem;margin-top:6px}
-a.card.soon{opacity:.75;background:repeating-linear-gradient(135deg,#fff,#fff 12px,#fbfaf6 12px,#fbfaf6 24px)}
+a.card.soon{opacity:.75;border-style:dashed}
 .badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.72rem;margin-inline-start:6px}
-.badge.ready{background:var(--accent-soft);color:var(--accent)}
-.badge.wait{background:var(--warn-soft);color:var(--warn)}
-.note{color:var(--muted);font-style:italic;font-size:.92rem}
+.badge.ready{background:var(--ok-soft);color:var(--ok)}
+.badge.wait{background:var(--steel-tint);color:var(--steel)}
+.note{color:var(--muted);font-size:.92rem}
 nav.back{margin-bottom:14px}
-nav.back a{color:var(--accent);text-decoration:none;font-weight:600}
+nav.back a{color:var(--gold);text-decoration:none;font-weight:600}
 code,.code{font-family:Consolas,'Courier New',monospace;direction:ltr;unicode-bidi:isolate}
-.code{display:block;background:#20302d;color:#d8efe6;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:.92rem;white-space:pre-wrap;text-align:left;position:relative}
-.code .tok-c{color:#8fb8a8;font-style:italic}
-.code .tok-s{color:#f0c674}
-.copy-btn{position:absolute;top:6px;left:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#d8efe6;border-radius:8px;padding:1px 10px;font-size:.72rem;cursor:pointer;font-family:inherit;direction:ltr}
-.copy-btn:hover{background:rgba(255,255,255,.28)}
-code{background:var(--accent-soft);border-radius:6px;padding:0 6px;font-size:.9em;white-space:nowrap}
+.code{display:block;background:#1e1c18;color:#efe9d7;border-radius:8px;padding:12px 16px;margin:8px 0;font-size:.92rem;white-space:pre-wrap;text-align:left;position:relative}
+.code .tok-c{color:#a89f86;font-style:italic}
+.code .tok-s{color:#e2ba41}
+.copy-btn{position:absolute;top:6px;left:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#efe9d7;border-radius:6px;padding:1px 10px;font-size:.72rem;cursor:pointer;font-family:inherit;direction:ltr}
+.copy-btn:hover{background:rgba(255,255,255,.22)}
+code{background:var(--gold-tint);border-radius:6px;padding:0 6px;font-size:.9em;white-space:nowrap}
+code.code-long{white-space:normal}
 .ar{direction:rtl;text-align:right;font-size:.95rem}
-.ar-box{display:none;background:var(--warn-soft);border:1px solid #ecd9a8;border-radius:12px;padding:10px 16px;margin:8px 0}
+.ar-box{display:none;background:var(--warn-soft);border:1px solid var(--gold-tint-2);border-radius:8px;padding:10px 16px;margin:8px 0}
 .ar-box.show{display:block}
-.ar-toggle{background:none;border:1px dashed var(--warn);color:var(--warn);border-radius:999px;padding:1px 14px;font-size:.78rem;cursor:pointer;font-family:inherit;margin-top:4px}
-.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 24px;font-size:1rem;font-family:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
-.btn.ghost{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
+.ar-toggle{background:none;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:1px 14px;font-size:.78rem;cursor:pointer;font-family:inherit;margin-top:4px}
+.btn{background:var(--gold-bright);color:#221a04}
+.btn:hover{background:#e9c65a}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-bright)}
+.btn.ghost:hover{background:var(--gold-tint)}
 .btn:disabled{opacity:.5;cursor:default}
 .progress-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .progress-row .lbl{flex:0 0 200px;font-size:.88rem}
 @media(max-width:560px){.progress-row .lbl{flex:0 0 120px}}
 .p-bar{flex:1;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
-.p-bar>div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+.p-bar>div{height:100%;background:var(--gold-bright);border-radius:999px;transition:width .3s ease}
 .pct{flex:0 0 44px;text-align:left;font-size:.82rem;color:var(--muted)}
-.progress-row .soon-note{flex:1;background:#faf9f5;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress-row .soon-note{flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-progress{color:var(--muted);font-size:.9rem;margin-bottom:8px}
 .q-question{font-size:1.15rem;font-weight:700;margin-bottom:14px}
-.q-opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 16px;font-size:1rem;font-family:inherit;color:inherit;cursor:pointer;margin-bottom:9px;transition:border-color .15s,background .15s}
-.q-opt:hover:not(:disabled){border-color:var(--accent)}
+.q-opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:11px 16px;font-size:1rem;font-family:inherit;color:inherit;cursor:pointer;margin-bottom:9px;transition:border-color .15s,background .15s}
+.q-opt:hover:not(:disabled){border-color:var(--gold-bright)}
 .q-opt:disabled{cursor:default}
 .q-opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
-.q-opt.correct::before{content:"✓ ";font-weight:700}
+.q-opt.correct::before{content:"\2713 ";font-weight:700}
 .q-opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.q-opt.wrong::before{content:"✗ ";font-weight:700}
-.q-banner{background:var(--warn-soft);border:1px solid #ecd9a8;color:var(--warn);border-radius:12px;padding:10px 16px;font-size:.9rem;margin-bottom:16px}
-.q-score{font-size:3rem;font-weight:700;color:var(--accent)}
+.q-opt.wrong::before{content:"\2717 ";font-weight:700}
+.q-banner{background:var(--warn-soft);border:1px solid var(--gold-tint-2);color:var(--warn);border-radius:8px;padding:10px 16px;font-size:.9rem;margin-bottom:16px}
+.q-score{font-size:3rem;font-weight:700;color:var(--gold)}
 .q-result{text-align:center;padding:16px 0}
 .q-review{text-align:left;margin-top:16px}
 .q-review .item{border-top:1px dashed var(--line);padding:9px 0;font-size:.92rem}
-.cs-search{width:100%;box-sizing:border-box;padding:10px 16px;border:2px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;margin-bottom:14px}
+.cs-search{width:100%;box-sizing:border-box;padding:10px 16px;border:2px solid var(--line);border-radius:8px;font-family:inherit;font-size:1rem;margin-bottom:14px;background:var(--surface);color:var(--ink)}
+.cs-search:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 3px var(--gold-tint)}
 .cs-wrap{overflow-x:auto}
-.cs-wrap.scrollable{background-image:linear-gradient(to left, rgba(31,47,44,.12), rgba(31,47,44,0) 32px);background-repeat:no-repeat;background-position:right top;background-size:32px 100%}
-code.code-long{white-space:normal}
+.cs-wrap.scrollable{background-image:linear-gradient(to left, rgba(127,120,103,.18), rgba(127,120,103,0) 32px);background-repeat:no-repeat;background-position:right top;background-size:32px 100%}
 .cs-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
-.cs-table th{background:var(--accent-soft);color:var(--accent);text-align:left;padding:8px 10px;border-bottom:2px solid var(--accent)}
+.cs-table th{background:var(--gold-tint);color:var(--gold-deep);text-align:left;padding:8px 10px;border-bottom:2px solid var(--gold-bright)}
 .cs-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .cs-table tr:hover td{background:var(--bg)}
-footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.8rem;text-align:center}
 .cat-tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.72rem;color:var(--muted);margin-bottom:6px}
 .fc-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:640px){.fc-grid{grid-template-columns:1fr 1fr}}
-.fc{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:70px}
+.fc{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;min-height:70px}
 .fc-front{font-weight:700;direction:ltr;text-align:left}
 .fc-back{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;white-space:pre-line}
-.fc.flipped{background:var(--accent-soft);border-color:var(--accent)}
+.fc.flipped{background:var(--gold-tint);border-color:var(--gold-bright)}
 .fc.flipped .fc-back{display:block}
 .lesson-body h3{margin-top:16px}
 .lesson-body h4{margin:12px 0 4px;font-size:.98rem}
 .lesson-body table{margin:8px 0}
 .lesson-body p,.lesson-body li,.lesson-body h3,.lesson-body h4,.lesson-body h5,.lesson-body td,.lesson-body th{unicode-bidi:plaintext}
-.qstrip{position:sticky;top:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:14px;display:flex;gap:6px;overflow-x:auto}
+.qstrip{position:sticky;top:76px;z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:14px;display:flex;gap:6px;overflow-x:auto}
+@media(max-width:1020px){.qstrip{top:126px}}
 .qstrip button{flex:0 0 auto;width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-family:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
 .qstrip button.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
 .qstrip button.flag{border-color:var(--warn);border-style:dashed}
 .qstrip button.ans.flag{background:var(--warn-soft)}
-.exam-bar{position:sticky;bottom:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(20,40,35,.08)}
+.exam-bar{position:sticky;bottom:0;z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(35,33,27,.10)}
 .exam-bar .timer{font-weight:700;color:var(--bad);font-size:1.05rem}
 .exam-q fieldset{border:none}
 .exam-q legend{font-weight:700;margin-bottom:8px;float:left;width:100%}
 .flag-btn{background:none;border:1px dashed var(--warn);color:var(--warn);border-radius:999px;padding:0 12px;font-size:.75rem;cursor:pointer;font-family:inherit;margin-inline-start:8px}
 .flag-btn.on{background:var(--warn-soft);border-style:solid;font-weight:700}
-</style>
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:6px}
+
 </head>
 <body>
-<div class="wrap" id="app"></div>
-<footer>MATLAB &amp; Symbolic Math Hub — Mechanics 37 &middot; <a href="index.html" style="color:var(--muted)">صفحة الدفعة</a></footer>
+<header id="site-head"></header>
+<main class="wrap" id="app"></main>
+<footer>
+  <div class="wrap foot">
+    <div>صفحة ميكانيكا ٣٧ — من الدفعة وللدفعة · آخر تحديث: ٣٠ نوفمبر ٢٠٢٦</div>
+    <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
+  </div>
+</footer>
 <script src="module1.js"></script>
 <script src="module2.js"></script>
 <script src="module3.js"></script>
@@ -252,10 +257,12 @@ var CHEATSHEET = [
 
 ];
 
-if (typeof HUB_MODULE_2 !== 'undefined'){ MODULES[1].lessonHtml = HUB_MODULE_2.lessonHtml; MODULES[1].questions = HUB_MODULE_2.questions; MODULES[1].flashcards = HUB_MODULE_2.flashcards; }
-if (typeof HUB_MODULE_4 !== 'undefined'){ MODULES[3].lessonHtml = HUB_MODULE_4.lessonHtml; MODULES[3].questions = HUB_MODULE_4.questions; MODULES[3].flashcards = HUB_MODULE_4.flashcards; }
-if (typeof HUB_MODULE_3 !== 'undefined'){ MODULES[2].lessonHtml = HUB_MODULE_3.lessonHtml; MODULES[2].questions = HUB_MODULE_3.questions; MODULES[2].flashcards = HUB_MODULE_3.flashcards; }
-if (typeof HUB_MODULE_1 !== 'undefined'){ MODULES[0].lessonHtml = HUB_MODULE_1.lessonHtml; MODULES[0].questions = HUB_MODULE_1.questions; MODULES[0].flashcards = HUB_MODULE_1.flashcards; }
+['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4'].forEach(function(name, i){
+  var d = window[name];
+  if (d){ MODULES[i].lessonHtml = d.lessonHtml; MODULES[i].questions = d.questions || []; MODULES[i].flashcards = d.flashcards || []; }
+});
+/* cheat sheet rows stay grouped by module no matter the order rows are added */
+var CS_SORTED = CHEATSHEET.slice().sort(function(a, b){ return a.m - b.m; });
 var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
 var EXAM_MINUTES = 60;
 
@@ -301,20 +308,27 @@ function shuffle(arr){
 
 /* ---------- shared chrome ---------- */
 var TITLES = {home:'Dashboard', quiz:'Quiz Center', cheatsheet:'Command Cheat Sheet'};
-function topbar(){
+function headerHtml(){
   var items = MODULES.map(function(m){
     return '<a href="#/m/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
   }).join('');
-  return '<div class="topbar"><h1>MATLAB &amp; Symbolic Math Hub</h1>' +
-    '<div class="sub">Computer Applications — Mechanics 37 · ' + MODULES.filter(moduleHasContent).length + ' of 7 modules live · interactive quizzes</div>' +
-    '<div class="topnav">' +
+  return '<div class="topbar"><div class="wrap topbar-in">' +
+    '<a class="brand" href="index.html" aria-label="صفحة ميكانيكا ٣٧"><span class="brand-emblem"><img src="emblem.jpg" alt="شعار دفعة ميكانيكا ٣٧"></span>' +
+    '<span><span class="brand-name">صفحة ميكانيكا ٣٧</span><br>' +
+    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span> · تطبيقات الحاسوب (ماتلاب)</span></span></a>' +
+    '<nav class="topnav" aria-label="Hub navigation">' +
     '<a href="#/">Dashboard</a>' +
     '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">Course Modules ▾</button>' +
     '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span></span>' +
     '<a href="#/quiz">Quiz Center</a>' +
-    '<a href="#/cheatsheet">Command Cheat Sheet</a>' +
-    '<a href="index.html" title="Batch site">صفحة الدفعة ↗</a>' +
+    '<a href="#/cheatsheet">Cheat Sheet</a>' +
+    '<a href="index.html">صفحة الدفعة</a>' +
+    '</nav>' +
+    '<button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>' +
     '</div></div>';
+}
+function renderHeader(){
+  document.getElementById('site-head').innerHTML = headerHtml();
 }
 function bindDropdown(){
   var b = document.getElementById('dd-btn'), m = document.getElementById('dd-menu');
@@ -367,7 +381,7 @@ function enhanceCodeBlocks(){
   });
 }
 function afterRender(){
-  bindDropdown(); bindArToggles(); enhanceCodeBlocks();
+  bindArToggles(); enhanceCodeBlocks();
 }
 /* ---------- views ---------- */
 function homeView(){
@@ -386,15 +400,15 @@ function homeView(){
     if (!ready && !qs){
       return '<a class="card soon" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
         '<span class="badge wait">⏳ Coming soon</span>' +
-        '<div class="desc">' + esc(m.desc) + '</div>' +
-        '<div class="desc"><em>Content arrives lecture by lecture.</em></div></a>';
+        '<div class="desc">' + esc(m.desc) + '</div></a>';
     }
     return '<a class="card" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
       '<span class="badge ' + (ready ? 'ready' : 'wait') + '">' + (ready ? 'Lesson ready' : 'Awaiting lesson') + '</span>' +
-      '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + (qs >= 50 ? '50 questions ready' : qs + '/50 questions') + '</span>' +
+      '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + qs + ' questions</span>' +
       '<div class="desc">' + esc(m.desc) + '</div></a>';
   }).join('');
-  return topbar() +
+  return '<div class="intro"><h1><span class="tick"></span>MATLAB &amp; Symbolic Math Hub</h1>' +
+    '<p class="sub">Computer Applications — Mechanics 37 · ' + MODULES.filter(moduleHasContent).length + ' of 7 modules live</p></div>' +
     '<section><h2>Course Progress Tracker</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>Overall</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
     rows +
@@ -422,7 +436,7 @@ function moduleView(m){
   } else {
     lessonHtml = '<div class="q-banner">⏳ Coming soon — the lecture content lands here as soon as it is sent.</div>';
   }
-  return topbar() +
+  return
     '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>Module ' + m.id + ': ' + esc(m.title) + '</h2>' +
     '<p><span class="badge wait">' + esc(m.lecture) + '</span>' + readBadge + examBest + '</p>' +
@@ -483,7 +497,7 @@ function quizCenterView(){
     return '<a class="card" href="#/m/' + m.id + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
       '<div class="desc">' + qs + ' questions · ' + done + '/' + nSets + ' practice sets done' + best + '</div></a>';
   }).join('');
-  return topbar() + '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
+  return '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>Quiz Center</h2>' +
     '<p>Per module: <strong>practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed exam</strong> of 50 questions drawn at random from the module bank, with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
     '<div class="grid">' + rows + '</div>';
@@ -501,16 +515,16 @@ function practiceHomeView(m){
       '<div class="desc">10 questions · instant feedback' + (sc ? ' · best ' + sc.score + '/' + sc.total : (done ? ' · ✓ done' : '')) + '</div></a>');
   }
   var sets = cards.join('');
-  return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
+  return '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section><h2>Practice Sets — Module ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
 }
 function runPractice(m, setIdx){
   var qs = m.questions.slice(setIdx*10, setIdx*10+10);
   if (qs.length < 10){
-    return topbar() + '<nav class="back"><a href="#/practice/' + m.id + '">← Practice sets</a></nav>' +
+    return '<nav class="back"><a href="#/practice/' + m.id + '">← Practice sets</a></nav>' +
       '<section><h2>Set ' + (setIdx+1) + '</h2><div class="q-banner">This set unlocks when the module question bank is filled.</div></section>';
   }
-  return topbar() + '<nav class="back"><a href="#/practice/' + m.id + '">← Practice sets</a></nav>' +
+  return '<nav class="back"><a href="#/practice/' + m.id + '">← Practice sets</a></nav>' +
     '<section><h2>Module ' + m.id + ' — Practice Set ' + (setIdx+1) + '</h2>' +
     '<div class="q-progress" id="q-progress"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div>' +
     '<div id="q-body"></div></section>';
@@ -522,8 +536,7 @@ function practiceEngine(m, setIdx){
     var p = prog();
     var key = m.id + '-' + setIdx;
     var prev = practiceScore(p, key);
-    if (!prev || score > prev.score) p.practice[key] = {done: true, score: score, total: qs.length};
-    else p.practice[key] = {done: true, score: prev.score, total: prev.total};
+    p.practice[key] = {done: true, score: (prev && prev.score > score) ? prev.score : score, total: qs.length};
     saveProg(p);
   }, {back: '#/practice/' + m.id, backLabel: 'Back to sets', mid: m.id});
 }
@@ -584,12 +597,12 @@ function runQuestionList(origQs, onFinish, ctx){
 
 /* ---------- cheat sheet ---------- */
 function cheatsheetView(){
-  var rows = CHEATSHEET.map(function(c, i){
+  var rows = CS_SORTED.map(function(c, i){
     return '<tr data-i="' + i + '"><td><code>' + esc(c.cmd) + '</code></td>' +
       '<td><code>' + esc(c.ex) + '</code></td>' +
       '<td class="ar" dir="rtl" lang="ar">' + esc(c.ar) + '</td><td style="white-space:nowrap;color:var(--muted);font-size:.78rem">M' + c.m + '</td></tr>';
   }).join('');
-  return topbar() + '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
+  return '<nav class="back"><a href="#/">← Dashboard</a></nav>' +
     '<section><h2>MATLAB Command Cheat Sheet</h2>' +
     '<input class="cs-search" id="cs-q" type="search" placeholder="Search a command or topic… / ابحث عن أمر…">' +
     '<div class="cs-wrap"><table class="cs-table"><thead><tr><th>Command</th><th>Example</th><th class="ar">الشرح</th><th>Module</th></tr></thead>' +
@@ -602,7 +615,7 @@ function bindCheatsheet(){
   q.addEventListener('input', function(){
     var needle = q.value.trim().toLowerCase();
     document.querySelectorAll('#cs-body tr').forEach(function(tr){
-      var c = CHEATSHEET[parseInt(tr.getAttribute('data-i'), 10)];
+      var c = CS_SORTED[parseInt(tr.getAttribute('data-i'), 10)];
       var hay = (c.cmd + ' ' + c.ex + ' ' + c.ar).toLowerCase();
       tr.style.display = (!needle || hay.indexOf(needle) >= 0) ? '' : 'none';
     });
@@ -611,11 +624,11 @@ function bindCheatsheet(){
 /* ---------- full module exam ---------- */
 function examView(m){
   if (qCount(m) < 50){
-    return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
+    return '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
       '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
       '<div class="q-banner">The full exam unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
   }
-  return topbar() + '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
+  return '<nav class="back"><a href="#/m/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
     '<div class="q-banner">50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
@@ -802,6 +815,9 @@ function route(){
   if (parts[0] === 'cheatsheet'){ go(cheatsheetView(), TITLES.cheatsheet); afterRender(); bindCheatsheet(); return; }
   go(homeView(), TITLES.home); afterRender();
 }
+renderHeader();
+bindDropdown();
+if (window.M37Theme) M37Theme.sync();
 window.addEventListener('hashchange', route);
 route();
 </script>
