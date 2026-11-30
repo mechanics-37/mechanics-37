@@ -130,8 +130,7 @@ function initHome(){
       elH = document.getElementById("cd-hours"),
       elM = document.getElementById("cd-mins"),
       elS = document.getElementById("cd-secs"),
-      elStat = document.getElementById("stat-days"),
-      elNote = document.getElementById("cd-note-days");
+      elStat = document.getElementById("stat-days");
   function tick(){
     var diff = target - Date.now();
     if (diff < 0) diff = 0;
@@ -144,7 +143,6 @@ function initHome(){
     elM.textContent = toAr(m, true);
     elS.textContent = toAr(s, true);
     if (elStat) elStat.textContent = toAr(d);
-    if (elNote) elNote.textContent = toAr(d);
   }
   tick();
   window.M37HomeTimer = setInterval(tick, 1000);
