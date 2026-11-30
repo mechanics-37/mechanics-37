@@ -385,3 +385,11 @@
   .m37hub .dd{position:static}
   .m37hub .dd-menu{inset-inline:0;top:100%;min-width:0;max-width:none;border-inline:none;border-radius:0;max-height:60vh;overflow-y:auto}
 }
+
+/* ===== Narrow phones (<=400px): keep the theme button on the brand row ===== */
+@media (max-width:400px){
+  .m37hub .topbar-in{gap:6px 8px}
+  .m37hub .brand{gap:8px}
+  .m37hub .brand-emblem{width:36px;height:36px}
+  .m37hub .brand-name{font-size:14.5px}
+}
