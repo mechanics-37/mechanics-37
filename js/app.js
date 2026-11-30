@@ -61,13 +61,15 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
+  var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
       var items = (subj.modules || []).map(function(m){
         return '<a href="#/' + subj.id + '/module/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
       }).join('');
-      return '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' + esc(sec.title) + ' ▾</button>' +
-        '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span></span>';
+      /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
+      ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
+      return '<span class="dd"><button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">' + esc(sec.title) + ' ▾</button></span>';
     }
     var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
     return '<a href="' + href + '">' + esc(sec.title) + '</a>';
@@ -77,6 +79,7 @@ function subjectHeaderHtml(subj){
     '<nav class="topnav" aria-label="Subject navigation">' + tabs +
       '<a href="#/">اللوحة الرئيسية</a>' +
     '</nav>' +
+    ddMenu +
     THEME_BTN +
   '</div>';
 }
@@ -87,6 +90,14 @@ function bindDropdown(){
   b.addEventListener('click', function(e){
     e.stopPropagation();
     var open = m.classList.toggle('open');
+    if (open && window.matchMedia('(min-width:1021px)').matches){
+      /* desktop: anchor the menu exactly under its button (it no longer lives inside .dd) */
+      var hr = head.getBoundingClientRect(), br = b.getBoundingClientRect();
+      m.style.top = (br.bottom - hr.top) + 'px';
+      m.style.insetInlineStart = (getComputedStyle(m).direction === 'rtl') ? (hr.right - br.right) + 'px' : (br.left - hr.left) + 'px';
+    } else {
+      m.style.top = ''; m.style.insetInlineStart = '';
+    }
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   document.addEventListener('click', function(){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
@@ -182,3 +193,4 @@ function route(){
 window.addEventListener('hashchange', route);
 route();
 })();
+
