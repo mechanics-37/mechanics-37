@@ -2,9 +2,8 @@
 function homeView(){
   var reg = window.M37_REGISTRY;
   var openSubs = reg.openSubjects();
-  var feat = openSubs[0] || null;
-  var featHtml = feat ? `
-  <!-- ===== Featured: the open subject (from the registry) ===== -->
+  var openHtml = openSubs.length ? `
+  <!-- ===== Available now: one link-card per open subject (the whole card is the link) ===== -->
   <section aria-labelledby="feat-title">
     <div class="sec-head">
       <div>
@@ -12,20 +11,17 @@ function homeView(){
       </div>
     </div>
 
-    <article class="featured">
-      <div class="featured-main">
-        <h3>${feat.title}</h3>
-        <div class="en latin" dir="ltr" style="text-align:right">${feat.en}</div>
-        <p class="desc">${feat.desc}</p>
-        <a class="btn btn-dark" href="#/${feat.id}" style="margin-top:20px">${feat.cta}
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
-        </a>
-      </div>
-    </article>
+    ${openSubs.map(function(s){ return `
+    <a class="open-card" href="#/${s.id}">
+      <h3>${s.title}</h3>
+      <div class="en latin" dir="ltr" style="text-align:right">${s.en}</div>
+      <p class="desc">${s.desc}</p>
+      <span class="enter">ادخل المادة ←</span>
+    </a>`; }).join('')}
   </section>` : '';
   return `
 
-  ${featHtml}
+  ${openHtml}
 
   <!-- ===== Subjects: name-only cards for the seven upcoming subjects ===== -->
   <section id="subjects" aria-labelledby="subjects-title">
