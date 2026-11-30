@@ -376,3 +376,12 @@
   .m37hub .topnav{padding-bottom:2px}
   .m37hub .topnav a, .m37hub .dd-btn{min-height:38px;padding:8px 10px;font-size:14px}
 }
+
+/* ===== Mobile subject header: modules menu as a full-width panel under the header =====
+   The <=1020px nav strip scrolls horizontally (overflow-x:auto), which also clips
+   absolutely-positioned children vertically, so the menu is rendered outside the strip
+   and anchors to the sticky header instead. */
+@media (max-width:1020px){
+  .m37hub .dd{position:static}
+  .m37hub .dd-menu{inset-inline:0;top:100%;min-width:0;max-width:none;border-inline:none;border-radius:0;max-height:60vh;overflow-y:auto}
+}
