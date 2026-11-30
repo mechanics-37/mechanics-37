@@ -1,4 +1,4 @@
-/* Batch home renderer: hero, finals countdown, subject search, subject grid (from registry). */
+/* Batch home renderer: finals countdown badge, subject sections (from registry). */
 function homeView(){
   var reg = window.M37_REGISTRY;
   var openSubs = reg.openSubjects();
@@ -25,23 +25,11 @@ function homeView(){
 
   <!-- ===== Divider + coming-soon subjects ===== -->
   <div class="divider" id="subjects-title"><span class="tick steel"></span><span class="divider-label">قريباً · قيد التجهيز</span></div>
-  <section id="subjects" aria-labelledby="subjects-title">
-
-    <div class="tools">
-      <label class="search">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="ابحث عن مادة… مثال: اهتزازات أو Vibrations" aria-label="ابحث عن مادة" />
-      </label>
-    </div>
+  <section aria-labelledby="subjects-title">
 
     <div class="grid" id="grid">
     </div>
 
-    <div class="empty" id="empty-state">
-      <b>ما لقينا مادة بالاسم ده</b>
-      جرّب اسماً تانياً — بالعربي أو الإنجليزي.
-      <span class="matlab-hint" id="matlab-hint">لو قصدك ماتلاب، هي المادة المتاحة الآن: <a href="#/matlab">افتح مادة ماتلاب</a></span>
-    </div>
   </section>
 
 `;
@@ -60,7 +48,6 @@ function homeCards(){
 }
 function initHome(){
   homeCards();
-  "use strict";
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function toAr(n, pad){
     var s = String(n);
@@ -77,32 +64,5 @@ function initHome(){
     badge.textContent = "الفاينل بعد " + toAr(Math.floor(diff / 86400000)) + " يوماً";
   }
 
-  /* ---- Subjects search by name (header search stays in sync) ---- */
-  var input = document.getElementById("search"),
-      hInput = document.getElementById("header-search"),
-      cards = Array.prototype.slice.call(document.querySelectorAll("#grid .card")),
-      empty = document.getElementById("empty-state"),
-      hint = document.getElementById("matlab-hint");
-
-  function apply(){
-    var q = (input.value || "").trim().toLowerCase();
-    var visible = 0;
-    cards.forEach(function(card){
-      var show = (!q || card.getAttribute("data-name").toLowerCase().indexOf(q) !== -1);
-      card.style.display = show ? "" : "none";
-      if (show) visible++;
-    });
-    empty.classList.toggle("show", visible === 0);
-    var isMatlab = /ماتلاب|matlab|تطبيقات الحاسوب|computer/.test(q);
-    hint.classList.toggle("show", visible === 0 && isMatlab);
-  }
-  input.addEventListener("input", function(){ hInput.value = input.value; apply(); });
-  hInput.addEventListener("input", function(){ input.value = hInput.value; apply(); });
-  hInput.addEventListener("keydown", function(e){
-    if (e.key === "Enter"){
-      e.preventDefault();
-      document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
-    }
-  });
 
 }
