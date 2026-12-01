@@ -18,7 +18,7 @@ function modulePct(m, p){
   var sets = Math.ceil(qCount(m) / 10);
   parts++; if (p.read[m.id]) done++;
   for (var s = 0; s < sets; s++){ parts++; if (practiceDone(p, m.id + '-' + s)) done++; }
-  parts++; if (p.examBest[m.id] != null) done++;
+  parts++; if (p.examBest[m.id] != null) done += Math.max(0, Math.min(100, p.examBest[m.id])) / 100;
   return Math.round(done / parts * 100);
 }
 function overallPct(p){
