@@ -27,8 +27,8 @@ var MODULES = [
   ar:"صيغ العرض (format)، الأعداد المركبة، دوال التقريب (fix, floor)، وكثيرات الحدود (polyval, roots, conv, deconv).",
   lesson:[], questions:[]},
  {id:3, title:"Advanced Matrices, Linear Systems & 2D Plotting", lecture:"Lecture 3",
-  desc:"Matrix manipulation (diag, triu, tril), solving linear systems (A\\b), and 2D plotting (plot, grid, legend).",
-  ar:"معالجة المصفوفات (diag, triu, tril)، حل أنظمة المعادلات الخطية (A\\b)، والرسومات ثنائية الأبعاد (plot, grid, legend).",
+  desc:"Matrix functions (tril, triu, flipud, fliplr, inv, find), solving linear systems (A\\B), and 2D plotting (plot, axis, labels, plotting functions).",
+  ar:"دوال المصفوفات (tril, triu, flipud, fliplr, inv, find)، حل أنظمة المعادلات الخطية (A\\B)، والرسم ثنائي الأبعاد (plot, axis, ودوال الرسم المتخصصة).",
   lesson:[], questions:[]},
  {id:4, title:"MATLAB Programming: M-Files & Custom Functions", lecture:"Lecture 4",
   desc:"Scripts vs user-defined functions, local variable scope, and code documentation (%).",
@@ -150,3 +150,4 @@ var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output
 var EXAM_MINUTES = 60;
 /* the subject owns its modules: the shell (js/app.js) reads them from here, never from the global */
 window.M37_SUBJECT_MATLAB.modules = MODULES;
+
