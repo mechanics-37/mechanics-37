@@ -393,3 +393,15 @@
   .m37hub .brand-emblem{width:36px;height:36px}
   .m37hub .brand-name{font-size:14.5px}
 }
+
+
+/* ===== Mobile RTL hardening: uniform lesson markers + no horizontal drift =====
+   unicode-bidi:plaintext on li flipped each item's base direction (and with it the
+   outside marker side and text alignment) whenever an item started with Latin code,
+   so bullets detached at varying positions on iOS. Pin list items to RTL; isolate
+   keeps bidi reordering inside the line. The html/body clip stops any residual
+   horizontal overflow from shifting the page on mobile Safari. */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.m37hub .lesson-body li{unicode-bidi:isolate;direction:rtl;text-align:right}
+@media (max-width:1020px){.m37hub .topnav{direction:ltr}}
