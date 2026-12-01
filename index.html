@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="صفحة ميكانيكا ٣٧ — SUST Mechanics: مواد السمستر الثمانية في صفحة واحدة — المادة المتاحة تُفتح مباشرة، والمواد القادمة معلَّمة بوضوح، بهوية الدفعة: الأسود والذهبي والفضي." />
-<link rel="manifest" href="manifest.json?v=20261201051434-77c288f" />
+<link rel="manifest" href="manifest.json?v=20261201050113-42c4f74" />
 <meta name="theme-color" content="#26241f" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="ميكانيكا ٣٧" />
-<link rel="icon" href="icon.svg?v=20261201051434-77c288f" type="image/svg+xml" />
-<link rel="icon" href="icon-32.png?v=20261201051434-77c288f" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261201051434-77c288f" />
+<link rel="icon" href="icon.svg?v=20261201050113-42c4f74" type="image/svg+xml" />
+<link rel="icon" href="icon-32.png?v=20261201050113-42c4f74" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261201050113-42c4f74" />
 <title>صفحة ميكانيكا ٣٧ — مواد السمستر | SUST Mechanics</title>
-<link rel="stylesheet" href="css/main.css?v=20261201051434-77c288f" />
+<link rel="stylesheet" href="css/main.css?v=20261201050113-42c4f74" />
 
 </head>
 <body>
@@ -21,27 +21,40 @@
 <main class="wrap m37home" id="app"></main>
 <footer>
   <div class="wrap foot">
-    <div>صفحة ميكانيكا ٣٧ — من الدفعة وللدفعة · آخر تحديث: ٣٠ نوفمبر ٢٠٢٦</div>
+    <div>صفحة ميكانيكا ٣٧ — من الدفعة وللدفعة · <span id="last-updated">آخر تحديث</span></div>
     <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
   </div>
 </footer>
-<script>window.M37_VERSION="20261201051434-77c288f";</script>
-<script src="js/update.js?v=20261201051434-77c288f"></script>
-<script src="js/assets.js?v=20261201051434-77c288f"></script>
-<script src="js/state.js?v=20261201051434-77c288f"></script>
-<script src="data/registry.js?v=20261201051434-77c288f"></script>
-<script src="data/subjects/matlab/module1.js?v=20261201051434-77c288f"></script>
-<script src="data/subjects/matlab/module2.js?v=20261201051434-77c288f"></script>
-<script src="data/subjects/matlab/module3.js?v=20261201051434-77c288f"></script>
-<script src="data/subjects/matlab/module4.js?v=20261201051434-77c288f"></script>
-<script src="data/subjects/matlab.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/explanations.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/content.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/flashcards.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/exam.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/cheatsheet.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/custom-tool.js?v=20261201051434-77c288f"></script>
-<script src="js/renderers/home.js?v=20261201051434-77c288f"></script>
-<script src="js/app.js?v=20261201051434-77c288f"></script>
+<script>window.M37_VERSION="20261201050113-42c4f74";</script>
+<script>
+/* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
+(function(){
+  var m = (window.M37_VERSION || "").match(/^(\d{4})(\d{2})(\d{2})/);
+  if (!m) return;
+  var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  var el = document.getElementById("last-updated");
+  if (el) el.textContent = "آخر تحديث: " + ar(+m[3]) + " " + months[+m[2]-1] + " " + ar(m[1]);
+})();
+</script>
+<script src="js/update.js?v=20261201050113-42c4f74"></script>
+<script src="js/assets.js?v=20261201050113-42c4f74"></script>
+<script src="js/state.js?v=20261201050113-42c4f74"></script>
+<script src="data/registry.js?v=20261201050113-42c4f74"></script>
+<script src="data/subjects/matlab/module1.js?v=20261201050113-42c4f74"></script>
+<script src="data/subjects/matlab/module2.js?v=20261201050113-42c4f74"></script>
+<script src="data/subjects/matlab/module3.js?v=20261201050113-42c4f74"></script>
+<script src="data/subjects/matlab/module4.js?v=20261201050113-42c4f74"></script>
+<script src="data/subjects/matlab.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/explanations.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/content.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/flashcards.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/exam.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/cheatsheet.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/custom-tool.js?v=20261201050113-42c4f74"></script>
+<script src="js/renderers/home.js?v=20261201050113-42c4f74"></script>
+<script src="js/app.js?v=20261201050113-42c4f74"></script>
 </body>
 </html>
+
