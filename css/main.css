@@ -364,7 +364,7 @@
 
 /* ===== Compact subject header (hub): slimmer brand row, theme button inline, tighter nav strip ===== */
 .m37hub .topbar-in{min-height:56px;padding-block:6px;gap:8px 12px}
-.m37hub .brand{min-height:42px;flex:1 1 auto;min-width:0}
+.m37hub .brand{min-height:42px;flex:0 1 auto;margin-inline-end:auto;min-width:0}
 .m37hub .brand>span{min-width:0}
 .m37hub .brand-emblem{width:42px;height:42px}
 .m37hub .brand-name{font-size:16px}
@@ -404,4 +404,5 @@ html,body{overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 .m37hub .lesson-body li{unicode-bidi:isolate;direction:rtl;text-align:right}
 @media (max-width:1020px){.m37hub .topnav{direction:ltr}}
+
 
