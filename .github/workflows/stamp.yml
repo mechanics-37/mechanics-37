@@ -28,12 +28,29 @@ jobs:
           echo "stamped $V"
       - name: Commit the stamp
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add version.json index.html 404.html manifest.json
-          if git diff --cached --quiet; then
-            echo "already stamped; nothing to do"
-          else
+          for i in 1 2 3; do
+            git add version.json index.html 404.html manifest.json
+            if git diff --cached --quiet; then
+              echo "already stamped; nothing to do"
+              exit 0
+            fi
             git commit -m "chore: stamp version $(jq -r .version version.json) [skip ci]"
-            git push
-          fi
+            if git push; then
+              echo "pushed stamp"
+              exit 0
+            fi
+            echo "push rejected on attempt $i; main moved, re-syncing and re-stamping"
+            git reset --hard HEAD~1
+            git fetch origin main
+            git reset --hard origin/main
+            V="$(date -u +%Y%m%d%H%M%S)-$(git rev-parse --short=7 HEAD)"
+            printf '{"version":"%s"}\n' "$V" > version.json
+            sed -i -E "s/\?v=[A-Za-z0-9._-]+/?v=$V/g" index.html 404.html
+            sed -i -E "s/window\.M37_VERSION=\"[^\"]*\"/window.M37_VERSION=\"$V\"/" index.html
+            sed -i -E "s#\"(icon[-a-z0-9]*\.(svg|png))(\?v=[A-Za-z0-9._-]+)?\"#\"\1?v=$V\"#g" manifest.json
+          done
+          echo "could not push stamp after 3 attempts"
+          exit 1
