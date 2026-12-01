@@ -64,10 +64,12 @@ function homeView(){
   var subs = reg.subjects.filter(function(s){ return s.track === 'general' || s.track === tr; });
   var open = subs.filter(function(s){ return s.open; });
   var soon = subs.filter(function(s){ return !s.open; });
-  return '<div id="home-root">' + trackPickHtml() +
-    open.map(openCardHtml).join('') +
-    (soon.length ? '<div class="grid">' + soon.map(soonCardHtml).join('') + '</div>' : '') +
-  '</div>';
+  var openSec = open.length ? '<section aria-labelledby="feat-title">' +
+    '<div class="sec-head"><div><h2 class="sec-title"><span class="tick"></span><span id="feat-title">المتاح الآن</span></h2></div></div>' +
+    open.map(openCardHtml).join('') + '</section>' : '';
+  var soonSec = soon.length ? '<div class="divider" id="subjects-title"><span class="tick steel"></span><span class="divider-label">قريباً · قيد التجهيز</span></div>' +
+    '<section aria-labelledby="subjects-title"><div class="grid">' + soon.map(soonCardHtml).join('') + '</div></section>' : '';
+  return '<div id="home-root">' + trackPickHtml() + openSec + soonSec + '</div>';
 }
 function bindTrack(){
   var root = document.getElementById('home-root');
