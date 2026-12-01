@@ -340,8 +340,7 @@
 .m37hub .lesson-body h4{margin:12px 0 4px;font-size:.98rem}
 .m37hub .lesson-body table{margin:8px 0}
 .m37hub .lesson-body p, .m37hub .lesson-body li, .m37hub .lesson-body h3, .m37hub .lesson-body h4, .m37hub .lesson-body h5, .m37hub .lesson-body td, .m37hub .lesson-body th{unicode-bidi:plaintext}
-.m37hub .qstrip{position:sticky;top:76px;z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:14px;display:flex;gap:6px;overflow-x:auto}
-@media(max-width:1020px){.m37hub .qstrip{top:126px}}
+.m37hub .qstrip{position:sticky;top:var(--hdr,76px);z-index:15;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:14px;display:flex;gap:6px;overflow-x:auto}
 .m37hub .qstrip button{flex:0 0 auto;width:44px;height:44px;border-radius:8px;border:2px solid var(--line);background:var(--bg);font-family:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)}
 .m37hub .qstrip button.ans{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
 .m37hub .qstrip button.flag{border-color:var(--warn);border-style:dashed}
@@ -405,3 +404,4 @@ html,body{overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
 .m37hub .lesson-body li{unicode-bidi:isolate;direction:rtl;text-align:right}
 @media (max-width:1020px){.m37hub .topnav{direction:ltr}}
+
