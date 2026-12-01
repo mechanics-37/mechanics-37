@@ -12,56 +12,95 @@ function subjectProgressPct(id){
   }
   return null;
 }
+function trackTag(s){
+  var t = window.M37_REGISTRY.tracks.filter(function(x){ return x.id === s.track; })[0];
+  if (!t) return '';
+  var label = (t.id === 'general') ? 'عامة' : t.title;
+  return '<span class="track-tag">' + label + '</span>';
+}
+function openCardHtml(s){
+  var pct = subjectProgressPct(s.id);
+  var bar = (pct == null) ? '' : '<span class="feat-prog"><span class="prog-lbl">التقدّم</span><span class="p-bar"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct">' + pct + '%</span></span>';
+  return '<a class="open-card" href="#/' + s.id + '">' +
+    trackTag(s) +
+    '<h3>' + s.title + '</h3>' +
+    '<div class="en latin" dir="ltr" style="text-align:right">' + s.en + '</div>' +
+    '<p class="desc">' + s.desc + '</p>' + bar +
+    '<span class="enter">ادخل المادة ←</span></a>';
+}
+function soonCardHtml(s){
+  return '<article class="card soon-card" data-name="' + s.dataName + '">' +
+    '<div class="card-top"><span class="icon-box">' + s.icon + '</span>' +
+    '<span class="card-tags">' + trackTag(s) + '<span class="status soon">قريباً</span></span></div>' +
+    '<h3>' + s.title + '</h3>' +
+    '<div class="en latin" dir="ltr" style="text-align:right">' + s.en + '</div>' +
+    '<div class="soon-note">لسه ما اترفع ليها محتوى</div></article>';
+}
+function trackPickHtml(){
+  var reg = window.M37_REGISTRY;
+  var tr = M37Store.getTrack();
+  if (!tr){
+    return '<section class="track-pick" aria-labelledby="pick-title">' +
+      '<h2 id="pick-title">اختار تخصصك</h2>' +
+      '<p>الدفعة فيها تخصصين: قدرة وإنتاج. اختار تخصصك عشان تشوف موادك: المواد العامة (المشتركة بين التخصصين) بتظهر ليك دايماً، ومعاها مواد تخصصك بس.</p>' +
+      '<p class="pick-hint">اختيارك بينحفظ على جهازك، وتقدر تغيّره في أي وقت من قائمة النقاط ⋯ فوق.</p>' +
+      '<div class="track-btns">' +
+        reg.tracks.filter(function(t){ return t.id !== 'general'; }).map(function(t){
+          return '<button type="button" class="track-btn" data-track="' + t.id + '"><span class="tb-ar">' + t.title + '</span><span class="tb-en latin" dir="ltr">' + t.en + '</span></button>';
+        }).join('') +
+      '</div></section>';
+  }
+  var cur = reg.tracks.filter(function(t){ return t.id === tr; })[0];
+  return '<div class="track-bar"><span>التخصص: <strong>' + cur.title + '</strong></span>' +
+    '<div class="track-menu">' +
+      '<button type="button" class="track-dots" aria-expanded="false" aria-label="خيارات التخصص">⋯</button>' +
+      '<div class="track-menu-pop" hidden>' +
+        '<button type="button" class="track-change" data-track="">تغيير التخصص</button>' +
+      '</div>' +
+    '</div></div>';
+}
 function homeView(){
   var reg = window.M37_REGISTRY;
-  var openSubs = reg.openSubjects();
-  var openHtml = openSubs.length ? `
-  <!-- ===== Available now: one link-card per open subject (the whole card is the link) ===== -->
-  <section aria-labelledby="feat-title">
-    <div class="sec-head">
-      <div>
-        <h2 class="sec-title"><span class="tick"></span><span id="feat-title">المتاح الآن</span></h2>
-      </div>
-    </div>
-
-    ${openSubs.map(function(s){ var pct = subjectProgressPct(s.id); var bar = (pct == null) ? '' : '<span class="feat-prog"><span class="prog-lbl">التقدّم</span><span class="p-bar"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct">' + pct + '%</span></span>'; return `
-    <a class="open-card" href="#/${s.id}">
-      <h3>${s.title}</h3>
-      <div class="en latin" dir="ltr" style="text-align:right">${s.en}</div>
-      <p class="desc">${s.desc}</p>
-      ${bar}
-      <span class="enter">ادخل المادة ←</span>
-    </a>`; }).join('')}
-  </section>` : '';
-  return `
-
-  ${openHtml}
-
-  <!-- ===== Divider + coming-soon subjects ===== -->
-  <div class="divider" id="subjects-title"><span class="tick steel"></span><span class="divider-label">قريباً · قيد التجهيز</span></div>
-  <section aria-labelledby="subjects-title">
-
-    <div class="grid" id="grid">
-    </div>
-
-  </section>
-
-`;
+  var tr = M37Store.getTrack();
+  if (!tr) return '<div id="home-root">' + trackPickHtml() + '</div>';
+  var subs = reg.subjects.filter(function(s){ return s.track === 'general' || s.track === tr; });
+  var open = subs.filter(function(s){ return s.open; });
+  var soon = subs.filter(function(s){ return !s.open; });
+  return '<div id="home-root">' + trackPickHtml() +
+    open.map(openCardHtml).join('') +
+    (soon.length ? '<div class="grid">' + soon.map(soonCardHtml).join('') + '</div>' : '') +
+  '</div>';
 }
-function homeCards(){
-  var cards = window.M37_REGISTRY.subjects.filter(function(s){ return !s.open; }).map(function(s){
-    return '<article class="card soon-card" data-name="' + s.dataName + '">' +
-      '<div class="card-top"><span class="icon-box">' + s.icon + '</span>' +
-      '<span class="status soon">قريباً</span></div>' +
-      '<h3>' + s.title + '</h3>' +
-      '<div class="en latin" dir="ltr" style="text-align:right">' + s.en + '</div>' +
-      '<div class="soon-note">لسه ما اترفع ليها محتوى</div></article>';
-  }).join('');
-  var g = document.getElementById('grid');
-  if (g) g.innerHTML = cards;
+function bindTrack(){
+  var root = document.getElementById('home-root');
+  if (!root || root.__bound) return;
+  root.__bound = true;
+  root.addEventListener('click', function(e){
+    var t0 = e.target;
+    var dots = t0 && t0.closest ? t0.closest('.track-dots') : null;
+    if (dots){
+      var pop = dots.parentElement.querySelector('.track-menu-pop');
+      if (pop){
+        var show = pop.hasAttribute('hidden');
+        if (show) pop.removeAttribute('hidden'); else pop.setAttribute('hidden', '');
+        dots.setAttribute('aria-expanded', show ? 'true' : 'false');
+      }
+      return;
+    }
+    var openPop = root.querySelector('.track-menu-pop:not([hidden])');
+    if (openPop) openPop.setAttribute('hidden', '');
+    var b = t0 && t0.closest ? t0.closest('[data-track]') : null;
+    if (!b) return;
+    var t = b.getAttribute('data-track');
+    M37Store.setTrack(t || null);
+    var app = document.getElementById('app');
+    app.innerHTML = homeView();
+    bindTrack();
+    window.scrollTo(0, 0);
+  });
 }
 function initHome(){
-  homeCards();
+  bindTrack();
   var AR = "٠١٢٣٤٥٦٧٨٩";
   function toAr(n, pad){
     var s = String(n);
