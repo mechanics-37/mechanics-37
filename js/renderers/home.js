@@ -42,8 +42,6 @@ function trackPickHtml(){
   if (!tr){
     return '<section class="track-pick" aria-labelledby="pick-title">' +
       '<h2 id="pick-title">اختار تخصصك</h2>' +
-      '<p>الدفعة فيها تخصصين: قدرة وإنتاج. اختار تخصصك عشان تشوف موادك: المواد العامة (المشتركة بين التخصصين) بتظهر ليك دايماً، ومعاها مواد تخصصك بس.</p>' +
-      '<p class="pick-hint">اختيارك بينحفظ على جهازك، وتقدر تغيّره في أي وقت من قائمة النقاط ⋯ فوق.</p>' +
       '<div class="track-btns">' +
         reg.tracks.filter(function(t){ return t.id !== 'general'; }).map(function(t){
           return '<button type="button" class="track-btn" data-track="' + t.id + '"><span class="tb-ar">' + t.title + '</span><span class="tb-en latin" dir="ltr">' + t.en + '</span></button>';
