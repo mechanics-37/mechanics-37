@@ -260,14 +260,14 @@
 .m37home .card-tags{display:flex;align-items:center;gap:6px}
 .m37home .track-pick,.m37home .track-bar{margin-top:28px}
 .m37home .track-pick{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--steel);border-radius:8px;box-shadow:var(--shadow-sm);padding:22px 24px;margin-bottom:38px}
-.m37home .track-pick h2{margin:0 0 6px;font-size:clamp(20px,2.8vw,24px);font-weight:900}
+.m37home .track-pick h2{margin:0 0 16px;font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-size:clamp(20px,2.8vw,24px);font-weight:800;line-height:1.4;letter-spacing:normal}
 .m37home .track-pick p{margin:0 0 16px;color:var(--ink-2);font-size:15px;max-width:38em}
 .m37home .track-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:480px){.m37home .track-btns{grid-template-columns:1fr}}
-.m37home .track-btn{font:inherit;cursor:pointer;text-align:center;background:var(--surface-2);color:var(--ink);border:1px solid var(--gold-bright);border-radius:8px;padding:14px 12px;display:flex;flex-direction:column;gap:2px;transition:background .15s ease,transform .15s ease}
+.m37home .track-btn{-webkit-appearance:none;appearance:none;font:inherit;cursor:pointer;text-align:center;background:var(--surface-2);color:var(--ink);border:1px solid var(--gold-bright);border-radius:8px;padding:14px 12px;display:flex;flex-direction:column;gap:2px;transition:background .15s ease,transform .15s ease}
 .m37home .track-btn:hover{background:var(--gold-tint);transform:translateY(-1px)}
 :root[data-theme="dark"] .m37home .track-btn:hover{background:#2e2a1c}
-.m37home .track-btn .tb-ar{font-size:20px;font-weight:900}
+.m37home .track-btn .tb-ar{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;font-size:20px;font-weight:800;line-height:1.4;letter-spacing:normal}
 .m37home .track-btn .tb-en{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .m37home .track-btn:focus-visible,.m37home .track-change:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
 .m37home .track-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin-bottom:34px;font-size:15px}
