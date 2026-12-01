@@ -69,14 +69,25 @@ function initHome(){
     return s.replace(/[0-9]/g, function(d){ return AR[+d]; });
   }
 
-  /* ---- Finals countdown badge (top bar): days only, computed once on load ---- */
-  var target = new Date("2027-01-23T08:00:00+02:00").getTime();
-  var badge = document.getElementById("count-badge");
-  if (badge){
-    var diff = target - Date.now();
-    if (diff < 0) diff = 0;
-    badge.textContent = "الفاينل بعد " + toAr(Math.floor(diff / 86400000)) + " يوماً";
+  /* ---- Finals countdown badge (top bar): whole-day count, refreshed while the app stays open ---- */
+  var finalDay = new Date(2027, 0, 23);
+  function updateBadge(){
+    var b = document.getElementById("count-badge");
+    if (!b) return;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((finalDay - today) / 86400000);
+    if (days < 0) days = 0;
+    b.textContent = "الفاينل بعد " + toAr(days) + " يوماً";
+  }
+  updateBadge();
+  if (window.__countTimer) clearInterval(window.__countTimer);
+  window.__countTimer = setInterval(updateBadge, 900000);
+  if (!window.__countVisHook){
+    window.__countVisHook = true;
+    document.addEventListener("visibilitychange", function(){ if (!document.hidden) updateBadge(); });
   }
 
 
 }
+
