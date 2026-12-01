@@ -1,6 +1,1222 @@
-/* Module 4 content - authored from Mohamed's LECTURE4.pptx slides (Nov 28, 2026) */
+/* Module 4 content - authored from Mohamed's Lecture 4 slides (M-files, scripts, user-defined functions). Slide-by-slide lesson, 100 questions covering every slide, 12 flashcards (Dec 1, 2026) */
 var HUB_MODULE_4 = {
-  lessonHtml: "<h3>1. مقدمة وأهداف المحاضرة (Overview &amp; Learning Objectives)</h3>\n<p>في المحاضرات السابقة كنا بنكتب الأوامر سطر بسطر في نافذة الأوامر (Command Window). المحاضرة دي بتنقلنا للخطوة الاحترافية: <strong>حفظ البرامج في ملفات</strong> وإعادة استخدامها، وكتابة <strong>دوال خاصة بينا (User-Defined Functions)</strong> زي دوال ماتلاب الجاهزة بالضبط.</p>\n<p>بنهاية المحاضرة ح تكون قادر على:</p>\n<ul><li>إنشاء وحفظ وتنفيذ ملفات M (M-Files) من المحرر (Editor).</li>\n<li>توثيق الكود بالتعليقات (Comments) باستخدام العلامة <code>%</code>.</li>\n<li>التفريق بين السكربت (Script) والدالة (Function) من ناحية التعامل مع متغيرات مساحة العمل (Workspace).</li>\n<li>تعريف دوال بمداخل ومخارج متعددة، ودوال بدون مداخل أو مخارج.</li>\n<li>فهم نطاق المتغيرات المحلية (Local Variables) داخل الدوال.</li></ul>\n<h3>2. المحرر وملفات M (Editor &amp; M-Files)</h3>\n<p>ملف M في ماتلاب زي ملف txt في المفكرة (Notepad): ملف نصي بتحفظ فيه مجموعة الأوامر القابلة للتنفيذ (Executable Commands) بامتداد <code>.m</code>، وبيتم إنشاؤه في محرر ماتلاب النصي (MATLAB Editor).</p>\n<p>فوايد ملفات M:</p>\n<ul><li>تحفظ برنامجك (قائمة الأوامر) فترجع تفتحو وتعدلو في أي وقت بدل ما تكتب الأوامر من جديد.</li>\n<li>مفيدة جداً في <strong>التنقيح (Debugging)</strong>: تصحح الأخطاء وأنت بتطور برنامجك.</li></ul>\n<p>فتح المحرر بيتم بإحدى طريقتين:</p>\n<ul><li>كتابة الأمر <code>edit</code> في نافذة الأوامر.</li>\n<li>الضغط على أيقونة الورقة البيضاء (New Script) في الزاوية العلوية اليسرى تحت قائمة File.</li></ul>\n<h3>3. التعليقات في البرامج (Comments)</h3>\n<p>كل مرة تكتب فيها برنامجاً للحفظ، من المهم توثيقو بالتعليقات. لإدراج تعليق في سطر داخل المحرر أو نافذة الأوامر استخدم <strong>علامة التعليق <code>%</code></strong> ثم اكتب تعليقك.</p>\n<ul><li>ماتلاب <strong>ما بينفذ</strong> الأسطر البتبدأ بعلامة التعليق، وفي المحرر التعليقات بتظهر <strong>باللون الأخضر</strong>.</li>\n<li>التعليقات بتخلي فهم البرنامج أسهل ليك ولغيرك، وبتسهل استخدام الكود لاحقاً.</li></ul>\n<div class=\"code\">% هذا السطر كلو تعليق، ماتلاب بيتجاهلو\nr = 4;  % نص السطر كود والجزء دا تعليق</div>\n<h3>4. فن الكود المكتوب بعناية (The Art of Well-Written Code)</h3>\n<p>البرنامج المكتوب كويس زي الأدب؛ بيحتوي تعليقات توضح:</p>\n<ul><li>شنو البرنامج بيحتاج كمدخلات (Input).</li>\n<li>المتغيرات في البرنامج بتمثل شنو.</li>\n<li>البرنامج بيحسب وبيعرض شنو.</li></ul>\n<p>من المفيد إضافة <strong>تعليقات ترويسة (Header Comments)</strong> في بداية الملف تشمل: اسم البرنامج، اسمك كمبرمج، وتاريخ إنشاء البرنامج أو آخر تعديل ليهو.</p>\n<h3>5. مثال عملي: حفظ وتنفيذ سكربت (cone.m)</h3>\n<p>لحساب حجم المخروط نكتب في المحرر الأسطر دي ونحفظ الملف باسم <code>cone.m</code>:</p>\n<div class=\"code\">% cone.m - يحسب حجم مخروط\nr = 4;\nh = 12;\nv = (pi.*r.^2.*h)./3</div>\n<p>تنفيذ ملف M بيتم بأي طريقة من دي:</p>\n<ul><li>الضغط على <strong>F5</strong> من المحرر.</li>\n<li>كتابة اسم الملف في نافذة الأوامر: <code>&gt;&gt; cone</code> ثم Enter.</li>\n<li>الضغط على زر Run (أيقونة صفحة مع سهم تحت، موجودة تحت Help في شريط أدوات المحرر).</li></ul>\n<p><strong>تجربة التنقيح من المحاضرة:</strong> لو كتبت <code>rr = 4</code> بدل <code>r = 4</code>، التنفيذ بيعطي خطأ لأن المتغير <code>r</code> المستخدم في المعادلة ما معرّف. الإصلاح: غيّر السطر لـ <code>r = 4</code>، احفظ، ونفذ تاني. النتيجة الصحيحة لحجم المخروط: <code>v ≈ 201.0619</code>.</p>\n<p>ملاحظة مهمة: <strong>لازم تحفظ الملف قبل التنفيذ</strong> حتى تسري التعديلات، والتجربة السريعة بتتم بتغيير قيمة (زي h = 24) وإعادة الحفظ والتشغيل.</p>\n<h3>6. السكربتات مقابل الدوال (Scripts vs. Functions)</h3>\n<p>ماتلاب مبني حول الأوامر والدوال، والاتنين أكواد بتقبل مدخلات وبتطلع مخرجات، لكن في فرق جوهري:</p>\n<table class=\"cs-table\"><thead><tr><th>الوجه</th><th>السكربت (Script)</th><th>الدالة (Function)</th></tr></thead><tbody>\n<tr><td>المتغيرات</td><td>بتشتغل على متغيرات مساحة العمل مباشرة وبتحفظ فيها</td><td>ما بتستخدم أو بتحفظ متغيرات في مساحة العمل</td></tr>\n<tr><td>المدخلات والمخارج</td><td>ما عندها مداخل أو مخارج معرّفة</td><td>بتستقبل مداخل (Inputs) وبترجع مخارج (Outputs)</td></tr>\n<tr><td>التعريف</td><td>مجرد قائمة أوامر متتابعة</td><td>لازم تبدأ بسطر <code>function</code></td></tr>\n</tbody></table>\n<h3>7. صيغة تعريف الدوال (Function Syntax)</h3>\n<p>الدوال المعرّفة من المستخدم زي دوال ماتلاب الجاهزة: بتاخد عدداً من المدخلات، تنفذ عملية، وترجع مخرجاً أو أكثر. استدعاء الدالة وتعريفها:</p>\n<div class=\"code\">% الاستدعاء من نافذة الأوامر:\nmy_function(x)\n\n% التعريف داخل ملف M:\nfunction y = my_function(x)\n    y = ...   % العملية الحسابية</div>\n<ul><li><code>x</code> قيمة المدخل للدالة، و<code>y</code> قيمة المخرج.</li>\n<li><strong>الدوال لازم تُكتب في ملفات M، ولازم اسم الملف يطابق اسم الدالة تماماً</strong>: الدالة <code>perimeter_square</code> تتحفظ في <code>perimeter_square.m</code>.</li>\n<li>الملف لازم يكون في <strong>المجلد الحالي (Current Directory)</strong> أو في مسار ماتلاب (Path)، وإلا ماتلاب ما ح يلقاه.</li></ul>\n<p>قواعد تسمية الدوال زي قواعد تسمية المتغيرات: تبدأ بحرف، تكون ذات معنى، ما تستخدم اسم دالة موجودة، وما تكون طويلة بإفراط. وأهمية التعليقات بتتضاعف داخل الدوال.</p>\n<h3>8. أمثلة دوال من المحاضرة</h3>\n<div class=\"code\">function volume = volume_sphere(radius)\nvolume = (4/3)*pi.*(radius^3);\n\nfunction perimeter = perimeter_square(side)\nperimeter = 4 .* side;\n\nfunction root = square_root(x)\nroot = x.^(1/2);</div>\n<h3>9. دوال بمداخل ومخارج متعددة (Multiple Inputs &amp; Outputs)</h3>\n<p>الدالة يمكن أن يكون ليها عدد من المداخل وعدد من المخارج. معادلة السقوط الحر بعجلة ثابتة:</p>\n<div class=\"code\">x = xo + vo*t + (1/2)*a*t^2</div>\n<p>ومثال العجلة والقوة (تقريب للعجلة + قانون نيوتن الثاني):</p>\n<div class=\"code\">a = (v2-v1)./(t2-t1)  % An approximation!\nF = m*a                % Newton's second law</div>\n<p>عند استدعاء دالة بمخرجين <strong>لازم نسندها لمتغيرين</strong> بنفس الترتيب:</p>\n<div class=\"code\">[acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m)</div>\n<p>بالقيم <code>v1=4, v2=7, t1=0, t2=10, m=2</code>: العجلة <code>a = 0.3</code> م/ث² والقوة <code>F = 0.6</code> نيوتن. لو استدعيتها بمتغير واحد بس، بيرجع المخرج الأول بس. نفس الطريقة بتنطبق على أي دالة متعددة المخارج.</p>\n<h3>10. دوال بدون مداخل أو مخارج</h3>\n<ul><li><strong>بدون مداخل:</strong> لتخزين قيمة ثابتة نحتاجها كتير (زي كتلة الأرض بالكيلوغرام) بدل كتابتها كل مرة؛ نكتبها مرة واحدة في دالة ونستدعيها عند الحاجة.</li>\n<li><strong>بدون مخارج:</strong> لمهام زي رسم الأشكال أو طباعة المعلومات. الدالة الجاهزة <code>tic</code> مثال: ما عندها مخرج، بس بتبدأ مؤقتاً بتقراه الدالة <code>toc</code> بعدين.</li>\n<li><strong>بدون مداخل ولا مخارج:</strong> معلومات جاهزة لإجراء محدد، زي دالة <code>star</code> بترسم شكلاً محدداً فقط. لو كتبت <code>A = star</code> بيطلع خطأ لأن <code>star</code> ما عندها مخرج أصلاً.</li></ul>\n<h3>11. المتغيرات المحلية (Local Variables)</h3>\n<ul><li>المتغيرات البتتعمل داخل الدالة بتتسمى <strong>متغيرات محلية</strong>، وبتتشاف من داخل الدالة بس.</li>\n<li>بعد ما الدالة تكمل شغلها، المتغيرات المحلية <strong>بتتمسح من الذاكرة</strong>.</li>\n<li>المتغير الوحيد البيظهر في مساحة العمل هو <strong>مخرج الدالة</strong> (إن وُجد).</li>\n<li>بالعكس: الدالة ما بتقدر توصل لمتغيرات مساحة العمل، باستثناء المداخل البتستلمها أو المتغيرات العامة <code>global</code> (راجع مساعدة ماتلاب).</li></ul>\n<h3>12. أمر type</h3>\n<p>الأمر <code>type</code> متبوعاً باسم ملف M <strong>بيطبع محتويات الملف</strong> في نافذة الأوامر، وبيشمل الدوال المعرّفة والجاهزة والسكربتات. استخدام <code>type</code> بدل المحرر لعرض الملفات <strong>بيحميك من تعديل محتواها بالغلط</strong>، وهو بديل لقائمة المساعدة أو المحرر للاستعلام عن الأوامر والدوال.</p>\n<div class=\"code\">&gt;&gt; type cone\n% يعرض محتوى cone.m كاملاً في نافذة الأوامر</div>\n<h3>13. تمارين المحاضرة (Exercises)</h3>\n<ul><li>اكتب دالة بتحول درجة الحرارة من سلسيوس إلى فهرنهايت.</li>\n<li>اكتب دالة بتستقبل القوة والإزاحة والزاوية (بالدرجات) وترجع الشغل (Work). استخدم مساعدة ماتلاب للعثور على دالة جيب تمام بتشتغل بالدرجات (<code>cosd</code>).</li></ul>",
-  questions: [{"cat": "syntax", "q": "Which operator starts a comment in MATLAB?", "options": ["//", "%", "#", "/*"], "answer": 1, "ar": "علامة التعليق في ماتلاب هي %، وأي سطر بيبدأ بيها ماتلاب ما بينفذو وبيظهر أخضر في المحرر."}, {"cat": "syntax", "q": "What is the correct first line to define a function that takes input x and returns output y?", "options": ["function y = my_function(x)", "my_function(x) = y", "def my_function(x): y", "function: y <- my_function(x)"], "answer": 0, "ar": "التعريف الصحيح بيبدأ بالكلمة function ثم المخرج ثم = ثم اسم الدالة والمدخل بين قوسين: function y = my_function(x)."}, {"cat": "syntax", "q": "A user-defined function named perimeter_square must be saved in a file named:", "options": ["perimeter_square.txt", "perimeter.m", "perimeter_square.m", "any name works"], "answer": 2, "ar": "الدالة لازم تُحفظ في ملف M بنفس اسمها تماماً: perimeter_square.m، وإلا ماتلاب ما ح يقدر يستدعيها."}, {"cat": "syntax", "q": "Which command opens the MATLAB Editor from the Command Window?", "options": ["open", "edit", "editor", "new"], "answer": 1, "ar": "كتابة edit في نافذة الأوامر بتفتح المحرر، أو ممكن تضغط أيقونة الورقة البيضاء تحت قائمة File."}, {"cat": "syntax", "q": "Which key runs (executes) the current M-file from the Editor?", "options": ["F1", "F5", "F9", "Ctrl+Enter only"], "answer": 1, "ar": "التنفيذ من المحرر بيتم بزر F5، أو بكتابة اسم الملف في نافذة الأوامر، أو بزر Run في شريط الأدوات."}, {"cat": "syntax", "q": "What is the correct way to call a user-defined function my_function with input x?", "options": ["call my_function(x)", "run my_function(x)", "my_function(x)", "execute my_function(x)"], "answer": 2, "ar": "الدوال المعرّفة من المستخدم بتتستدعى زي دوال ماتلاب الجاهزة بالضبط: اسم الدالة متبوعاً بالمدخل بين قوسين."}, {"cat": "syntax", "q": "What is the correct syntax to receive both outputs of acceleration_calculation?", "options": ["[acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m)", "acceleration, force = acceleration_calculation(v2, v1, t2, t1, m)", "acceleration_calculation[v2, v1, t2, t1, m] = (acceleration, force)", "(acceleration + force) = acceleration_calculation(v2, v1, t2, t1, m)"], "answer": 0, "ar": "الدالة متعددة المخارج لازم تُسند لمتغيرات بعدد مخارجها بين قوسين مربعين: [acceleration, force] = ... وبنفس الترتيب."}, {"cat": "syntax", "q": "Which command prints the contents of the M-file cone.m to the Command Window without opening it for editing?", "options": ["print cone", "show cone", "type cone", "open cone"], "answer": 2, "ar": "الأمر type متبوعاً باسم الملف بيعرض محتواه في نافذة الأوامر، وبيحميك من تعديل الملف بالغلط."}, {"cat": "syntax", "q": "In the definition line `function root = square_root(x)`, the part `root` is:", "options": ["the input argument", "the output argument", "the file name", "a global variable"], "answer": 1, "ar": "في سطر التعريف، المتغير قبل علامة = هو المخرج (Output) البترجعو الدالة، والمتغير بين القوسين هو المدخل."}, {"cat": "syntax", "q": "Which is a valid function name according to MATLAB naming rules?", "options": ["2fast", "my function", "calc_area", "sin"], "answer": 2, "ar": "اسم الدالة زي اسم المتغير: يبدأ بحرف وبدون مسافات، وما يكون اسم دالة موجودة زي sin، ويكون ذا معنى وقصير نسبياً."}, {"cat": "syntax", "q": "Where must a function M-file be located so MATLAB can find and run it?", "options": ["In the current directory or in MATLAB's path", "On the Desktop only", "Inside the MATLAB installation folder", "Anywhere on the computer"], "answer": 0, "ar": "ملف الدالة لازم يكون في المجلد الحالي (Current Directory) أو ضمن مسار ماتلاب (Path)، وإلا ماتلاب ما يلقاه."}, {"cat": "syntax", "q": "Header comments at the top of a program should include:", "options": ["the program name, the programmer's name, and the date", "only the output value", "the MATLAB version number", "the computer's serial number"], "answer": 0, "ar": "تعليقات الترويسة بتشمل اسم البرنامج واسم المبرمج وتاريخ الإنشاء أو آخر تعديل، بالإضافة لشرح المدخلات والمتغيرات والمخرجات."}, {"cat": "syntax", "q": "Which of these best describes a script M-file?", "options": ["A file starting with the function keyword", "A saved list of executable commands with no input/output arguments", "A file that cannot be reopened", "A file containing only comments"], "answer": 1, "ar": "السكربت قائمة أوامر محفوظة في ملف M بتتنفذ بالترتيب على مساحة العمل، بدون سطر function وبدون مداخل أو مخارج."}, {"cat": "syntax", "q": "To make MATLAB ignore only part of a line, you place:", "options": ["% before the part to ignore", "the line inside quotes", "a semicolon at the start", "brackets around the line"], "answer": 0, "ar": "أي حاجة بعد علامة % في نفس السطر بتبقى تعليقاً؛ ممكن يكون عندك كود في أول السطر وتعليق بعد %."}, {"cat": "syntax", "q": "The file extension of every MATLAB M-file is:", "options": [".m", ".ml", ".mat", ".mfile"], "answer": 0, "ar": "ملفات ماتلاب النصية (سكربتات ودوال) بتتحفظ بالامتداد .m زي cone.m."}, {"cat": "output", "q": "What is the output of perimeter_square(5) given perimeter = 4 .* side?", "options": ["10", "20", "25", "9"], "answer": 1, "ar": "الدالة بتحسب 4 في طول الضلع: 4 × 5 = 20."}, {"cat": "output", "q": "What is the output of square_root(16) given root = x.^(1/2)?", "options": ["8", "4", "256", "32"], "answer": 1, "ar": "الدالة بترفع المدخل للأس نص يعني الجذر التربيعي: 16^(1/2) = 4."}, {"cat": "output", "q": "What is the approximate output of volume_sphere(1) where volume = (4/3)*pi.*(radius^3)?", "options": ["4.1888", "3.1416", "12.5664", "1.3333"], "answer": 0, "ar": "حجم الكرة = (4/3)×π×r³، وعند r=1: (4/3)×π ≈ 4.1888."}, {"cat": "output", "q": "For cone.m with r = 4 and h = 12, the value v = (pi.*r.^2.*h)./3 is approximately:", "options": ["50.2655", "201.0619", "603.1858", "150.7964"], "answer": 1, "ar": "v = π×16×12/3 = π×64 ≈ 201.0619."}, {"cat": "output", "q": "If you change h to 24 in cone.m (r = 4), the new volume is approximately:", "options": ["201.0619", "402.1239", "100.5310", "804.2477"], "answer": 1, "ar": "بمضاعفة الارتفاع بيتضاعف الحجم: π×16×24/3 = π×128 ≈ 402.1239."}, {"cat": "output", "q": "The lines `r = 4;` then `% r = 10;` run, then you type `r`. What does MATLAB display?", "options": ["r = 10", "r = 4", "an error", "r = 14"], "answer": 1, "ar": "السطر التاني تعليق كامل فما بينفذ؛ المتغير r بيفضل بقيمتو الأولى 4."}, {"cat": "output", "q": "Given v1=4, v2=7, t1=0, t2=10, the acceleration a = (v2-v1)./(t2-t1) equals:", "options": ["0.3", "3", "1.1", "0.7"], "answer": 0, "ar": "a = (7-4)/(10-0) = 3/10 = 0.3 م/ث²."}, {"cat": "output", "q": "Continuing with m = 2 kg and a = 0.3, the force F = m*a equals:", "options": ["6 N", "0.6 N", "0.15 N", "60 N"], "answer": 1, "ar": "من قانون نيوتن الثاني: F = 2 × 0.3 = 0.6 نيوتن."}, {"cat": "output", "q": "What does the built-in function toc return after tic was called?", "options": ["the current date", "the elapsed time since tic", "the start time of MATLAB", "nothing; it plots a clock"], "answer": 1, "ar": "tic بتبدأ المؤقت وtoc بترجع الزمن المنقضي من وقت استدعاء tic."}, {"cat": "output", "q": "What happens when you evaluate `A = star` if star is a function with no output that only plots a figure?", "options": ["A becomes the figure data", "A becomes 1", "MATLAB returns an error because star has no output", "A becomes empty with no message"], "answer": 2, "ar": "الدالة star ما عندها مخرج، فمحاولة إسنادها لمتغير A بتدي خطأ لأنو ما في قيمة بترجع."}, {"cat": "output", "q": "If you call acceleration_calculation with only one output variable, what do you receive?", "options": ["both outputs in a vector", "only the first output", "an error", "only the second output"], "answer": 1, "ar": "لو طلبت متغيراً واحداً من دالة متعددة المخارج، ماتلاب بيرجع المخرج الأول بس (العجلة)."}, {"cat": "output", "q": "The free-fall function computes x = xo + vo*t + (1/2)*a*t^2. For xo=0, vo=0, a=10, t=2, x equals:", "options": ["20", "10", "40", "5"], "answer": 0, "ar": "x = 0 + 0 + 0.5×10×4 = 20."}, {"cat": "output", "q": "What color do comment lines appear in inside the MATLAB Editor?", "options": ["red", "blue", "green", "black"], "answer": 2, "ar": "التعليقات في المحرر بتظهر باللون الأخضر، وده بيساعدك تميزها من الكود بسرعة."}, {"cat": "output", "q": "After running a function that computes y from x, which variable appears in the Workspace?", "options": ["all variables used inside the function", "only the output variable y", "the input x twice", "every local variable"], "answer": 1, "ar": "المتغير الوحيد البيظهر في مساحة العمل هو مخرج الدالة؛ المتغيرات المحلية بتتمسح بعد انتهاء الدالة."}, {"cat": "output", "q": "What does `type cone` do if cone.m is in the current directory?", "options": ["runs the file", "deletes the file", "prints the file contents to the Command Window", "opens the file in the Editor"], "answer": 2, "ar": "type بيطبع محتوى الملف للقراءة فقط في نافذة الأوامر بدون تشغيله أو فتحه في المحرر."}, {"cat": "debug", "q": "cone.m contains `rr = 4` but the formula uses `r`. What happens when you run it?", "options": ["It runs and uses rr automatically", "An error, because r is undefined", "It uses r = 0", "It asks you for r"], "answer": 1, "ar": "المعادلة بتستخدم المتغير r وانت عرّفت rr بس؛ ماتلاب بيطلع خطأ Undefined function or variable 'r'، والإصلاح: r = 4."}, {"cat": "debug", "q": "You saved your function as calc.m but defined it as `function y = compute(x)`. What is the problem?", "options": ["nothing wrong", "the M-file name must match the function name", "functions cannot start with c", "the file needs a .txt extension"], "answer": 1, "ar": "اسم ملف M لازم يطابق اسم الدالة تماماً؛ الصح إنك تحفظ الملف باسم compute.m."}, {"cat": "debug", "q": "MATLAB cannot find your function even though the file exists. The most likely cause is:", "options": ["the function has too many comments", "the file's folder is not in the path or current directory", "the function has an output", "the computer is offline"], "answer": 1, "ar": "ماتلاب بيدور على الملفات في المجلد الحالي ومسارو (Path) بس؛ لو الملف في مكان تاني ما ح يلقاه."}, {"cat": "debug", "q": "You edited cone.m and pressed F5, but the results did not change. What did you most likely forget?", "options": ["to restart MATLAB", "to save the file before running", "to clear the Command Window", "to rename the file"], "answer": 1, "ar": "التعديلات ما بتسري إلا بعد الحفظ؛ لازم تحفظ الملف قبل إعادة التشغيل."}, {"cat": "debug", "q": "A classmate writes `function volume_sphere(radius)` with no output. What is missing for the function to return the volume?", "options": ["an output argument like `function volume = volume_sphere(radius)`", "a longer name", "a semicolon after the line", "the keyword return"], "answer": 0, "ar": "من غير مخرج في سطر التعريف الدالة ما بترجع قيمة؛ لازم تضيف المتغير المخرج قبل علامة =."}, {"cat": "debug", "q": "Inside your function you use the variable `h`, but `h` exists only in the workspace. Why does the function fail to see it?", "options": ["functions cannot use the letter h", "functions cannot access workspace variables unless passed as inputs or declared global", "h is a reserved word", "the workspace is full"], "answer": 1, "ar": "الدوال معزولة عن مساحة العمل: ما بتشوف متغيراتها إلا لو اتمررت كمدخل أو اتعرّفت كـ global."}, {"cat": "debug", "q": "You call a two-output function as `[force] = acceleration_calculation(...)`. What is wrong?", "options": ["nothing; force is received correctly", "you receive the first output (acceleration) mislabeled as force; use [acceleration, force]", "MATLAB crashes", "the outputs swap automatically"], "answer": 1, "ar": "الإسناد بيتم بالترتيب: المتغير الأول بياخد المخرج الأول (العجلة) حتى لو سميتو force؛ الصح [acceleration, force]."}, {"cat": "debug", "q": "Typing your script's name gives an error right after you moved the file to another folder. Why?", "options": ["scripts expire after one run", "the file is no longer in the current directory or path", "scripts cannot be run twice", "the file name has too many letters"], "answer": 1, "ar": "تشغيل السكربت بيتطلب يكون ملفو في المجلد الحالي أو المسار؛ نقل الملف لمكان برا النطاق بيمنع ماتلاب من لقايو."}, {"cat": "debug", "q": "A function computes the right value internally but the workspace shows nothing after the call. The cause is:", "options": ["the function has no output argument in its definition line", "MATLAB hides results by default", "the computer is slow", "comments blocked the output"], "answer": 0, "ar": "لو سطر التعريف ما فيهو متغير مخرج، القيمة المحسوبة جوه الدالة ما بتوصل لمساحة العمل أصلاً."}, {"cat": "debug", "q": "Which of these is NOT a valid way to run cone.m?", "options": ["typing cone in the Command Window", "pressing F5 in the Editor", "clicking the Run button in the Editor toolbar", "renaming the file to cone.exe and double-clicking it"], "answer": 3, "ar": "التنفيذ بيتم من نافذة الأوامر باسم الملف، أو F5، أو زر Run في المحرر؛ وطبعاً لازم الملف يكون محفوظاً وفي المسار."}, {"cat": "concept", "q": "The main advantage of saving a program as an M-file instead of retyping commands is:", "options": ["it runs faster than the Command Window", "you can reopen, modify, and rerun it without retyping everything", "it uses less memory", "it hides your code from others"], "answer": 1, "ar": "ملف M بيحفظ برنامجك فترجع تفتحو وتعدلو وتعيد تنفيذه بدون إعادة كتابة الأوامر، وده بيسهل التنقيح والتطوير."}, {"cat": "concept", "q": "Why are comments considered essential in saved programs?", "options": ["they make the program run faster", "they help you and others understand what the program requires, represents, and computes", "MATLAB refuses to run uncommented files", "they reduce file size"], "answer": 1, "ar": "التعليقات بتوثق المدخلات ومعاني المتغيرات وما يحسبه البرنامج، فبتخلي الكود مفهوماً ليك ولغيرك وأسهل في الاستخدام لاحقاً."}, {"cat": "concept", "q": "The key difference between a script and a function regarding variables is:", "options": ["scripts use and store variables in the workspace; functions do not", "functions are always faster", "scripts cannot contain comments", "functions cannot do arithmetic"], "answer": 0, "ar": "السكربت بيشتغل على متغيرات مساحة العمل مباشرة، بينما الدالة معزولة عنها: بتستلم مداخل وترجع مخارج بس."}, {"cat": "concept", "q": "Variables created inside a user-defined function are called ______ and are deleted after the function finishes.", "options": ["global variables", "local variables", "persistent files", "workspace anchors"], "answer": 1, "ar": "دي المتغيرات المحلية (Local Variables): بتتشاف جوه الدالة بس وبتتمسح من الذاكرة بعد ما الدالة تكمل."}, {"cat": "concept", "q": "When is a function with no input arguments useful?", "options": ["when a constant value is needed many times, so it is stored once in the function", "never; every function needs input", "only for plotting", "only inside loops"], "answer": 0, "ar": "مثال المحاضرة: كتلة الأرض بالكيلوغرام؛ بدل كتابة الثابت كل مرة بنخزنو مرة واحدة في دالة ونستدعيها عند الحاجة."}, {"cat": "concept", "q": "A function with no output arguments is typically used to:", "options": ["compute values for the workspace", "plot figures or print information to the Command Window", "define variables", "speed up scripts"], "answer": 1, "ar": "دوال زي tic أو دوال الرسم والطباعة ما بترجع قيم محسوبة؛ الغرض منها الإجراء نفسو (رسم، طباعة، بدء مؤقت) مو المخرج."}, {"cat": "concept", "q": "Why can a function NOT read a variable straight from the workspace?", "options": ["because workspace variables are encrypted", "because functions are isolated; they only receive their input arguments (or declared globals)", "because the workspace is deleted at every call", "because MATLAB forbids variable reuse"], "answer": 1, "ar": "العزل ده مقصود: الدالة بتشتغل بمداخلها بس، وده بيخليها قابلة لإعادة الاستخدام وما بتأثر في متغيرات مساحة العمل."}, {"cat": "concept", "q": "Why might you prefer `type cone` over opening cone.m in the Editor just to look at it?", "options": ["it runs the file faster", "it prevents accidentally changing the file's contents", "it shows hidden lines", "it translates the code to English"], "answer": 1, "ar": "type بيعرض المحتوى للقراءة فقط في نافذة الأوامر، فما في احتمال تعدل الملف بالغلط زي ما ممكن يحصل في المحرر."}, {"cat": "concept", "q": "The four possible input/output combinations for user-defined functions are:", "options": ["input+output, input only, output only, neither", "input only and output only", "input+output and neither", "scripts and subroutines"], "answer": 0, "ar": "الدالة ممكن يكون ليها مداخل ومخارج، أو مداخل بس، أو مخارج بس، أو لا مداخل ولا مخارج — والمحاضرة غطت الأربع حالات بأمثلة."}, {"cat": "concept", "q": "Why should you know exactly how a function you wrote performs its task?", "options": ["so MATLAB accepts the file", "otherwise you cannot know whether it is doing the task correctly", "so you can delete the comments", "so the workspace stays small"], "answer": 1, "ar": "المبرمج لازم يعرف بالضبط الدالة بتعمل شنو؛ وإلا كيف ح يتأكد إنها بتنفذ المهمة صح؟ دي نقطة المحاضرة عن مسؤولية المبرمج."}],
-  flashcards: [{"front": "What is an M-file?", "back": "ملف نصي بامتداد .m بتحفظ فيه قائمة أوامر قابلة للتنفيذ، بترجع تفتحو وتعدلو وتعيد تشغيله بدون إعادة كتابة، وبيُنشأ في محرر ماتلاب."}, {"front": "Comment operator and its editor color", "back": "علامة % — أي سطر بيبدأ بيها ماتلاب ما بينفذو، والتعليقات بتظهر باللون الأخضر في المحرر."}, {"front": "What should header comments include?", "back": "اسم البرنامج، اسم المبرمج، وتاريخ الإنشاء أو آخر تعديل؛ بالإضافة لشرح المدخلات والمتغيرات والمخرجات."}, {"front": "Three ways to run cone.m", "back": "كتابة cone في نافذة الأوامر، أو F5 من المحرر، أو زر Run في شريط أدوات المحرر — ولازم الملف يكون محفوظاً."}, {"front": "Script vs function (variables)", "back": "السكربت بيستخدم وبيخزن متغيرات مساحة العمل مباشرة؛ الدالة معزولة عنها: بتستلم مداخل وترجع مخارج بس."}, {"front": "Function definition syntax", "back": "function y = my_function(x) — y المخرج، x المدخل، ولازم الملف يتحفظ بنفس اسم الدالة: my_function.m."}, {"front": "The file-name rule for functions", "back": "اسم ملف M لازم يطابق اسم الدالة تماماً، والملف لازم يكون في المجلد الحالي أو في مسار ماتلاب (Path)."}, {"front": "Receiving multiple outputs", "back": "[acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m) — إسناد لمتغيرات بعدد المخارج وبنفس الترتيب؛ بطلب واحد بيرجع المخرج الأول بس."}, {"front": "Function with no input — when?", "back": "لما تحتاج قيمة ثابتة كتير (زي كتلة الأرض): بتخزنها مرة واحدة في دالة بدون مداخل وبتستدعيها عند الحاجة."}, {"front": "Function with no output — example", "back": "الدالة الجاهزة tic: ما عندها مخرج، بس بتبدأ مؤقتاً بتقراه toc بعدين. وكمان دوال الرسم والطباعة."}, {"front": "Local variables", "back": "متغيرات بتتعمل جوه الدالة وبتتشاف منها بس، وبتتمسح من الذاكرة بعد انتهاء الدالة؛ البيظهر في مساحة العمل هو المخرج بس."}, {"front": "The type command", "back": "type cone بيطبع محتوى cone.m في نافذة الأوامر للقراءة بس — بيحميك من تعديل الملف بالغلط زي ما ممكن يحصل في المحرر."}]
+  lessonHtml: "<h3>1. مقدمة وأهداف المحاضرة (Overview &amp; Learning Objectives)</h3>\n<p>لحدي هسه كنا بنكتب الأوامر سطر سطر في نافذة الأوامر. المحاضرة دي بتنقلنا لخطوة أهم: <strong>نحفظ البرنامج في ملف</strong> ونرجع نشغّلو متى ما عايزين، وبعدين <strong>نكتب دوال خاصة بينا (User-Defined Functions)</strong> زي دوال ماتلاب الجاهزة.</p>\n<p>بنهاية المحاضرة ح تكون قادر على:</p>\n<ul><li>إنشاء ملف M من المحرر (Editor) وحفظو وتشغيلو.</li>\n<li>كتابة تعليقات بعلامة <code>%</code> وعمل ترويسة (header) للبرنامج.</li>\n<li>تصحيح خطأ في برنامج وإعادة تشغيلو، وأخذ مدخلات من المستخدم بـ <code>input</code>.</li>\n<li>كتابة دالة بالصيغة <code>function y = my_function(x)</code> وحفظها باسمها واستدعائها.</li>\n<li>كتابة دوال بمداخل ومخارج متعددة، وبدون مداخل، وبدون مخارج.</li>\n<li>فهم المتغيرات المحلية (local variables) داخل الدوال، واستخدام <code>type</code>.</li></ul>\n<h3>2. المحرر وملفات M (Editor &amp; M-Files)</h3>\n<p>ملف M (M-file) في ماتلاب زي ملف txt في المفكرة (Notepad). بتنشئو في <strong>محرر ماتلاب النصي (MATLAB text editor)</strong>.</p>\n<p>تقدر تحفظ برامجك (قائمة الأوامر القابلة للتنفيذ) كملفات M. وده بدّيك حاجتين:</p>\n<ul><li>ترجع تفتح البرنامج وتعدّلو.</li>\n<li>بتفيدك في <strong>التنقيح (debugging)</strong>: تصحح الأخطاء وإنت بتطوّر برنامجك.</li></ul>\n<h3>3. التعليقات في البرامج (Comments)</h3>\n<p>كل ما تكتب برنامج عشان تحفظو، من المفيد توثّقو بتعليقات (تشرح فيها الكود). عشان تكتب تعليق في سطر، في المحرر أو في نافذة الأوامر، استخدم <strong>عامل التعليق <code>%</code></strong> وبعدو اكتب تعليقك.</p>\n<ul><li>ماتلاب <strong>ما بشغّل</strong> الأسطر اللي بتبدأ بـ <code>%</code>، وفي المحرر التعليقات بتظهر <strong>بالأخضر</strong>.</li>\n<li>التعليقات بتسهّل فهم برنامجك ليك ولغيرك، والكود الواضح أسهل في الاستخدام بعدين.</li></ul>\n<div class=\"code\">% السطر ده كلو تعليق، ماتلاب بتجاهلو\nx = 3;   % الجزء ده تعليق بعد كود\n&gt;&gt; x\nx =\n     3</div>\n<p><strong>فن كتابة الكود (Art of well-written code):</strong> البرنامج الكويس زي الأدب، فيهو تعليقات بتشرح:</p>\n<ul><li>شنو مدخلات البرنامج (what your program requires as input).</li>\n<li>المتغيرات في البرنامج بتمثّل شنو.</li>\n<li>شنو البرنامج بيحسب وبيعرض.</li></ul>\n<p>ومفيد تضيف في أول الملف <strong>تعليقات ترويسة (header comments)</strong> فيها اسم البرنامج، اسمك كمبرمج، وتاريخ إنشاء البرنامج أو آخر تعديل.</p>\n<h3>4. حفظ الكود في ملف M: البرنامج cone</h3>\n<p>افتح المحرر بطريقتين: اكتب الأمر <code>edit</code> في نافذة الأوامر، أو اضغط أيقونة الورقة البيضاء في الزاوية العلوية اليسرى تحت File.</p>\n<p>بعدين اكتب الأسطر دي عشان تحسب حجم مخروط (volume of a cone):</p>\n<div class=\"code\">rr = 4\nh = 12\nv = (pi.*r.^2.*h)./3</div>\n<p>الصيغة هي V = π r² h / 3. لاحظ إنو السطر الأول فيهو <code>rr</code> بدل <code>r</code>، وده خطأ مقصود في المحاضرة وح نشوف نتيجتو الجاية.</p>\n<p>ملاحظة: لو ح تحفظو، ضيف تعليقات ترويسة وتعليقات تشرح البرنامج بيعمل شنو. بعد ما تكتب الكود احفظو باسم <strong><code>cone.m</code></strong>. شكل الملف في المحرر:</p>\n<div class=\"code\">%\n% Tool to compute the volume of a cone\n% A simple sample for first program\n% اسم المبرمج ... التاريخ\n%\nrr = 4\nh = 12\nv = (pi.*r.^2.*h)./3</div>\n<h3>5. تشغيل ملف M والخطأ المقصود</h3>\n<p>شغّل البرنامج (execute or run) بإحدى الطرق دي:</p>\n<ul><li>اضغط <strong>F5</strong> من المحرر.</li>\n<li>اكتب اسم الملف في نافذة الأوامر: <code>&gt;&gt; cone</code> وبعدين Enter.</li>\n<li>اضغط زر <strong>Run</strong> (شكلو صفحة وجنبها سهم لتحت، وبتلقاهو تحت Help في شريط أدوات المحرر).</li></ul>\n<p>لو كتبت الكود زي ما هو في الفقرة السابقة (بـ <code>rr</code>) ح يطلع ليك <strong>خطأ</strong>. ده اللي بيحصل في نافذة الأوامر:</p>\n<div class=\"code\">&gt;&gt; cone\nrr =\n     4\nh =\n    12\nUndefined function or variable 'r'.\n\nError in cone (line 9)\nv = (pi.*r.^2.*h)./3</div>\n<p>شنو الغلط؟ ماتلاب نفّذ السطرين الأولين (rr و h)، لكن السطر التالت بيستخدم <code>r</code> وإنت ما عرّفتو. إنت عرّفت <code>rr</code>. (في النسخ الأحدث رسالة الخطأ بتبقى <em>Unrecognized function or variable 'r'</em>، والمعنى واحد.)</p>\n<p><strong>الإصلاح:</strong> غيّر <code>rr = 4</code> لـ <code>r = 4</code>، احفظ الملف، وشغّلو تاني:</p>\n<div class=\"code\">r = 4\nh = 12\nv = (pi.*r.^2.*h)./3\n\n&gt;&gt; cone\nr =\n     4\nh =\n    12\nv =\n  201.0619</div>\n<p>تأكد بالإيد: π × 16 × 12 / 3 = 64π = 201.0619. في الـ Workspace بتشوف h و r و v، يعني <strong>السكربت بيخلّي متغيراتو في مساحة العمل</strong>.</p>\n<p>بعدين المحاضرة بتقول: غيّر الارتفاع لـ 24، احفظ وشغّل تاني. <strong>مهم تحفظ الملف قبل ما تشغّلو</strong> وإلا ماتلاب بيشغّل النسخة القديمة. بعد التغيير:</p>\n<div class=\"code\">h = 24\n&gt;&gt; cone\nv =\n  402.1239</div>\n<p>(الارتفاع ضعف، فالحجم ضعف: 201.0619 × 2 = 402.1239.)</p>\n<h3>6. إدخال البيانات من نافذة الأوامر (Input data)</h3>\n<p>بدل ما نكتب قيمة r و h جوه الملف، نخلّي البرنامج <strong>يسأل المستخدم</strong>. الدالة <code>disp</code> بتطبع رسالة، والدالة <code>input</code> بتطبع سؤال وبتستنى المستخدم يكتب قيمة وتخزّنها في متغير:</p>\n<div class=\"code\">disp('Enter radius and height of cone')\nr = input('radius = ');\nh = input('height = ');\nv = (pi.*r.^2.*h)./3</div>\n<p>لما تشغّلو بـ <code>cone</code> وتكتب 4 و 12:</p>\n<div class=\"code\">&gt;&gt; cone\nEnter radius and height of cone\nradius = 4\nheight = 12\n\nv =\n  201.0619</div>\n<p>لاحظ إنو السطرين اللي فيهم input خلّيناهم بفاصلة منقوطة (;) عشان ما يطبع ماتلاب قيم r و h تاني، والسطر الأخير من غير فاصلة منقوطة عشان يطبع v.</p>\n<h3>7. ملخص السكربتات (Script files) والفرق بينها وبين الدوال</h3>\n<ul><li>ماتلاب ممكن يُستخدم زي آلة حاسبة لعمل الحسابات.</li>\n<li>تقدر تعرّف (تسند) متغيرات بأرقام وتعبيرات وتحسب، زي مثال حجم المخروط.</li>\n<li>ميزة حفظ البرامج كملفات M إنك بتفتحو، تغيّر فيهو أو تشغّلو تاني من غير ما تكتب كل حاجة من الأول.</li></ul>\n<p>ماتلاب مبني على <strong>أوامر (commands)</strong> و<strong>دوال (functions)</strong>. الاتنين أكواد بتستقبل مدخلات من المستخدم وبتدّي مخرجات. الفرق: <strong>الدالة ما بتستخدم ولا بتحفظ متغيرات في مساحة العمل</strong> (workspace)، بينما السكربت بيشتغل جوه مساحة العمل وبيخلّي متغيراتو فيها (زي r و h و v في cone).</p>\n<p>الدوال والسكربتات بتخليك تعمل الحسابات التقنية بكفاءة، والكود المصمّم كويس بيساعدك تكرر المهام أكتر من مرة. ولازم إنت كمبرمج تعرف بالضبط كيف الدالة بتنفّذ مهمتها، وإلا كيف ح تتأكد إنها شغّالة صح.</p>\n<h3>8. مفهوم الدالة وصيغتها (Function M-files)</h3>\n<p>الدوال اللي بنكتبوها (User-defined functions) <strong>شبيهة بدوال ماتلاب الجاهزة</strong>: بتاخد عدد معيّن من المداخل، بتعمل عملية، وبتدّي مخرج أو أكتر. وزي الدوال الجاهزة، لازم نعرف الدالة المفروض بتعمل شنو ونتأكد إنها بتعملو صح.</p>\n<p><strong>استدعاء</strong> دالة:</p>\n<div class=\"code\">my_function(x)</div>\n<p><strong>تعريف</strong> دالة:</p>\n<div class=\"code\">function y = my_function(x)</div>\n<ul><li><code>x</code> قيمة هي <strong>المدخل (input)</strong> للدالة.</li>\n<li><code>my_function</code> هو اسم الدالة، والدالة بتعمل العملية المطلوبة.</li>\n<li><code>y</code> قيمة هي <strong>المخرج (output)</strong> للدالة.</li>\n<li>الدوال <strong>لازم</strong> تتكتب في ملفات M، وملف الـ M <strong>لازم</strong> يكون اسمو نفس اسم الدالة.</li></ul>\n<p><strong>ملاحظات على الدوال:</strong></p>\n<ul><li>قاعدة تسمية الدالة نفس قاعدة تسمية المتغيرات: تبدأ بحرف، يفضّل يكون اسم له معنى، ما يكون اسم دالة موجودة أصلاً، وما يكون طويل زيادة.</li>\n<li>سمّي المتغيرات جوه الدالة بأسماء ليها معنى عشان إنت وغيرك تفهموا الدالة بتعمل شنو.</li>\n<li>التعليقات بتبقى مهمة جداً في الدوال، لأنها بتساعدك وبتساعد أي زول يستخدم الدالة.</li></ul>\n<h3>9. أمثلة لدوال وكيف نستدعيها</h3>\n<p>التلات دوال دي من المحاضرة. كل واحدة بتتحفظ في ملف باسمها:</p>\n<div class=\"code\">function volume = volume_sphere(radius)\n   volume = (4/3)*pi.*(radius^3);\n\nfunction perimeter = perimeter_square(side)\n   perimeter = 4 .* side;\n\nfunction root = square_root(x)\n   root = x.^(1/2);</div>\n<p>الدوال بتتستدعى بنفس طريقة دوال ماتلاب الجاهزة. الدالة <code>perimeter_square</code> لازم تتحفظ باسم <strong><code>perimeter_square.m</code></strong> في الـ current directory (أو لازم تكون في المسار path). في نافذة الأوامر:</p>\n<div class=\"code\">&gt;&gt; perimeter_square(4)\nans =\n    16</div>\n<p><strong>تنبيه:</strong> لازم المجلد اللي حفظت فيهو الدالة يكون في المسار، وإلا ماتلاب ما ح يلاقيها ويشغّلها.</p>\n<p>نجرب كمان على قيم تانية. لاحظ إنو <code>perimeter_square</code> و <code>square_root</code> بيشتغلوا على المتجهات لأنهم استخدموا العمليات عنصر بعنصر (<code>.*</code> و <code>.^</code>):</p>\n<div class=\"code\">&gt;&gt; perimeter_square([1 2 3])\nans =\n     4     8    12\n&gt;&gt; square_root([4 9 16])\nans =\n     2     3     4\n&gt;&gt; square_root(2)\nans =\n    1.4142\n&gt;&gt; volume_sphere(3)\nans =\n  113.0973</div>\n<p><code>volume_sphere(3)</code> = (4/3) × π × 27 = 36π = 113.0973. وانتبه: <code>volume_sphere</code> بتستخدم <code>radius^3</code> (من غير نقطة)، فبتشتغل على رقم واحد بس. لو مرّرت ليها متجه زي [1 2 3] ح يطلع Error.</p>\n<h3>10. أنواع الدوال حسب المداخل والمخارج</h3>\n<p>في أربعة أنواع بتتكوّن من تركيبات مختلفة من مداخل ومخارج:</p>\n<ul><li>دوال بمداخل ومخارج (input and output arguments).</li>\n<li>دوال بمداخل وبدون مخارج.</li>\n<li>دوال بمخارج وبدون مداخل.</li>\n<li>دوال بدون مداخل وبدون مخارج.</li></ul>\n<p><strong>دالة بعدة مداخل (Function with multiple inputs):</strong> الدالة ممكن يكون ليها كذا مدخل، وكمان كذا مخرج. معادلة الإزاحة بتسارع ثابت (free fall): x = x₀ + v₀t + (1/2)at². بنكتبها كدالة:</p>\n<div class=\"code\">function x = displacement(xo, vo, a, t)\n   x = xo + vo.*t + (1/2).*a.*t.^2;</div>\n<div class=\"code\">&gt;&gt; displacement(0, 10, 2, 3)\nans =\n    39</div>\n<p>تأكد: 0 + 10×3 + 0.5×2×9 = 30 + 9 = 39.</p>\n<p><strong>دالة بعدة مداخل ومخارج:</strong> تسارع جسيم والقوة المؤثرة عليه:</p>\n<div class=\"code\">a = (v2-v1)./(t2-t1)   % تقريب\nF = m.*a                % قانون نيوتن التاني</div>\n<p>ننشئ دالة وحدة بتحسب الاتنين. لما تفتح ملف دالة جديد ماتلاب بيديك قالب (template) فيهو السطر <code>function [output_args] = untitled(input_args)</code> وتعليقات وكلمة end. نغيّرو لدالتنا ونحفظو باسم <code>acceleration_calculation.m</code>:</p>\n<div class=\"code\">function [a, F] = acceleration_calculation(v2, v1, t2, t1, m)\n   a = (v2-v1)./(t2-t1);   % An approximation!\n   F = m.*a;               % Newton's second law</div>\n<p><strong>تطبيق عملي (Hands on):</strong> احسب التسارع والقوة لجسم: v1 = 4 m/s، v2 = 7 m/s، m = 2 kg، t1 = 0 s، t2 = 10 s. الدالة ليها مخرجين، فلازم نساويها بمتغيرين وإحنا بنستدعيها:</p>\n<div class=\"code\">&gt;&gt; [acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m)</div>\n<p>وبنفس الطريقة لازم نتعامل مع أي دالة بعدة مخرجات عشان تشتغل صح. نفس النتيجة بالقيم مباشرة:</p>\n<div class=\"code\">&gt;&gt; [a, F] = acceleration_calculation(7, 4, 10, 0, 2)\na =\n    0.3000\nF =\n    0.6000</div>\n<p>تأكد: a = (7 − 4)/(10 − 0) = 0.3 و F = 2 × 0.3 = 0.6. وانتبه لترتيب المداخل: (v2, v1, t2, t1, m) يعني v2 أول، v1 تاني.</p>\n<p>لو استدعيت الدالة من غير ما تسند المخرجات، ماتلاب بيحفظ <strong>المخرج الأول بس</strong> في <code>ans</code>:</p>\n<div class=\"code\">&gt;&gt; acceleration_calculation(7, 4, 10, 0, 2)\nans =\n    0.3000</div>\n<h3>11. دوال بدون مدخل أو بدون مخرج أو بدونهم</h3>\n<p><strong>دالة بدون مدخل (Functions with no input):</strong> لو محتاج قيمة ثابتة كذا مرة، بدل ما تكتبها كل مرة، نكتبها مرة واحدة جوه دالة ما ليها مدخلات، ولما نحتاجها ننادي الدالة. مثلاً كتلة الأرض بالكيلوجرام:</p>\n<div class=\"code\">function mass_of_earth = moe()\n   mass_of_earth = 5.976E24;</div>\n<div class=\"code\">&gt;&gt; moe\nans =\n   5.9760e+24</div>\n<p><strong>دالة بدون مخرج (Functions with no output):</strong> بتُستخدم لأغراض كتيرة، زي رسم شكل من بيانات مدخلة، أو طباعة معلومات في نافذة الأوامر. (المخرج هنا معناه نتيجة عمليات على المدخلات، العرض بس ما بيتحسب مخرج.) الدالة الجاهزة <code>tic</code> ما عندها مخرج. بتبدأ مؤقت ليستخدمو مع الدالة الجاهزة <code>toc</code>.</p>\n<p><strong>دالة بدون مدخل ولا مخرج:</strong> بتحتوي معلومات ثابتة بتُستخدم في إجراء معيّن. مثلاً دالة بترسم شكل محدد. الرسم هو الحاجة الوحيدة اللي بتعملها، وما عندها مدخل ولا عمليات بتنتج قيم مخرجة. دالة النجمة من المحاضرة:</p>\n<div class=\"code\">function [] = star()\n   theta = pi/2 : 0.8*pi : 4.8*pi;\n   r = [1 1 1 1 1 1];\n   polar(theta, r);</div>\n<p>ملاحظة: بالرغم من إنو <code>star</code> بترسم شكل (نجمة خماسية في إحداثيات قطبية)، بالمعنى الدقيق ما عندها مخرج. لو حاولت تكتب <code>A = star</code> ح يطلع <strong>Error</strong> لأنو star ما عندها مخرج:</p>\n<div class=\"code\">&gt;&gt; A = star\nError using star\nToo many output arguments.</div>\n<p>وانتبه: <code>pi/2 : 0.8*pi : 4.8*pi</code> بتولّد 6 زوايا (من π/2 بخطوة 0.8π)، وده السبب إنو r فيها ستة آحاد.</p>\n<h3>12. المتغيرات المحلية وأمر type</h3>\n<p><strong>المتغيرات المحلية (local variables):</strong> المتغيرات اللي بتتكوّن جوه دالة بتتشاف من جوه الدالة بس. بعد ما الدالة تنتهي، المتغيرات المحلية <strong>بتتمسح من الذاكرة</strong>. المتغير الوحيد اللي بيظهر في مساحة العمل هو <strong>المخرج</strong> (لو في). وفي المقابل، الدوال <strong>ما بتقدر</strong> توصل لمتغيرات مساحة العمل، إلا مداخلها (input parameters) أو المتغيرات العامة (global variables، شوف help في ماتلاب).</p>\n<p>نجرب بدالة صغيرة فيها متغير محلي <code>temp</code>:</p>\n<div class=\"code\">function y = f(x)\n   temp = x*2;\n   y = temp + 1;</div>\n<div class=\"code\">&gt;&gt; f(3)\nans =\n     7\n&gt;&gt; temp\nUndefined function or variable 'temp'.</div>\n<p>الدالة حسبت 3×2+1 = 7، وبعد ما انتهت المتغير temp اتمسح. ولو في مساحة العمل عندك <code>x = 5</code> والدالة استخدمت x من غير ما تاخدو كمدخل، ح يطلع Error.</p>\n<p><strong>أمر type:</strong> بيطبع محتوى ملف M في نافذة الأوامر. بيشمل أي دالة أو سكربت متاح في ماتلاب، سواء من تكتبو إنت أو جاهز. استخدام <code>type</code> بدل المحرر بيحميك من تغيير محتوى ملفاتك بالغلط. وهو بديل لقائمة Help أو المحرر لمعرفة تفاصيل الدوال والأوامر.</p>\n<div class=\"code\">&gt;&gt; type perimeter_square\nfunction perimeter = perimeter_square(side)\n   perimeter = 4 .* side;</div>\n<h3>13. تمارين وملخص</h3>\n<p><strong>تمارين من المحاضرة:</strong></p>\n<ul><li>اكتب دالة بتحوّل درجات الحرارة من سيلزيوس لفهرنهايت.</li>\n<li>اكتب دالة بتاخد القوة والإزاحة والزاوية (بالدرجات) وبتطلّع الشغل. استخدم help في ماتلاب عشان تلاقي دالة cosine بتشتغل بالدرجات.</li></ul>\n<p>حل مقترح للتمرين الأول (F = C × 9/5 + 32):</p>\n<div class=\"code\">function F = c2f(C)\n   F = C .* 9/5 + 32;\n\n&gt;&gt; c2f(100)\nans =\n   212\n&gt;&gt; c2f(0)\nans =\n    32\n&gt;&gt; c2f(37)\nans =\n   98.6000</div>\n<p>حل مقترح للتمرين التاني. الشغل W = F × d × cos θ، والدالة اللي بتشتغل بالدرجات هي <code>cosd</code>:</p>\n<div class=\"code\">function W = work(F, d, theta)\n   W = F .* d .* cosd(theta);\n\n&gt;&gt; work(10, 5, 0)\nans =\n    50\n&gt;&gt; work(10, 5, 90)\nans =\n     0</div>\n<p>(لما الزاوية 0 القوة في اتجاه الحركة فالشغل أكبر ما يمكن 10×5 = 50، ولما 90 درجة القوة عمودية على الحركة فالشغل صفر.)</p>\n<p><strong>ملخص:</strong></p>\n<ul><li>ملف M بيتكتب في المحرر (<code>edit</code>) وبيتحفظ بامتداد <code>.m</code>. التعليق بـ <code>%</code> وبيظهر أخضر.</li>\n<li>التشغيل: F5 أو اسم الملف في نافذة الأوامر أو زر Run. احفظ قبل ما تشغّل.</li>\n<li><code>disp</code> بتطبع رسالة و <code>input</code> بتاخد قيمة من المستخدم.</li>\n<li>الدالة: <code>function y = my_function(x)</code> في ملف M بنفس اسم الدالة.</li>\n<li>مخرجات متعددة: <code>[a, F] = f(...)</code>. لو سبت المخرجات من غير إسناد بتاخد <code>ans</code> الأول بس.</li>\n<li>أنواع الدوال: بمداخل ومخارج، مداخل بس، مخارج بس، أو من غير مداخل ولا مخارج.</li>\n<li>المتغيرات الداخلية في الدالة محلية وبتتمسح بعد انتهاء الدالة.</li>\n<li><code>type name</code> بيطبع محتوى ملف M بأمان.</li></ul>",
+  questions: [
+  {
+    "cat": "syntax",
+    "q": "An M-file is created in the MATLAB ________.",
+    "options": [
+      "Workspace",
+      "Current Folder",
+      "Command History",
+      "text editor"
+    ],
+    "answer": 3,
+    "ar": "ملف الـ M بيتنشأ في محرر ماتلاب النصي (MATLAB text editor)."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which command opens the MATLAB editor from the Command Window?",
+    "options": [
+      "`notepad`",
+      "`edit`",
+      "`editor`",
+      "`write`"
+    ],
+    "answer": 1,
+    "ar": "الأمر edit بيفتح المحرر. ممكن كمان تضغط أيقونة الورقة البيضاء."
+  },
+  {
+    "cat": "syntax",
+    "q": "M-files are saved with the extension ________.",
+    "options": [
+      "`.m`",
+      "`.txt`",
+      "`.mat`",
+      "`.mfile`"
+    ],
+    "answer": 0,
+    "ar": "ملفات البرامج بتتحفظ بامتداد m، زي cone.m."
+  },
+  {
+    "cat": "concept",
+    "q": "An M-file in MATLAB is analogous to ________.",
+    "options": [
+      "a txt-file in Microsoft Notepad",
+      "a Word document",
+      "an Excel sheet",
+      "a PDF file"
+    ],
+    "answer": 0,
+    "ar": "ملف M نصي عادي، زي ملف txt في المفكرة، فيهو قائمة أوامر."
+  },
+  {
+    "cat": "concept",
+    "q": "M-files are useful for ________ (correcting errors) as you develop your programs.",
+    "options": [
+      "compiling",
+      "encrypting",
+      "debugging",
+      "plotting"
+    ],
+    "answer": 2,
+    "ar": "الـ debugging يعني تصحيح الأخطاء، وملف M بيخليك تعدّل وتجرب تاني."
+  },
+  {
+    "cat": "concept",
+    "q": "What is the main advantage of saving a program as an M-file?",
+    "options": [
+      "It removes the need for comments",
+      "It converts the program to a function",
+      "It makes MATLAB run faster",
+      "You can reopen it, modify it and run it again without retyping it"
+    ],
+    "answer": 3,
+    "ar": "الميزة إنك بتفتح الملف وتعدّل وتشغّل من غير ما تكتب كل حاجة من الأول."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which symbol is the comment operator in MATLAB?",
+    "options": [
+      "`%`",
+      "`!`",
+      "`//`",
+      "`'`"
+    ],
+    "answer": 0,
+    "ar": "العلامة % هي عامل التعليق في ماتلاب."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line is a comment in MATLAB?",
+    "options": [
+      "`// compute the volume`",
+      "`% compute the volume`",
+      "`-- compute the volume`",
+      "`/* compute the volume */`"
+    ],
+    "answer": 1,
+    "ar": "السطر اللي بيبدأ بـ % هو تعليق، والباقي مش عوامل تعليق في ماتلاب."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of the following code? `x = 3; % x = 10` followed by `x`",
+    "options": [
+      "`x = 3`",
+      "Error",
+      "`x = 13`",
+      "`x = 10`"
+    ],
+    "answer": 0,
+    "ar": "كل حاجة بعد % تعليق وما بتتنفّذ، فـ x بتفضل 3."
+  },
+  {
+    "cat": "output",
+    "q": "If a file contains only the line `% v = 5` and it is run, what is displayed?",
+    "options": [
+      "`v = 5`",
+      "`ans = 5`",
+      "Error",
+      "Nothing"
+    ],
+    "answer": 3,
+    "ar": "السطر كلو تعليق، فماتلاب ما بنفذ حاجة وما بيطبع حاجة."
+  },
+  {
+    "cat": "tf",
+    "q": "MATLAB runs the lines that begin with the comment operator.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "ar": "غلط. الأسطر اللي بتبدأ بـ % ماتلاب ما بيشغّلها."
+  },
+  {
+    "cat": "tf",
+    "q": "In the editor, comments appear in green.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. التعليقات بتظهر بالأخضر في المحرر."
+  },
+  {
+    "cat": "concept",
+    "q": "A well-written program contains comments explaining ________.",
+    "options": [
+      "only the date of the last backup",
+      "the size of the Workspace",
+      "what the program requires as input, what the variables represent and what it computes and displays",
+      "only the name of the file"
+    ],
+    "answer": 2,
+    "ar": "التعليقات بتشرح المدخلات، شنو بتمثّل المتغيرات، وشنو البرنامج بيحسب وبيعرض."
+  },
+  {
+    "cat": "concept",
+    "q": "Header comments at the top of a program should include ________.",
+    "options": [
+      "only the output of the program",
+      "the Workspace contents",
+      "the list of all variables only",
+      "the program name, the programmer's name and the date of creation or modification"
+    ],
+    "answer": 3,
+    "ar": "الترويسة فيها اسم البرنامج واسم المبرمج وتاريخ الإنشاء أو آخر تعديل."
+  },
+  {
+    "cat": "syntax",
+    "q": "The volume of a cone is computed with the line ________ (r and h are defined).",
+    "options": [
+      "`v = (pi.*r.^3)./3`",
+      "`v = pi.*r.*h./3`",
+      "`v = (pi.*r.^2.*h)./3`",
+      "`v = (pi.*r.^2.*h)./2`"
+    ],
+    "answer": 2,
+    "ar": "حجم المخروط = π r² h / 3. الأمر بيستخدم pi و r.^2 و h ويقسم على 3."
+  },
+  {
+    "cat": "syntax",
+    "q": "To run `cone.m` from the Command Window, type ________.",
+    "options": [
+      "`cone`",
+      "`save cone`",
+      "`type cone`",
+      "`edit cone`"
+    ],
+    "answer": 0,
+    "ar": "كتابة اسم الملف cone بتشغّل البرنامج. edit بتفتحو و type بتطبعو."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which key runs an M-file from the editor?",
+    "options": [
+      "`F5`",
+      "`F12`",
+      "`F10`",
+      "`F1`"
+    ],
+    "answer": 0,
+    "ar": "F5 بتشغّل الملف. (زر Run بيعمل نفس الشي.)"
+  },
+  {
+    "cat": "output",
+    "q": "If `r = 4` and `h = 12`, what is the output of `v = (pi.*r.^2.*h)./3`?",
+    "options": [
+      "`v = 67.0206`",
+      "`v = 150.7964`",
+      "`v = 603.1858`",
+      "`v = 201.0619`"
+    ],
+    "answer": 3,
+    "ar": "π × 16 × 12 / 3 = 64π = 201.0619. الاختيار 603.1858 هو من غير القسمة على 3."
+  },
+  {
+    "cat": "output",
+    "q": "If `r = 4` and `h = 24`, what is the output of `v = (pi.*r.^2.*h)./3`?",
+    "options": [
+      "`v = 1206.3716`",
+      "`v = 402.1239`",
+      "`v = 134.0413`",
+      "`v = 201.0619`"
+    ],
+    "answer": 1,
+    "ar": "الارتفاع ضعف فالحجم ضعف: 128π = 402.1239."
+  },
+  {
+    "cat": "output",
+    "q": "If `r = 3` and `h = 10`, what is the output of `v = (pi.*r.^2.*h)./3`?",
+    "options": [
+      "`v = 31.4159`",
+      "`v = 94.2478`",
+      "`v = 188.4956`",
+      "`v = 282.7433`"
+    ],
+    "answer": 1,
+    "ar": "π × 9 × 10 / 3 = 30π = 94.2478."
+  },
+  {
+    "cat": "output",
+    "q": "After running `cone.m` (with r = 4 and h = 12), which variables appear in the Workspace?",
+    "options": [
+      "`ans` only",
+      "`h`, `r` and `v`",
+      "`v` only",
+      "None"
+    ],
+    "answer": 1,
+    "ar": "السكربت بيخلّي متغيراتو في مساحة العمل: h و r و v."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `rr = 4; h = 12; v = (pi.*r.^2.*h)./3` (the variable `r` has not been defined)",
+    "options": [
+      "`v = 0`",
+      "`v = 603.1858`",
+      "`v = 201.0619`",
+      "Error"
+    ],
+    "answer": 3,
+    "ar": "إنت عرّفت rr لكن السطر التالت بيستخدم r. ماتلاب بيطلع Undefined function or variable 'r'."
+  },
+  {
+    "cat": "debug",
+    "q": "Running `cone.m` gives `Undefined function or variable 'r'`. What is the cause?",
+    "options": [
+      "The file must be saved as `cone.txt`",
+      "The last line must end with a semicolon",
+      "`pi` is not defined in MATLAB",
+      "The first line defines `rr = 4` but the formula uses `r`"
+    ],
+    "answer": 3,
+    "ar": "المتغير اتكتب rr في السطر الأول والصيغة بتستخدم r. الإصلاح: r = 4."
+  },
+  {
+    "cat": "debug",
+    "q": "After fixing `rr = 4` to `r = 4` in the editor, what must be done before running `cone` again?",
+    "options": [
+      "Delete the comments",
+      "Save the file",
+      "Restart MATLAB",
+      "Rename the file"
+    ],
+    "answer": 1,
+    "ar": "لازم تحفظ الملف عشان ماتلاب يشغّل النسخة الجديدة."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which function displays a message in the Command Window?",
+    "options": [
+      "`input()`",
+      "`edit()`",
+      "`type()`",
+      "`disp()`"
+    ],
+    "answer": 3,
+    "ar": "disp بتطبع نص أو قيمة في نافذة الأوامر."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which function asks the user to enter a value in the Command Window?",
+    "options": [
+      "`find()`",
+      "`input()`",
+      "`edit()`",
+      "`disp()`"
+    ],
+    "answer": 1,
+    "ar": "input بتطبع سؤال وبتستنى المستخدم يكتب قيمة."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line asks the user for the radius and stores it in `r`?",
+    "options": [
+      "`r = 'radius = ' input;`",
+      "`r = input('radius = ');`",
+      "`input r = 'radius = ';`",
+      "`r = disp('radius = ');`"
+    ],
+    "answer": 1,
+    "ar": "الصيغة هي المتغير = input('النص'). النص بين علامتي تنصيص."
+  },
+  {
+    "cat": "tf",
+    "q": "MATLAB can be used like a hand calculator to do arithmetic.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. ده من ملخص السكربتات."
+  },
+  {
+    "cat": "concept",
+    "q": "Which statement correctly compares a script and a function?",
+    "options": [
+      "A script keeps its variables in the Workspace, while a function does not save its variables there",
+      "Neither can use variables",
+      "Both always delete their variables after running",
+      "A function keeps all its variables in the Workspace, a script does not"
+    ],
+    "answer": 0,
+    "ar": "الدالة ما بتستخدم ولا بتحفظ متغيرات في مساحة العمل، والسكربت بيخلّي متغيراتو فيها."
+  },
+  {
+    "cat": "tf",
+    "q": "A function does not use or save variables in the Workspace.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. ده الفرق بين الدوال والسكربتات حسب المحاضرة."
+  },
+  {
+    "cat": "concept",
+    "q": "User-defined functions are similar to ________.",
+    "options": [
+      "Plots only",
+      "Workspace variables",
+      "MATLAB pre-defined (built-in) functions",
+      "Comments"
+    ],
+    "answer": 2,
+    "ar": "بتاخد مداخل وبتعمل عملية وبتدّي مخرجات زي الدوال الجاهزة."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line defines a user-defined function named `my_function` with input `x` and output `y`?",
+    "options": [
+      "`function my_function(x) = y`",
+      "`function y = my_function(x)`",
+      "`my_function(x) = function y`",
+      "`y = function my_function(x)`"
+    ],
+    "answer": 1,
+    "ar": "الصيغة: function مخرج = اسم_الدالة(مدخل)."
+  },
+  {
+    "cat": "syntax",
+    "q": "How is `my_function` called with the value `x`?",
+    "options": [
+      "`function my_function(x)`",
+      "`my_function(x)`",
+      "`call my_function(x)`",
+      "`my_function[x]`"
+    ],
+    "answer": 1,
+    "ar": "الاستدعاء بكتابة اسم الدالة وبعدو المدخل بين قوسين."
+  },
+  {
+    "cat": "concept",
+    "q": "In `function y = my_function(x)`, `x` is the ________ and `y` is the ________.",
+    "options": [
+      "output, input",
+      "function name, input",
+      "input, function name",
+      "input, output"
+    ],
+    "answer": 3,
+    "ar": "x هو المدخل و y هو المخرج، و my_function هو اسم الدالة."
+  },
+  {
+    "cat": "concept",
+    "q": "User-defined functions must be written in ________.",
+    "options": [
+      "M-files",
+      "the Workspace",
+      "the Command Window",
+      "the Current Folder window"
+    ],
+    "answer": 0,
+    "ar": "الدوال لازم تتكتب في ملفات M."
+  },
+  {
+    "cat": "tf",
+    "q": "Functions must be written in M-files.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. وملف الـ M لازم اسمو نفس اسم الدالة."
+  },
+  {
+    "cat": "tf",
+    "q": "The M-file of a function must have the same name as the function.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. perimeter_square لازم تتحفظ في perimeter_square.m."
+  },
+  {
+    "cat": "debug",
+    "q": "A student saves the function `volume_sphere` in a file named `sphere.m`. What is the problem?",
+    "options": [
+      "The function name must contain a digit",
+      "Functions cannot be saved in M-files",
+      "The file must be saved as `function.m`",
+      "The M-file must have the same name as the function"
+    ],
+    "answer": 3,
+    "ar": "اسم الملف لازم يطابق اسم الدالة، يعني volume_sphere.m."
+  },
+  {
+    "cat": "debug",
+    "q": "A student types `function y = f(x)` directly in the Command Window and it does not work as a function. Why?",
+    "options": [
+      "`f` is not a valid name",
+      "The Command Window cannot run MATLAB commands",
+      "Functions must be written in M-files",
+      "`y` must be a vector"
+    ],
+    "answer": 2,
+    "ar": "الدالة لازم تتكتب في ملف M وتتحفظ باسمها."
+  },
+  {
+    "cat": "concept",
+    "q": "The convention for naming functions is the same as the convention for naming ________.",
+    "options": [
+      "variables",
+      "comments",
+      "matrices",
+      "plots"
+    ],
+    "answer": 0,
+    "ar": "قاعدة تسمية الدالة نفس قاعدة تسمية المتغيرات."
+  },
+  {
+    "cat": "debug",
+    "q": "A function named `2nd_root` fails. What is the problem?",
+    "options": [
+      "A function name must start with a letter",
+      "Function names must not contain letters",
+      "Function names must be uppercase",
+      "Function names must have at least 10 characters"
+    ],
+    "answer": 0,
+    "ar": "اسم الدالة لازم يبدأ بحرف."
+  },
+  {
+    "cat": "debug",
+    "q": "A student names a function `sin`. Why is this a bad idea?",
+    "options": [
+      "`sin` is too long",
+      "Function names must start with a digit",
+      "Function names cannot have 3 letters",
+      "A function name should not use the name of an existing function"
+    ],
+    "answer": 3,
+    "ar": "سمّي دالتك باسم ما موجود أصلاً في ماتلاب، وإلا ممكن تتلخبط مع الدالة الجاهزة."
+  },
+  {
+    "cat": "tf",
+    "q": "A function name can start with a digit.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "ar": "غلط. اسم الدالة لازم يبدأ بحرف."
+  },
+  {
+    "cat": "tf",
+    "q": "Comments become extremely important in functions.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. بتساعدك وبتساعد أي زول يستخدم الدالة."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which is the first line of the function that computes the volume of a sphere from `radius`?",
+    "options": [
+      "`volume = function volume_sphere(radius)`",
+      "`function volume = volume_sphere(radius)`",
+      "`def volume_sphere(radius)`",
+      "`function volume_sphere(radius) = volume`"
+    ],
+    "answer": 1,
+    "ar": "المخرج volume والدالة volume_sphere والمدخل radius."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which is the first line of the function that finds the square root of `x`?",
+    "options": [
+      "`root = function square_root(x)`",
+      "`function root = square_root(x)`",
+      "`function square_root(x) root`",
+      "`function root(x) = square_root`"
+    ],
+    "answer": 1,
+    "ar": "function مخرج = اسم(مدخل)."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line computes the perimeter inside `perimeter_square`?",
+    "options": [
+      "`perimeter = 4 .* side;`",
+      "`perimeter = side + 4;`",
+      "`perimeter = side .^ 4;`",
+      "`perimeter = 2 .* side;`"
+    ],
+    "answer": 0,
+    "ar": "محيط المربع = 4 × الضلع."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `perimeter_square(4)`?",
+    "options": [
+      "`ans = 16`",
+      "`ans = 4`",
+      "`ans = 64`",
+      "`ans = 8`"
+    ],
+    "answer": 0,
+    "ar": "4 × 4 = 16. القيمة بتتخزّن في ans."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `perimeter_square([1 2 3])`?",
+    "options": [
+      "`ans = [4 8 12]`",
+      "Error",
+      "`ans = 24`",
+      "`ans = [4 4 4]`"
+    ],
+    "answer": 0,
+    "ar": "الضرب .* بيشتغل على كل عنصر لوحدو: 4 و 8 و 12. ما فيه Error."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `square_root(25)`?",
+    "options": [
+      "`ans = 50`",
+      "`ans = 625`",
+      "`ans = 12.5000`",
+      "`ans = 5`"
+    ],
+    "answer": 3,
+    "ar": "x.^(1/2) هو الجذر التربيعي: 5."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `square_root([4 9 16])`?",
+    "options": [
+      "`ans = [2 4.5 8]`",
+      "`ans = 29`",
+      "`ans = [16 81 256]`",
+      "`ans = [2 3 4]`"
+    ],
+    "answer": 3,
+    "ar": "الرفع للأس 1/2 عنصر بعنصر: 2 و 3 و 4."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `square_root(2)`?",
+    "options": [
+      "`ans = 4`",
+      "`ans = 0.5000`",
+      "`ans = 1`",
+      "`ans = 1.4142`"
+    ],
+    "answer": 3,
+    "ar": "الجذر التربيعي لـ 2 = 1.4142."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `volume_sphere(3)`?",
+    "options": [
+      "`ans = 37.6991`",
+      "`ans = 36`",
+      "`ans = 84.8230`",
+      "`ans = 113.0973`"
+    ],
+    "answer": 3,
+    "ar": "(4/3) × π × 27 = 36π = 113.0973."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `volume_sphere(1)`?",
+    "options": [
+      "`ans = 1.3333`",
+      "`ans = 3.1416`",
+      "`ans = 12.5664`",
+      "`ans = 4.1888`"
+    ],
+    "answer": 3,
+    "ar": "(4/3) × π × 1 = 4.1888."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `volume_sphere([1 2 3])` where the function uses `radius^3`",
+    "options": [
+      "`ans = [4.1888 33.5103 113.0973]`",
+      "Error",
+      "`ans = 4.1888`",
+      "`ans = [1 8 27]`"
+    ],
+    "answer": 1,
+    "ar": "radius^3 من غير نقطة بتحاول ترفع مصفوفة لأس، والمتجه 1×3 مش مربع، فبتطلع Error. الصحيح radius.^3."
+  },
+  {
+    "cat": "concept",
+    "q": "The function `perimeter_square` must be saved as ________ in the current directory (otherwise it must be in the path).",
+    "options": [
+      "`perimeter.m`",
+      "`perimeter_square.m`",
+      "`square.txt`",
+      "`function.m`"
+    ],
+    "answer": 1,
+    "ar": "اسم الملف = اسم الدالة + امتداد m."
+  },
+  {
+    "cat": "tf",
+    "q": "The directory in which a function is saved must be in the path, otherwise MATLAB cannot find and run it.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. وإلا ماتلاب ما بيلاقي الدالة."
+  },
+  {
+    "cat": "debug",
+    "q": "A function is saved but MATLAB cannot find it when it is called. What should be checked first?",
+    "options": [
+      "That the file is named after the function and is in the current directory or on the path",
+      "That the function has no comments",
+      "That the Workspace is empty",
+      "That the function name has no letters"
+    ],
+    "answer": 0,
+    "ar": "لازم الملف يكون باسم الدالة وفي المجلد الحالي أو في المسار."
+  },
+  {
+    "cat": "concept",
+    "q": "How many kinds of functions are listed by input/output combinations in the lecture?",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "ar": "مداخل ومخارج، مداخل بدون مخارج، مخارج بدون مداخل، وبدون مداخل ولا مخارج."
+  },
+  {
+    "cat": "tf",
+    "q": "A function can have input arguments and no output arguments.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. زي دالة بتطبع أو بترسم بس."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line is the first line of the function `displacement` with inputs `xo, vo, a, t` and output `x`?",
+    "options": [
+      "`function x = displacement[xo, vo, a, t]`",
+      "`function x = displacement(xo, vo, a, t)`",
+      "`function x : displacement(xo, vo, a, t)`",
+      "`function displacement = x(xo, vo, a, t)`"
+    ],
+    "answer": 1,
+    "ar": "المخرج x، اسم الدالة displacement، والمداخل بين قوسين دائريين."
+  },
+  {
+    "cat": "concept",
+    "q": "The code `x = xo + vo.*t + (1/2).*a.*t.^2` in `displacement` represents ________.",
+    "options": [
+      "the perimeter of a square",
+      "the constant-acceleration equation of free fall",
+      "the volume of a cone",
+      "Newton's second law"
+    ],
+    "answer": 1,
+    "ar": "x = x0 + v0 t + (1/2) a t²."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `displacement(0, 10, 2, 3)`?",
+    "options": [
+      "`ans = 48`",
+      "`ans = 39`",
+      "`ans = 30`",
+      "`ans = 36`"
+    ],
+    "answer": 1,
+    "ar": "0 + 10×3 + 0.5×2×9 = 39."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `displacement(5, 0, 10, 2)`?",
+    "options": [
+      "`ans = 45`",
+      "`ans = 20`",
+      "`ans = 5`",
+      "`ans = 25`"
+    ],
+    "answer": 3,
+    "ar": "5 + 0 + 0.5×10×4 = 25."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line is the first line of `acceleration_calculation` (inputs v2, v1, t2, t1, m; outputs a, F)?",
+    "options": [
+      "`function a, F = acceleration_calculation(v2, v1, t2, t1, m)`",
+      "`function [a, F] = acceleration_calculation(v2, v1, t2, t1, m)`",
+      "`function [a F] acceleration_calculation(v2, v1, t2, t1, m)`",
+      "`function (a, F) = acceleration_calculation(v2, v1, t2, t1, m)`"
+    ],
+    "answer": 1,
+    "ar": "المخرجات المتعددة بتكتب بين أقواس مربعة قبل علامة =."
+  },
+  {
+    "cat": "concept",
+    "q": "In `acceleration_calculation`, the line `F = m.*a` represents ________.",
+    "options": [
+      "Newton's second law",
+      "the volume of a sphere",
+      "the perimeter of a square",
+      "the free-fall equation"
+    ],
+    "answer": 0,
+    "ar": "F = ma هو قانون نيوتن التاني."
+  },
+  {
+    "cat": "concept",
+    "q": "When a new function file is created in the editor, MATLAB shows a template whose first line is ________.",
+    "options": [
+      "`function untitled`",
+      "`% untitled`",
+      "`edit untitled`",
+      "`function [output_args] = untitled(input_args)`"
+    ],
+    "answer": 3,
+    "ar": "القالب بيبدأ بـ function [output_args] = untitled(input_args) ونغيّرو لدالتنا."
+  },
+  {
+    "cat": "syntax",
+    "q": "To receive both outputs of `acceleration_calculation`, the call must be ________.",
+    "options": [
+      "`acceleration_calculation(v2, v1, t2, t1, m) = [acceleration, force]`",
+      "`acceleration, force = acceleration_calculation(v2, v1, t2, t1, m)`",
+      "`[acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m)`",
+      "`(acceleration, force) = acceleration_calculation(v2, v1, t2, t1, m)`"
+    ],
+    "answer": 2,
+    "ar": "المخرجات بتتستقبل بين أقواس مربعة، بعدد المخرجات وبنفس الترتيب."
+  },
+  {
+    "cat": "output",
+    "q": "What are `a` and `F` after `[a, F] = acceleration_calculation(7, 4, 10, 0, 2)`?",
+    "options": [
+      "`a = 0.3000, F = 0.3000`",
+      "`a = 0.3000, F = 0.6000`",
+      "`a = 0.6000, F = 0.3000`",
+      "`a = 3.0000, F = 6.0000`"
+    ],
+    "answer": 1,
+    "ar": "a = (7−4)/(10−0) = 0.3 و F = 2×0.3 = 0.6."
+  },
+  {
+    "cat": "output",
+    "q": "What are `a` and `F` after `[a, F] = acceleration_calculation(10, 0, 5, 0, 3)`?",
+    "options": [
+      "`a = 2, F = 6`",
+      "`a = 2, F = 10`",
+      "`a = 0.5000, F = 1.5000`",
+      "`a = 6, F = 2`"
+    ],
+    "answer": 0,
+    "ar": "a = 10/5 = 2 و F = 3×2 = 6."
+  },
+  {
+    "cat": "output",
+    "q": "What is displayed by `acceleration_calculation(7, 4, 10, 0, 2)` when no output variable is assigned?",
+    "options": [
+      "Error",
+      "`ans = 0.3000`",
+      "`ans = [0.3000 0.6000]`",
+      "`ans = 0.6000`"
+    ],
+    "answer": 1,
+    "ar": "من غير إسناد بتتخزّن أول مخرج بس في ans، وهو a = 0.3000."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `x = acceleration_calculation(7, 4, 10)`",
+    "options": [
+      "`x = 0.3000`",
+      "Error",
+      "`x = 0.6000`",
+      "`x = 3`"
+    ],
+    "answer": 1,
+    "ar": "الدالة محتاجة 5 مداخل وإنت مرّرت 3، فـ t1 و m ما معرّفين وبتطلع Error."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line defines a function with no input arguments that stores the mass of the earth?",
+    "options": [
+      "`function mass_of_earth(moe) = 5.976E24`",
+      "`mass_of_earth = function moe()`",
+      "`function = moe() mass_of_earth`",
+      "`function mass_of_earth = moe()`"
+    ],
+    "answer": 3,
+    "ar": "القوسين فاضيين يعني ما في مدخلات: function مخرج = اسم()."
+  },
+  {
+    "cat": "output",
+    "q": "What is the output of `moe` when `moe` returns `5.976E24`?",
+    "options": [
+      "`ans = 5.9760e+24`",
+      "`ans = 5976`",
+      "`ans = 5.976`",
+      "`ans = 5.9760e+23`"
+    ],
+    "answer": 0,
+    "ar": "5.976E24 = 5.976 × 10²⁴ وبتتعرض بصيغة 5.9760e+24."
+  },
+  {
+    "cat": "tf",
+    "q": "A function with no input arguments can be used to store a constant that is needed many times.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. بنكتب القيمة مرة وحدة ونناديها لما نحتاجها."
+  },
+  {
+    "cat": "concept",
+    "q": "Why do we hard-code a constant once inside a function with no input?",
+    "options": [
+      "So MATLAB can plot it",
+      "So it is deleted after use",
+      "So its value can be called whenever it is needed instead of retyping it",
+      "So it becomes a local variable of the Workspace"
+    ],
+    "answer": 2,
+    "ar": "نكتب الثابت مرة وحدة ونناديه بدل ما نكرره."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `moe(5)` where `moe` is defined with no input arguments",
+    "options": [
+      "`ans = 5.9760e+24`",
+      "`ans = 2.9880e+25`",
+      "`ans = 5`",
+      "Error"
+    ],
+    "answer": 3,
+    "ar": "الدالة معرّفة من غير مداخل، فلو مرّرت ليها قيمة بتطلع Error: Too many input arguments."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which built-in function starts a timer?",
+    "options": [
+      "`tic`",
+      "`toc`",
+      "`timer`",
+      "`clock`"
+    ],
+    "answer": 0,
+    "ar": "tic بتبدأ المؤقت و toc بتوقفو وبترجّع الزمن."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which built-in function is used together with `tic`?",
+    "options": [
+      "`tac`",
+      "`time`",
+      "`toc`",
+      "`stop`"
+    ],
+    "answer": 2,
+    "ar": "tic و toc بيشتغلوا مع بعض."
+  },
+  {
+    "cat": "tf",
+    "q": "The built-in function `tic` has no output and starts a timer used with `toc`.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. حسب المحاضرة tic ما عندها مخرج."
+  },
+  {
+    "cat": "concept",
+    "q": "Which function has neither input nor output arguments?",
+    "options": [
+      "A function that only plots a specific figure",
+      "A function that returns the perimeter of a square",
+      "A function that computes the acceleration",
+      "A function that returns the mass of the earth"
+    ],
+    "answer": 0,
+    "ar": "دالة بترسم شكل محدد بس، ما عندها مدخل ولا مخرج."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line defines a function named `star` with no output and no input?",
+    "options": [
+      "`function star = []()`",
+      "`function [star] = ()`",
+      "`function () = star[]`",
+      "`function [] = star()`"
+    ],
+    "answer": 3,
+    "ar": "المخرجات [] فاضية والمدخلات () فاضية."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `A = star` where `star` is a function with no output that draws a polar plot",
+    "options": [
+      "`A = 0`",
+      "`A = []`",
+      "Error",
+      "A star plot is drawn and `A = 1`"
+    ],
+    "answer": 2,
+    "ar": "star ما عندها مخرج، فمحاولة إسنادها لمتغير بتطلع Error: Too many output arguments."
+  },
+  {
+    "cat": "tf",
+    "q": "`A = star` works because the function `star` returns a value.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "ar": "غلط. star ما عندها مخرج، فبتطلع Error."
+  },
+  {
+    "cat": "tf",
+    "q": "A function with no input and no output consists of hard-coded information used in a specific procedure.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. زي دالة بترسم شكل محدد."
+  },
+  {
+    "cat": "output",
+    "q": "For `function y = f(x)` with `temp = x*2; y = temp + 1;`, what is the output of `f(3)`?",
+    "options": [
+      "`ans = 7`",
+      "`ans = 6`",
+      "`ans = 4`",
+      "`ans = 3`"
+    ],
+    "answer": 0,
+    "ar": "3×2 = 6 ثم 6+1 = 7."
+  },
+  {
+    "cat": "output",
+    "q": "After calling `perimeter_square(4)`, which variable appears in the Workspace?",
+    "options": [
+      "`perimeter`",
+      "`side` and `perimeter`",
+      "`ans`",
+      "`side`"
+    ],
+    "answer": 2,
+    "ar": "متغيرات الدالة محلية وبتتمسح. بيظهر المخرج في ans بس."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `f(3); temp` where `temp` is a variable created inside `f`",
+    "options": [
+      "Error",
+      "`temp = 3`",
+      "`temp = 6`",
+      "`temp = 7`"
+    ],
+    "answer": 0,
+    "ar": "temp متغير محلي جوه f وبيتمسح بعد انتهاء الدالة، فبتطلع Error."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `v = f(3)` where `f` is `function y = f(x); z = 2*x; end` (it never assigns `y`)",
+    "options": [
+      "Error",
+      "`v = 6`",
+      "`v = 3`",
+      "`v = 0`"
+    ],
+    "answer": 0,
+    "ar": "المخرج y ما اتحدّد قيمة جوه الدالة، فبتطلع Error: Output argument not assigned."
+  },
+  {
+    "cat": "debug",
+    "q": "What is the output of the following code? `x = 5; g()` where `g` is `function y = g(); y = x + 1; end`",
+    "options": [
+      "`ans = 6`",
+      "Error",
+      "`ans = 5`",
+      "`ans = 1`"
+    ],
+    "answer": 1,
+    "ar": "الدالة ما بتشوف x من مساحة العمل لأنو ما اتمرّر كمدخل، فبتطلع Error."
+  },
+  {
+    "cat": "concept",
+    "q": "Which variables can a function access?",
+    "options": [
+      "Its own local variables and its input parameters (and global variables)",
+      "Only the variables of other functions",
+      "Not even its own input parameters",
+      "All the variables in the Workspace"
+    ],
+    "answer": 0,
+    "ar": "الدالة ما بتقدر توصل لمتغيرات مساحة العمل إلا مداخلها أو المتغيرات العامة."
+  },
+  {
+    "cat": "tf",
+    "q": "Local variables created inside a function are deleted from memory after the function completes.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. المتغير الوحيد اللي بيظهر هو المخرج."
+  },
+  {
+    "cat": "tf",
+    "q": "A function can access any variable of the Workspace without it being passed in.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "ar": "غلط. الدالة ما بتقدر توصل لمتغيرات مساحة العمل إلا بالمداخل أو المتغيرات العامة."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which command prints the contents of the M-file `cone.m` in the Command Window?",
+    "options": [
+      "`edit cone`",
+      "`type cone`",
+      "`run cone`",
+      "`open cone`"
+    ],
+    "answer": 1,
+    "ar": "type بتطبع محتوى الملف. edit و open بيفتحوه، و run بتشغّلو."
+  },
+  {
+    "cat": "tf",
+    "q": "The `type` command can be used instead of the editor to avoid accidentally changing the contents of a file.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "ar": "صح. type بتقرأ بس وما بتعدّل."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which function computes the cosine of an angle given in degrees?",
+    "options": [
+      "`cos()`",
+      "`acos()`",
+      "`cosd()`",
+      "`cosh()`"
+    ],
+    "answer": 2,
+    "ar": "cosd بتاخد الزاوية بالدرجات، و cos بالراديان."
+  },
+  {
+    "cat": "syntax",
+    "q": "Which line converts a temperature `C` in Celsius to Fahrenheit?",
+    "options": [
+      "`F = C .* 9/5 + 32;`",
+      "`F = (C + 32) .* 9/5;`",
+      "`F = C .* 5/9 + 32;`",
+      "`F = C - 32 .* 5/9;`"
+    ],
+    "answer": 0,
+    "ar": "F = C × 9/5 + 32."
+  },
+  {
+    "cat": "output",
+    "q": "If `c2f` is `function F = c2f(C); F = C .* 9/5 + 32;`, what is the output of `c2f(100)`?",
+    "options": [
+      "`ans = 180`",
+      "`ans = 212`",
+      "`ans = 132`",
+      "`ans = 100`"
+    ],
+    "answer": 1,
+    "ar": "100 × 9/5 = 180 ثم 180 + 32 = 212."
+  },
+  {
+    "cat": "output",
+    "q": "If `work` is `function W = work(F, d, theta); W = F .* d .* cosd(theta);`, what is the output of `work(10, 5, 90)`?",
+    "options": [
+      "`ans = 50`",
+      "`ans = 5`",
+      "`ans = 0`",
+      "`ans = 10`"
+    ],
+    "answer": 2,
+    "ar": "cosd(90) = 0، فالشغل صفر (القوة عمودية على الحركة)."
+  },
+  {
+    "cat": "output",
+    "q": "With the same `work` function, what is the output of `work(10, 5, 0)`?",
+    "options": [
+      "`ans = 50`",
+      "`ans = 0`",
+      "`ans = 15`",
+      "`ans = 5`"
+    ],
+    "answer": 0,
+    "ar": "cosd(0) = 1 فالشغل 10×5×1 = 50."
+  }
+],
+  flashcards: [
+  {
+    "front": "ملف M (M-file)",
+    "back": "زي ملف txt في المفكرة، بتنشئو في محرر ماتلاب (أمر edit) وبتحفظو بامتداد .m. بتفتحو وتعدّلو وتشغّلو تاني من غير ما تكتب كل شي من الأول."
+  },
+  {
+    "front": "التعليقات %",
+    "back": "عامل التعليق %. ماتلاب ما بشغّل السطر اللي بيبدأ بيهو، وبيظهر أخضر في المحرر. الترويسة فيها اسم البرنامج واسم المبرمج والتاريخ."
+  },
+  {
+    "front": "تشغيل ملف M",
+    "back": "F5 من المحرر، أو اكتب اسم الملف في نافذة الأوامر (cone)، أو زر Run. احفظ الملف قبل ما تشغّلو."
+  },
+  {
+    "front": "برنامج المخروط cone.m",
+    "back": "v = (pi.*r.^2.*h)./3. لو r = 4 و h = 12 يطلع v = 201.0619. لو h = 24 يطلع 402.1239. كتابة rr بدل r بتدّي Undefined function or variable 'r'."
+  },
+  {
+    "front": "disp و input",
+    "back": "disp('نص') بتطبع رسالة. r = input('radius = '); بتسأل المستخدم وبتخزّن القيمة في r."
+  },
+  {
+    "front": "السكربت والدالة",
+    "back": "السكربت بيخلّي متغيراتو في الـ Workspace (r, h, v). الدالة ما بتستخدم ولا بتحفظ متغيرات في الـ Workspace، غير المخرج."
+  },
+  {
+    "front": "صيغة الدالة",
+    "back": "function y = my_function(x). x مدخل، y مخرج. لازم تتكتب في ملف M باسم my_function.m. استدعاؤها: my_function(x)."
+  },
+  {
+    "front": "تسمية الدالة",
+    "back": "زي المتغيرات: تبدأ بحرف، اسم ليهو معنى، ما يكون اسم دالة موجودة، وما يكون طويل زيادة. المجلد لازم يكون في المسار (path)."
+  },
+  {
+    "front": "دوال من المحاضرة",
+    "back": "volume_sphere(radius) = (4/3)*pi.*(radius^3)، perimeter_square(side) = 4 .* side، square_root(x) = x.^(1/2). مثلاً perimeter_square(4) يدّي ans = 16."
+  },
+  {
+    "front": "مداخل ومخارج متعددة",
+    "back": "function [a, F] = acceleration_calculation(v2, v1, t2, t1, m). الاستدعاء: [a, F] = acceleration_calculation(7,4,10,0,2) يدّي a = 0.3000 و F = 0.6000."
+  },
+  {
+    "front": "أنواع الدوال",
+    "back": "مداخل ومخارج، مداخل بدون مخارج، مخارج بدون مداخل (moe)، وبدون مداخل ولا مخارج (star). A = star بتدّي Error لأنو ما عندها مخرج. tic و toc مؤقت."
+  },
+  {
+    "front": "المتغيرات المحلية و type",
+    "back": "متغيرات الدالة محلية وبتتمسح بعد ما تنتهي، والدالة ما بتشوف متغيرات الـ Workspace إلا مداخلها أو global. type cone بتطبع محتوى الملف بأمان."
+  }
+]
 };
