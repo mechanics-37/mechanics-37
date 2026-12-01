@@ -186,6 +186,13 @@ function examEngine(m){
   });
 
   var strip = document.getElementById('qstrip');
+  /* keep the sticky strip flush under the real header height */
+  function syncHeaderHeight(){
+    var hd = document.getElementById('site-head');
+    if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
   function renderStrip(){
     strip.innerHTML = attempt.order.map(function(qi, pos){
       var cls = (attempt.answers[pos] != null ? 'ans' : '') + (attempt.flags[pos] ? ' flag' : '');
@@ -194,7 +201,10 @@ function examEngine(m){
     strip.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click', function(){
         var el = document.getElementById('eq' + b.getAttribute('data-pos'));
-        if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+        if (!el) return;
+        var hd = document.getElementById('site-head');
+        var y = el.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - strip.offsetHeight - 12;
+        window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
       });
     });
     document.getElementById('answered-count').textContent = 'Answered ' + answeredCount() + ' of 50';
@@ -282,4 +292,5 @@ function examEngine(m){
   if (expiredOnLoad) submit(true);
   else saveAttempt();
 }
+
 
