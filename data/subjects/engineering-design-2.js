@@ -1,6 +1,5 @@
-/* Mechanical Design II (ME 414) - skeleton: modules and lesson names only.
-   Every lesson has three slots (detailed explanation, quiz questions, additional questions), all marked coming soon,
-   to be filled one by one. The subject draws its own views through render(parts). */
+/* Mechanical Design II (ME 414) subject: module and lesson list, plus its own views (lesson page, practice page, full quiz), drawn through render(parts).
+   Content lives in data/subjects/engineering-design-2/module<n>.js, each file setting window.M37_ED2_CONTENT[n]. A module with no content file shows "coming soon". */
 window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   var MODS = [
     {id:1, title:"Manufacturing Considerations in Design", lecture:"Lecture 1",
