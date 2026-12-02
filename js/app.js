@@ -166,7 +166,7 @@ function routeSubject(subj, parts){
   }
   if (sec === 'exam' && parts[1]){
     var m3 = modById(parseInt(parts[1], 10));
-    if (m3){ go(examView(m3), 'Full Exam — Module ' + m3.id); afterRender(); examEngine(m3); return; }
+    if (m3){ go(examView(m3), 'Full Quiz — Module ' + m3.id); afterRender(); examEngine(m3); return; }
   }
   if (sec === 'cheatsheet'){ go(cheatsheetView(), 'Command Cheat Sheet'); afterRender(); bindCheatsheet(); return; }
   var secDef = subj.sections.find(function(s){ return s.id === sec; });
