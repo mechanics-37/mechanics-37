@@ -27,16 +27,16 @@ function dashboardView(){
     '<section><h2>Course Progress Tracker</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>Overall</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
     rows +
-    '<p class="note">Progress is saved on this device: lesson reading, practice sets, and the full exam — for each module that has content.</p></section>' +
+    '<p class="note">Progress is saved on this device: lesson reading, practice sets, and the full quiz — for each module that has content.</p></section>' +
     '<div class="grid">' + cards + '</div>';
 }
 
 function moduleView(m){
   var p = prog();
   var readBadge = p.read[m.id] ? '<span class="badge ready">Lesson read ✓</span>' : '';
-  var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">Best exam: ' + p.examBest[m.id] + '%</span>' : '';
+  var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">Best quiz: ' + p.examBest[m.id] + '%</span>' : '';
   var attempt = p.examAttempt[m.id];
-  var resumeNote = (attempt && Date.now() < attempt.endsAt) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">▶ Resume your in-progress exam</a></p>' : '';
+  var resumeNote = (attempt && Date.now() < attempt.endsAt) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">▶ Resume your in-progress quiz</a></p>' : '';
   var lessonHtml;
   if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + wrapTables(m.lessonHtml) + '</div>'; }
   else if (lessonReady(m)){
@@ -58,7 +58,7 @@ function moduleView(m){
     '<div class="ar ar-box" id="ar-mod-' + m.id + '" dir="rtl" lang="ar">' + esc(m.ar) + '</div>' + arToggle('ar-mod-' + m.id) +
     '<div style="margin-top:14px">' +
     (qCount(m) ? '<a class="btn" href="#/matlab/practice/' + m.id + '">Practice Sets (' + Math.ceil(qCount(m)/10) + ' × 10)</a>' +
-                 '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">Full Module Exam (50 questions)</a>'
+                 '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">Full Module Quiz (50 questions)</a>'
                : '<span class="note">Quizzes unlock when the question bank is filled (50 questions per module).</span>') +
     '</div>' + resumeNote + '</section>' +
     '<section><h2>Lesson</h2>' + lessonHtml +
