@@ -310,6 +310,7 @@
 .m37hub .badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.72rem;margin-inline-start:6px}
 .m37hub .badge.ready{background:var(--ok-soft);color:var(--ok)}
 .m37hub .badge.wait{background:var(--steel-tint);color:var(--steel)}
+.m37hub .ar-sub{font-size:.82rem;color:var(--muted);margin:2px 0 6px;font-weight:400}
 .m37hub .note{color:var(--muted);font-size:.92rem}
 .m37hub nav.back{margin-bottom:14px}
 .m37hub nav.back a{color:var(--gold);text-decoration:none;font-weight:600}
