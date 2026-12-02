@@ -8,7 +8,7 @@ function quizCenterView(){
       return '<a class="card soon"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
         '<span class="badge wait">⏳ Coming soon</span><div class="desc">The 50-question bank arrives with the lecture.</div></a>';
     }
-    var best = (p.examBest[m.id] != null) ? ' · best exam ' + p.examBest[m.id] + '%' : '';
+    var best = (p.examBest[m.id] != null) ? ' · best quiz ' + p.examBest[m.id] + '%' : '';
     var nSets = Math.ceil(qs/10);
     var done = 0, target = 0, found = false;
     for (var s = 0; s < nSets; s++){
@@ -21,7 +21,7 @@ function quizCenterView(){
   }).join('');
   return '<nav class="back"><a href="#/matlab">← Dashboard</a></nav>' +
     '<section><h2>Quiz Center</h2>' +
-    '<p>Per module: <strong>practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed exam</strong> of 50 questions drawn at random from the module bank, with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
+    '<p>Per module: <strong>practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed quiz</strong> of 50 questions drawn at random from the module bank, with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
     '<div class="grid">' + rows + '</div>';
 }
 
@@ -121,17 +121,17 @@ function runQuestionList(origQs, onFinish, ctx){
 function examView(m){
   if (qCount(m) < 50){
     return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-      '<section><h2>Full Module Exam — Module ' + m.id + '</h2>' +
-      '<div class="q-banner">The full exam unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
+      '<section><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
+      '<div class="q-banner">The full quiz unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
   }
   return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-    '<section class="exam-sec"><h2>Full Module Exam — Module ' + m.id + '</h2>' +
+    '<section class="exam-sec"><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
     '<div class="q-banner">50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go — if you leave, come back to the same attempt. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
     '<div id="exam-body"></div>' +
     '<div class="exam-bar"><span class="timer" id="timer"></span>' +
     '<span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
-    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">Submit exam</button></div></section>';
+    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">Submit quiz</button></div></section>';
 }
 var examTimer = null;
 function newAttempt(m){
