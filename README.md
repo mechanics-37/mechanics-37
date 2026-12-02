@@ -23,6 +23,21 @@ data/subjects/<id>/module<n>.js   module content: lesson + question bank + flash
 icon*.png, icon.svg, apple-touch-icon.png, manifest.json   install icons + PWA manifest
 ```
 
+## Naming convention (one rule for every course)
+
+Each course is self-contained. Replace `<id>` with the subject id (e.g. `matlab`, `engineering-design-2`) and `<ID>` with the same in uppercase, dashes to underscores.
+
+| Thing | Pattern |
+| --- | --- |
+| Subject file | `data/subjects/<id>.js` (sets `window.M37_SUBJECT_<ID>`) |
+| Module content | `data/subjects/<id>/module<n>.js` (never at the repo root) |
+| Content global | one per course, prefixed with the course (`HUB_MODULE_<n>` for MATLAB, `M37_ED2_CONTENT[n]` for Design 2) |
+| Registry entry | one object in `data/registry.js` with `id` = `<id>` |
+| localStorage keys | `m37:<course-short>:<what>`, e.g. `m37:matlab:hub`, `m37:ed2:progress`, `m37:ed2:attempt`. Shared keys use `m37:ui:*`. A key is never renamed once shipped (saved progress would be lost). |
+| Routes | `#/<id>/...`; routes a course adds itself live under its own id (Design 2: `practice/<m>/<lesson>/<part>`, `fullquiz/<m>`) |
+| CSS | one prefix per course or feature: `m37hub-*` (MATLAB), `m37home-*` (home), `fq-*` (Design 2 practice and quiz) |
+| JS scope | a subject file keeps its code inside one function; no new top-level names |
+
 ## Add a new subject
 
 1. Create `data/subjects/<id>.js` defining `window.M37_SUBJECT_<ID>` (uppercase, dashes → underscores) with `id`, `title`, `enTitle`, a `sections` array (each `{id, title, type}`), and `modules`.
