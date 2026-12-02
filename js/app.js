@@ -143,6 +143,12 @@ function routeSubject(subj, parts){
   setChrome('m37hub', subj);
   document.documentElement.lang = 'en';
   document.documentElement.dir = 'ltr';
+  if (typeof subj.render === 'function'){
+    /* a subject may draw its own views (parts = route segments after the subject id) */
+    var out = subj.render(parts);
+    if (out){ go(out.html, out.title); return; }
+    location.replace('#/' + subj.id); return;
+  }
   var sec = parts[0] || 'dashboard';
   if (sec === 'dashboard'){ go(dashboardView(), 'Dashboard'); afterRender(); return; }
   if (sec === 'module' && parts[1]){
