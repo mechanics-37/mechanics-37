@@ -150,7 +150,7 @@ var HUB_MODULE_3 = {
       "`[-2.5000 1.5000; 2.0000 -1.0000]`"
     ],
     "answer": 3,
-    "ar": "المحدد −2 والمعكوس (1/−2)×[5 −3; −4 2]. الاختيار الأخير هو معكوس كل عنصر لوحدو، وده غلط."
+    "ar": "المحدد −2 والمعكوس (1/−2)×[5 −3; −4 2] = [−2.5 1.5; 2 −1]. الصيغة اللي بتديك مقلوب كل عنصر لوحدو (0.5 و0.3333...) غلط، لأن inv مش 1/x على العناصر."
   },
   {
     "cat": "syntax",
@@ -336,7 +336,7 @@ var HUB_MODULE_3 = {
       "`A = [0 1 -3; 2 3 -1; 4 5 -2];`"
     ],
     "answer": 3,
-    "ar": "كل معادلة صف، والمعادلة الأولى ما فيها x1 فمعاملو صفر. الاختيار التاني هو المنقول (transpose)."
+    "ar": "كل معادلة صف، والمعادلة الأولى ما فيها x1 فمعاملو صفر. المصفوفة المنقولة (transpose) غلط لأن كل معادلة لازم تكون صف مش عمود."
   },
   {
     "cat": "output",
@@ -376,16 +376,6 @@ var HUB_MODULE_3 = {
   },
   {
     "cat": "tf",
-    "q": "For problem E1.3, `inv(A)*B` and `A\\B` give the same solution.",
-    "options": [
-      "True",
-      "False"
-    ],
-    "answer": 0,
-    "ar": "صح. الطريقتين بيحلوا نفس النظام: x = [−1; 4; 3]."
-  },
-  {
-    "cat": "tf",
     "q": "The matrix inversion method can be used when the coefficient matrix A is singular.",
     "options": [
       "True",
@@ -403,16 +393,6 @@ var HUB_MODULE_3 = {
     ],
     "answer": 0,
     "ar": "صح. A\\B قسمة يسارية وبتحل AX = B."
-  },
-  {
-    "cat": "tf",
-    "q": "In problem E1.3, the matrix B must be entered as a row vector.",
-    "options": [
-      "True",
-      "False"
-    ],
-    "answer": 1,
-    "ar": "غلط. B لازم يكون عمود 3×1 عشان يتوافق مع A."
   },
   {
     "cat": "tf",
@@ -488,12 +468,12 @@ var HUB_MODULE_3 = {
     "cat": "concept",
     "q": "MATLAB graphics commands can be used to create ________.",
     "options": [
-      "Basic 2-D plots and overlay plots",
-      "Specialized 2-D plots and 3-D plots",
-      "Mesh and surface plots",
-      "All of the above"
+      "Basic 2-D plots, overlay plots, specialized 2-D plots, 3-D plots, and mesh and surface plots",
+      "Only basic 2-D plots",
+      "Only text output, with no graphics",
+      "Only 3-D plots"
     ],
-    "answer": 3,
+    "answer": 0,
     "ar": "المحاضرة بتقول إنو ماتلاب فيه أوامر لرسم 2-D أساسي، رسم فوق بعض، رسومات 2-D متخصصة، 3-D، ورسم mesh و surface."
   },
   {
