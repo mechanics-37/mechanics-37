@@ -54,11 +54,10 @@ window.M37_ED2_CONTENT[2] = [
      "Rotating and moving axially.",
      "Stationary, and the screw moves axially.",
      "Rotating, and the screw is stationary.",
-     "Stationary, and the screw rotates."
+     "Both the nut and the screw stay fixed."
     ],
     "a": 1,
-    "w": "في الجاك والملزمة الصامولة ثابتة والبرغي بيتحرك محورياً.",
-    "f": "الكتاب بيقول: الصامولة ثابتة والبرغي بيتحرك محورياً. الخيار D كمان قريب (البرغي بيدور)، لكن B هو نص الكتاب."
+    "w": "في الجاك والملزمة الصامولة ثابتة والبرغي هو اللي بيتحرك محورياً (حسب الكتاب)."
    },
    {
     "q": "A major disadvantage of a power screw is its:",
@@ -179,8 +178,7 @@ window.M37_ED2_CONTENT[2] = [
      "High-speed actuators."
     ],
     "a": 2,
-    "w": "الجاك والمشابك والملازم عايزة قفل ذاتي (الكتاب).",
-    "f": "الكتاب بيقول: lead screw والمكابس عايزين كفاءة عالية، والجاك والمشابك عايزين قفل ذاتي."
+    "w": "الجاك والمشابك والملازم عايزة قفل ذاتي، أما lead screw والمكابس فعايزة كفاءة عالية (حسب الكتاب)."
    },
    {
     "q": "A power screw is also called a translation screw.",
@@ -243,11 +241,10 @@ window.M37_ED2_CONTENT[2] = [
     "w": "صح. تصميمو بسيط، وده من مزاياه."
    },
    {
-    "q": "A power screw gives smooth and noiseless service without any maintenance.",
+    "q": "A power screw gives smooth and quiet service with very little maintenance.",
     "tf": true,
     "a": true,
-    "w": "صح حسب الكتاب: من مزاياه إنو بيشتغل بنعومة وبدون ضوضاء وصيانتو قليلة جداً.",
-    "f": "العبارة نص الكتاب. في الواقع الـ power screw بيحتاج تزييت ومتابعة للتآكل، فكلمة \"بدون صيانة\" مبالغ فيها شوية."
+    "w": "صح: من مزايا الـ power screw تشغيل هادي وناعم وصيانة قليلة جداً. (بيحتاج تزييت ومتابعة للتآكل، فمش بدون صيانة تماماً)."
    }
   ],
   "extra": [
@@ -405,16 +402,15 @@ window.M37_ED2_CONTENT[2] = [
     "w": "thread milling بأداة متعددة الأسنان."
    },
    {
-    "q": "Which thread form is stronger due to greater thickness at the core diameter?",
+    "q": "Which thread form is stronger than the square thread because of its greater thickness at the core diameter, while still transmitting power in both directions?",
     "o": [
      "Square threads.",
-     "V threads.",
+     "Straight-sided rectangular threads with a larger pitch.",
      "Trapezoidal threads.",
      "Buttress threads."
     ],
     "a": 2,
-    "w": "شبه المنحرفة أقوى من المربعة بسبب سماكة الـ core.",
-    "f": "المنشارية كمان أقوى (سماكة القاعدة)، لكن نص الكتاب عن الـ core بيدّي شبه المنحرفة. أنا اخترت C."
+    "w": "شبه المنحرفة أقوى من المربعة بسبب سماكة الـ core، وبتنقل القدرة في الاتجاهين. المنشارية أقوى كمان لكنها بتنقل القدرة في اتجاه واحد بس."
    },
    {
     "q": "The axial wear on the surface of trapezoidal threads can be compensated by using a:",
@@ -477,7 +473,7 @@ window.M37_ED2_CONTENT[2] = [
      "Square threads.",
      "Buttress threads.",
      "Trapezoidal threads.",
-     "V threads."
+     "Recirculating ball threads."
     ],
     "a": 2,
     "w": "الضغط الجانبي (bursting pressure) عيب في شبه المنحرفة، والمربعة ما فيها."
@@ -485,14 +481,13 @@ window.M37_ED2_CONTENT[2] = [
    {
     "q": "In case of square threads, the nut is usually made of soft material and replaced when worn out because:",
     "o": [
-     "It is cheaper to replace the nut than the screw.",
+     "It is more expensive to replace the nut than the screw.",
      "The soft material reduces friction.",
      "Wear cannot be compensated.",
      "It increases the load carrying capacity."
     ],
     "a": 2,
-    "w": "السبب في الكتاب: ما في طريقة لتعويض التآكل في المربعة.",
-    "f": "الخيار A كمان منطقي (الصامولة أرخص). الكتاب بيربط الاستبدال بعدم إمكانية التعويض، فاخترت C."
+    "w": "السبب في الكتاب: ما في طريقة لتعويض التآكل في المربعة، فبنبدّل الصامولة."
    },
    {
     "q": "Which thread form combines the advantages of square and trapezoidal threads?",
@@ -588,11 +583,10 @@ window.M37_ED2_CONTENT[2] = [
     "w": "صح. كفاءة المنشارية أعلى من شبه المنحرفة."
    },
    {
-    "q": "The split-type nut can be used to compensate wear only for trapezoidal threads.",
+    "q": "Square threads cannot compensate wear in the nut, but a split-type nut can compensate wear for trapezoidal threads.",
     "tf": true,
     "a": true,
-    "w": "صح حسب الكتاب: الصامولة المشقوقة بتعوّض التآكل في شبه المنحرفة (المربعة لا).",
-    "f": "الكتاب بيناقض نفسو: بيقول 'فقط لشبه المنحرفة'، وبعدين بيقول إن المنشارية كمان بتتعوّض بصامولة مشقوقة. اتبعت الجملة الحرفية."
+    "w": "صح: التآكل في المربعة ما بيتعوّض، والصامولة المشقوقة بتعوّض التآكل في شبه المنحرفة."
    },
    {
     "q": "The term 'bursting pressure' on the nut refers to the radial pressure or side thrust.",
@@ -669,7 +663,7 @@ window.M37_ED2_CONTENT[2] = [
     "w": "المنشارية بتنقل القدرة في اتجاه واحد بس."
    },
    {
-    "q": "Which designation represents a single-start right-hand square thread with a 24 mm nominal diameter and a 5 mm pitch?",
+    "q": "In the textbook designation style (diameter × pitch), which designation represents a single-start right-hand square thread with a 24 mm nominal diameter and a 5 mm pitch?",
     "o": [
      "Tr 24 x 5",
      "Sq 24 x 5",
@@ -677,8 +671,7 @@ window.M37_ED2_CONTENT[2] = [
      "Tr 24 x 10 (P 5)"
     ],
     "a": 1,
-    "w": "Sq معناها سنون مربعة، وبعدها القطر × الخطوة. من غير LH معناها يمين، ومن غير قوسين معناها single-start.",
-    "f": "الرمز على نفس أسلوب Sq 30 x 6 في الكتاب (القطر × الخطوة). بعض المراجع بتكتب الرمز بشكل مختلف."
+    "w": "Sq معناها سنون مربعة، وبعدها القطر × الخطوة. من غير LH معناها يمين، ومن غير قوسين معناها single-start."
    },
    {
     "q": "The radial (bursting) pressure on the nut is zero for which thread profile?",
@@ -904,12 +897,6 @@ window.M37_ED2_CONTENT[2] = [
     "tf": true,
     "a": true,
     "w": "صح. بتستخدم في الـ sluice valves وفي المشغلات السريعة."
-   },
-   {
-    "q": "The core diameter is calculated as dc = d − p where d is nominal diameter and p is pitch.",
-    "tf": true,
-    "a": true,
-    "w": "صح. dc = d − p، حيث d القطر الاسمي وp الخطوة."
    }
   ],
   "extra": [
@@ -969,17 +956,6 @@ window.M37_ED2_CONTENT[2] = [
     "w": "l = 24، dm = 46، tan α = 24 / (π × 46) = 0.166، فـ α ≈ 9.43°."
    },
    {
-    "q": "In the designation Tr 48 x 16 (P 8), the number of starts is:",
-    "o": [
-     "1",
-     "2",
-     "3",
-     "4"
-    ],
-    "a": 1,
-    "w": "عدد المداخل = 16 ÷ 8 = 2."
-   },
-   {
     "q": "A triple-start screw has a pitch of 4 mm. What is its lead?",
     "o": [
      "4 mm",
@@ -1034,12 +1010,12 @@ window.M37_ED2_CONTENT[2] = [
     "q": "The condition for a power screw to be self-locking is:",
     "o": [
      "α > φ",
-     "α = φ",
-     "α < φ",
+     "α > 2φ",
+     "α ≤ φ",
      "α = 2φ"
     ],
     "a": 2,
-    "w": "قفل ذاتي لما α < φ (والحد α = φ كمان)."
+    "w": "القفل الذاتي لما α ≤ φ. عند α = φ بالضبط البرغي على حافة القفل وعزم الإنزال صفر."
    },
    {
     "q": "A screw is said to be overhauling if:",
@@ -1050,7 +1026,7 @@ window.M37_ED2_CONTENT[2] = [
      "α = 0"
     ],
     "a": 2,
-    "w": "الـ overhauling بيحصل لما α أكبر من φ، فالحمل بينزل براهو."
+    "w": "الـ overhauling بيحصل لما α أكبر من φ (α > φ)، فالحمل بينزل براهو."
    },
    {
     "q": "The efficiency of a power screw is maximum when the helix angle (α) is:",
@@ -1064,16 +1040,15 @@ window.M37_ED2_CONTENT[2] = [
     "w": "الكفاءة بتوصل أقصاها لما α = 45° − φ/2."
    },
    {
-    "q": "The torque required to lower the load (Ml) when α > φ (overhauling) is:",
+    "q": "In the textbook lowering-torque equation Ml = (W·dm/2)·tan( ? ), a negative value means the load descends by itself (overhauling, α > φ). Which expression replaces the question mark?",
     "o": [
-     "Ml = (W·dm/2)·tan(α + φ)",
-     "Ml = (W·dm/2)·tan(φ − α)",
-     "Ml = (W·dm/2)·tan(α − φ)",
-     "Ml = 0"
+     "tan(α + φ)",
+     "tan(φ − α)",
+     "tan(α − φ)",
+     "0 (no torque term at all)"
     ],
     "a": 1,
-    "w": "معادلة الإنزال tan(φ − α)، وبتطلع سالبة لما α > φ (يعني الحمل بينزل براهو).",
-    "f": "محتاج تأكيد: الخيار C (tan(α − φ)) هو قيمة العزم الكابح اللازم، لكن المعادلة في الكتاب (6.8) هي tan(φ − α). اخترت B."
+    "w": "معادلة الإنزال في الكتاب (6.8) هي tan(φ − α)، وبتطلع سالبة لما α > φ، يعني الحمل بينزل براهو. (لو أخذنا المقدار بس، العزم الكابح اللازم بيكون tan(α − φ))."
    },
    {
     "q": "The torque required to lower the load (Ml) when α < φ (self-locking) is:",
@@ -1140,11 +1115,10 @@ window.M37_ED2_CONTENT[2] = [
     "w": "بيدخل في العزم الكلي والكفاءة الكلية."
    },
    {
-    "q": "The coefficient of friction for a screw-jack with steel screw and bronze nut is typically higher than for a steel screw and cast iron nut.",
+    "q": "In the textbook table of collar friction coefficients (Table 6.3), the coefficient for steel on bronze is higher than for steel on cast iron.",
     "tf": true,
     "a": false,
-    "w": "البرونز أقل احتكاكاً من الحديد الزهر (جدول 6.3 للطوق).",
-    "f": "الكتاب بيدّي قيم احتكاك الطوق بس (جدول 6.3): فولاذ–برونز أقل من فولاذ–حديد زهر. طبّقتها على السؤال."
+    "w": "خطأ. حسب جدول 6.3 فولاذ–برونز أقل احتكاكاً من فولاذ–حديد زهر."
    },
    {
     "q": "The overall efficiency of a power screw is always higher than the thread efficiency.",
@@ -1298,10 +1272,10 @@ window.M37_ED2_CONTENT[2] = [
      "Not enough data"
     ],
     "a": 0,
-    "w": "القفل الذاتي بيحصل لما φ أكبر من أو تساوي α. هنا 8° أكبر من 5°، فالبرغي بيقفل ذاتياً."
+    "w": "القفل الذاتي بيحصل لما φ أكبر من أو تساوي α (α ≤ φ). هنا 8° أكبر من 5°، فالبرغي بيقفل ذاتياً."
    },
    {
-    "q": "For Acme threads, the coefficient of friction μ in the thread torque calculation is replaced by:",
+    "q": "For Acme threads (θ = half the thread angle = 14.5°), the coefficient of friction μ in the thread torque calculation is replaced by:",
     "o": [
      "μ·cos θ",
      "μ·sec θ",
@@ -1309,8 +1283,7 @@ window.M37_ED2_CONTENT[2] = [
      "μ / sec θ"
     ],
     "a": 1,
-    "w": "وجه السن مائل بزاوية θ، فالاحتكاك الفعّال بيزيد: μ' = μ·sec θ = μ / cos θ.",
-    "f": "θ هنا هي نص زاوية السن (14.5° في Acme)."
+    "w": "وجه السن مائل بزاوية θ، فالاحتكاك الفعّال بيزيد: μ' = μ·sec θ = μ / cos θ."
    }
   ]
  },
