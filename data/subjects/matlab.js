@@ -9,7 +9,8 @@ window.M37_SUBJECT_MATLAB = {
     { id: "dashboard",  title: "Dashboard",       type: "dashboard" },
     { id: "modules",    title: "Course Modules",  type: "modules" },
     { id: "quiz",       title: "Quiz Center",     type: "exam-center" },
-    { id: "cheatsheet", title: "Cheat Sheet",     type: "cheatsheet" }
+    { id: "cheatsheet", title: "Cheat Sheet",     type: "cheatsheet" },
+    { id: "trainer",    title: "مدرب الأوامر",   type: "custom" }
   ],
   /* overall % of this subject's available content finished (lesson read + practice sets + exam),
      the same metric as the hub dashboard tracker; the batch home reads this hook per open subject. */
@@ -150,4 +151,3 @@ var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output
 var EXAM_MINUTES = 60;
 /* the subject owns its modules: the shell (js/app.js) reads them from here, never from the global */
 window.M37_SUBJECT_MATLAB.modules = MODULES;
-
