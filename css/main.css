@@ -460,3 +460,36 @@ html,body{overflow-x:hidden}
 .m37hub a.fq-plink:hover{border-color:var(--gold)}
 .m37hub .fq-meta{display:flex;align-items:center;gap:8px}
 .m37hub .fq-go{color:var(--gold);font-size:1.3rem;line-height:1}
+
+/* ===== MATLAB command trainer (custom tool at #/matlab/trainer) ===== */
+.m37hub .tr{max-width:760px;margin:0 auto}
+.m37hub .tr-hidden{display:none!important}
+.m37hub .tr .muted{color:var(--muted);font-size:.9rem;line-height:1.8}
+.m37hub .tr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.m37hub .tr-chip{border:2px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:6px 16px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.m37hub .tr-chip.on{background:var(--gold-tint);border-color:var(--gold-bright);color:var(--gold-deep)}
+.m37hub .tr-modes{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.m37hub .tr-modes{grid-template-columns:1fr 1fr}}
+.m37hub .tr-mode{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.m37hub .tr-mode:hover{border-color:var(--gold-bright);background:var(--gold-tint)}
+.m37hub .tr-mode b{display:block;font-size:1.02rem;margin-bottom:3px;color:var(--ink)}
+.m37hub .tr-mode span{font-size:.85rem;color:var(--muted);line-height:1.7}
+.m37hub .tr-mode.wide{grid-column:1/-1}
+.m37hub .tr-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.m37hub .tr-bar-nm{flex:0 0 76px;font-size:.88rem;font-weight:700;color:var(--ink-2)}
+.m37hub .tr-bar-pc{flex:0 0 48px;text-align:left;font-size:.82rem;color:var(--muted);direction:ltr}
+.m37hub .tr-weak{margin:0;padding-inline-start:22px}
+.m37hub .tr-weak li{margin-bottom:5px}
+.m37hub .tr-tools{display:flex;flex-wrap:wrap;gap:10px}
+.m37hub .tr-small{padding:8px 16px;min-height:0;font-size:.88rem}
+.m37hub .tr-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.m37hub .tr-flip{cursor:pointer}
+.m37hub .tr-flip.flipped{background:var(--gold-tint);border-color:var(--gold-bright)}
+.m37hub .tr-flip.flipped:hover{background:var(--gold-tint)}
+.m37hub .tr-cmd{font-family:Consolas,'Courier New',monospace;direction:ltr;text-align:left;font-size:1.25rem;font-weight:700;color:var(--gold-deep);background:var(--gold-tint);border-radius:8px;padding:10px 16px;margin:8px 0;unicode-bidi:isolate}
+.m37hub .tr-ex{direction:ltr;text-align:left;color:var(--muted);font-size:.9rem;margin-top:4px}
+.m37hub .tr-ar{font-size:1rem;line-height:1.9}
+.m37hub .tr-qopt-ar{direction:rtl;text-align:right}
+.m37hub .tr-qopt-mono{direction:ltr;text-align:left;font-family:Consolas,'Courier New',monospace}
+.m37hub .tr-icode{font-family:Consolas,'Courier New',monospace;background:var(--gold-tint);border-radius:4px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.m37hub .tr-tag-due{background:var(--warn-soft);border-color:var(--gold-tint-2);color:var(--warn)}
