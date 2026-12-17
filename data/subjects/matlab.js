@@ -141,9 +141,9 @@ var CHEATSHEET = [
 
 ];
 
-['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4'].forEach(function(name, i){
+['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4', 'HUB_MODULE_5'].forEach(function(name, i){
   var d = window[name];
-  if (d){ MODULES[i].lessonHtml = d.lessonHtml; MODULES[i].questions = d.questions || []; MODULES[i].flashcards = d.flashcards || []; }
+  if (d){ MODULES[i].lessonHtml = d.lessonHtml; MODULES[i].questions = d.questions || []; MODULES[i].flashcards = d.flashcards || []; if (d.setTitles) MODULES[i].setTitles = d.setTitles; if (d.blueprint) MODULES[i].blueprint = d.blueprint; }
 });
 /* cheat sheet rows stay grouped by module no matter the order rows are added */
 var CS_SORTED = CHEATSHEET.slice().sort(function(a, b){ return a.m - b.m; });
