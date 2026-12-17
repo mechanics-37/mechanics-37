@@ -5,10 +5,10 @@ function quizCenterView(){
   var rows = MODULES.map(function(m){
     var qs = qCount(m);
     if (!qs){
-      return '<a class="card soon"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
-        '<span class="badge wait">⏳ Coming soon</span><div class="desc">The 50-question bank arrives with the lecture.</div></a>';
+      return '<a class="card soon"><h3 dir="rtl">' + esc(m.navLabel) + '</h3>' +
+        '<span class="badge wait">⏳ قريباً</span><div class="desc">بنك الأسئلة بيتاح مع الشرح.</div></a>';
     }
-    var best = (p.examBest[m.id] != null) ? ' · best quiz ' + p.examBest[m.id] + '%' : '';
+    var best = (p.examBest[m.id] != null) ? ' · أفضل نتيجة ' + p.examBest[m.id] + '%' : '';
     var nSets = Math.ceil(qs/10);
     var done = 0, target = 0, found = false;
     for (var s = 0; s < nSets; s++){
@@ -16,12 +16,12 @@ function quizCenterView(){
       else if (!found){ target = s; found = true; }
     }
     /* card starts a quiz: the module's first unfinished practice set (set 0 when all are done) */
-    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3>Module ' + m.id + ': ' + esc(m.title) + '</h3>' +
-      '<div class="desc">' + qs + ' questions · ' + done + '/' + nSets + ' practice sets done' + best + '</div></a>';
+    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3 dir="rtl">' + esc(m.navLabel) + '</h3>' +
+      '<div class="desc" dir="rtl">' + qs + ' سؤال · ' + done + '/' + nSets + ' مجموعات مكتملة' + best + '</div></a>';
   }).join('');
-  return '<nav class="back"><a href="#/matlab">← Dashboard</a></nav>' +
-    '<section><h2>Quiz Center</h2>' +
-    '<p>Per module: <strong>practice sets</strong> of 10 questions with instant Arabic explanation, and a <strong>full timed quiz</strong> of 50 questions drawn at random from the module bank, with a detailed report. Question and option order shuffle on every attempt.</p></section>' +
+  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+    '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
+    '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
     '<div class="grid">' + rows + '</div>';
 }
 
@@ -33,22 +33,22 @@ function practiceHomeView(m){
   for (var s = 0; s < nSets; s++){
     var sc = practiceScore(p, m.id + '-' + s);
     var done = practiceDone(p, m.id + '-' + s);
-    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>Set ' + (s+1) + '</h3>' + (m.setTitles ? '<div class="desc"><strong>' + esc(m.setTitles[s]) + '</strong></div>' : '') +
-      '<div class="desc">10 questions · instant feedback' + (sc ? ' · best ' + sc.score + '/' + sc.total : (done ? ' · ✓ done' : '')) + '</div></a>');
+    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>المجموعة ' + (s+1) + '</h3>' + (m.setTitles ? '<div class="desc"><strong>' + esc(m.setTitles[s]) + '</strong></div>' : '') +
+      '<div class="desc">10 أسئلة · شرح بعد الإجابة' + (sc ? ' · أفضل نتيجة ' + sc.score + '/' + sc.total : (done ? ' · ✓ اكتملت' : '')) + '</div></a>');
   }
   var sets = cards.join('');
-  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-    '<section><h2>Practice Sets — Module ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
+  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
+    '<section dir="rtl" lang="ar"><h2>مجموعات التدريب · الوحدة ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
 }
 function runPractice(m, setIdx){
   var qs = m.questions.slice(setIdx*10, setIdx*10+10);
   if (qs.length < 10){
-    return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">← Practice sets</a></nav>' +
-      '<section><h2>Set ' + (setIdx+1) + '</h2><div class="q-banner">This set unlocks when the module question bank is filled.</div></section>';
+    return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">مجموعات التدريب</a></nav>' +
+      '<section dir="rtl" lang="ar"><h2>المجموعة ' + (setIdx+1) + '</h2><div class="q-banner">المجموعة بتفتح بعد اكتمال بنك الوحدة.</div></section>';
   }
-  return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">← Practice sets</a></nav>' +
-    '<section' + (m.setTitles ? ' class="m5-practice"' : '') + '><h2>Module ' + m.id + ' — Practice Set ' + (setIdx+1) + '</h2>' + (m.setTitles ? '<p>' + esc(m.setTitles[setIdx]) + '</p>' : '') +
-    '<div class="q-progress" id="q-progress"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div>' +
+  return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">مجموعات التدريب</a></nav>' +
+    '<section' + (m.setTitles ? ' class="m5-practice"' : '') + '><h2 dir="rtl" lang="ar">الوحدة ' + m.id + ' · التدريب ' + (setIdx+1) + '</h2>' + (m.setTitles ? '<p>' + esc(m.setTitles[setIdx]) + '</p>' : '') +
+    '<div class="q-progress" id="q-progress" dir="rtl" lang="ar"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div>' +
     '<div id="q-body"></div></section>';
 }
 function practiceEngine(m, setIdx){
@@ -60,20 +60,20 @@ function practiceEngine(m, setIdx){
     var prev = practiceScore(p, key);
     p.practice[key] = {done: true, score: (prev && prev.score > score) ? prev.score : score, total: qs.length};
     saveProg(p);
-  }, {back: '#/matlab/practice/' + m.id, backLabel: 'Back to sets', mid: m.id, fullReview: !!m.setTitles});
+  }, {back: '#/matlab/practice/' + m.id, backLabel: 'الرجوع للمجموعات', mid: m.id, fullReview: !!m.setTitles});
 }
 /* Shared practice runner with option shuffle, marks, and redo-wrong. */
 function runQuestionList(origQs, onFinish, ctx){
-  var qs = origQs;
+  var qs = shuffle(origQs), firstRun = qs;
   var i = 0, score = 0, answered = false, wrong = [], picks = [];
   var body = document.getElementById('q-body'), prog = document.getElementById('q-progress'), bar = document.getElementById('q-bar');
   function render(focusQuestion){
     answered = false;
     var q = qs[i];
-    prog.textContent = 'Question ' + (i+1) + ' of ' + qs.length;
+    prog.textContent = 'السؤال ' + (i+1) + ' من ' + qs.length;
     bar.style.width = (i / qs.length * 100) + '%';
     var order = shuffle(q.options.map(function(_, j){ return j; }));
-    var h = '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div><div class="q-question"' + (ctx.fullReview ? ' tabindex="-1"' : '') + '>' + fmtInline(q.q) + '</div>';
+    var h = '<div class="cat-tag">' + esc(MATLAB_CATS_AR[q.cat] || q.cat) + '</div><div class="q-question"' + (ctx.fullReview ? ' tabindex="-1"' : '') + '>' + fmtInline(q.q) + '</div>';
     if (q.diagram) h += q.diagram;
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += '<div id="opts">' + order.map(function(orig){
@@ -107,26 +107,26 @@ function runQuestionList(origQs, onFinish, ctx){
     var foot = document.getElementById('q-foot');
     var nb = document.createElement('button');
     nb.className = 'btn'; nb.style.marginTop = '10px';
-    nb.textContent = (i + 1 < qs.length) ? 'Next question' : 'Finish';
+    nb.textContent = (i + 1 < qs.length) ? 'السؤال التالي' : 'إنهاء التدريب';
     nb.addEventListener('click', function(){ if (i + 1 < qs.length){ i++; render(true); } else finish(); });
     foot.appendChild(nb);
   }
   function finish(){
     bar.style.width = '100%';
-    if (!ctx.fullReview || qs === origQs) onFinish(score, wrong);
+    if (qs === firstRun) onFinish(score, wrong);
     var h = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
       '<p>' + Math.round(score / qs.length * 100) + '%</p><div class="q-result-actions" style="margin-top:10px">';
-    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">Redo the ' + wrong.length + ' you missed</button> ';
-    if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">Jump to review</button> ';
-    h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">Module page</a></div></div>';
+    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة الغلط (' + wrong.length + ')</button> ';
+    if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">راجع الإجابات</button> ';
+    h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">صفحة الوحدة</a></div></div>';
     if (ctx.fullReview) {
-      prog.textContent = 'Set complete';
-      h += '<h3 style="text-align:left">Review your answers</h3><div class="q-review" id="set-review" tabindex="-1">' + qs.map(function(q, j){
+      prog.textContent = 'اكتمل التدريب';
+      h += '<h3 dir="rtl" lang="ar" style="text-align:right">مراجعة إجاباتك</h3><div class="q-review" id="set-review" tabindex="-1">' + qs.map(function(q, j){
         var picked = picks[j], ok = picked === q.answer;
-        return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ Correct' : '✗ Incorrect') + '</strong> · <strong>' + (j+1) + '. ' + fmtInline(q.q) + '</strong>' +
+        return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ صحيح' : '✗ غلط') + '</strong> · <strong>' + (j+1) + '. ' + fmtInline(q.q) + '</strong>' +
           (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') +
-          '<div>Your answer: ' + fmtInline(q.options[picked]) + '</div>' +
-          (ok ? '' : '<div>Correct answer: ' + fmtInline(q.options[q.answer]) + '</div>') +
+          '<div>إجابتك: ' + fmtInline(q.options[picked]) + '</div>' +
+          (ok ? '' : '<div>الصحيح: ' + fmtInline(q.options[q.answer]) + '</div>') +
           '<p class="ar" dir="rtl" lang="ar">' + esc(q.ar) + '</p></div>';
       }).join('') + '</div>';
     }
@@ -136,7 +136,7 @@ function runQuestionList(origQs, onFinish, ctx){
       document.getElementById('jump-to-set-review').addEventListener('click', function(){ var review = document.getElementById('set-review'); review.scrollIntoView({block:'start'}); review.focus({preventScroll:true}); });
     }
     var rb = document.getElementById('redo-wrong');
-    if (rb) rb.addEventListener('click', function(){ qs = wrong.slice(); wrong = []; picks = []; i = 0; score = 0; render(true); });
+    if (rb) rb.addEventListener('click', function(){ qs = shuffle(wrong); wrong = []; picks = []; i = 0; score = 0; render(true); });
   }
   render();
 }
@@ -144,18 +144,19 @@ function runQuestionList(origQs, onFinish, ctx){
 /* ---------- full module exam ---------- */
 function examView(m){
   if (qCount(m) < 50){
-    return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-      '<section><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
-      '<div class="q-banner">The full quiz unlocks when all 50 questions of this module are in. Current bank: ' + qCount(m) + '/50.</div></section>';
+    return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
+      '<section dir="rtl" lang="ar"><h2 dir="rtl" lang="ar">اختبار الوحدة ' + m.id + '</h2>' +
+      '<div class="q-banner">الاختبار بيفتح بعد توفر 50 سؤال. بنك الوحدة الآن: ' + qCount(m) + '/50.</div></section>';
   }
-  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
-    '<section class="exam-sec' + (m.setTitles ? ' m5-practice' : '') + '"><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
-    '<div class="q-banner">' + (m.blueprint ? esc(m.blueprint.summary || '50 questions, 60 minutes. Each attempt draws five questions per topic, with a mix of code, decisions and flowcharts.') : '50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt.') + ' Your answers and the timer are saved as you go. No feedback until the report.</div>' +
-    '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
+  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
+    '<section class="exam-sec' + (m.setTitles ? ' m5-practice' : '') + '"><h2 dir="rtl" lang="ar">اختبار الوحدة ' + m.id + '</h2>' +
+    '<div class="q-banner" dir="rtl" lang="ar"><strong>⏱ مؤقت الـ60 دقيقة بيبدأ فور فتح الاختبار.</strong> لو عندك محاولة جارية، بتكمل بالوقت المتبقي. ' +
+      'الاختبار 50 سؤال، وترتيب الأسئلة والخيارات بيتغيّر. الإجابات والوقت بيتحفظوا في الجهاز ده، وبتشوف التصحيح بعد التسليم.</div>' +
+    '<div class="qstrip" id="qstrip" aria-label="التنقل بين أسئلة الاختبار"></div>' +
     '<div id="exam-body"></div>' +
-    '<div class="exam-bar"><span class="timer" id="timer"></span>' +
+    '<div class="exam-bar" dir="rtl" lang="ar"><span class="timer" id="timer" dir="ltr" aria-label="الوقت المتبقي"></span>' +
     '<span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
-    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">Submit quiz</button></div></section>';
+    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">سلّم الاختبار</button></div></section>';
 }
 var examTimer = null;
 /* Each seed uses five questions per topic, fixed cognitive and T/F counts, chart
@@ -219,24 +220,38 @@ function blueprintOrder(bank, bp){
   return ids ? shuffle(ids) : null;
 }
 
+function matlabExamRevision(m){ return m.examRevision || (m.blueprint ? m.blueprint.revision : null); }
+function moduleExamOrder(m){
+  if (m.blueprint?.forms?.length) return shuffle(shuffle(m.blueprint.forms)[0]);
+  if (m.blueprint) return blueprintOrder(m.questions, m.blueprint);
+  var order = shuffle(m.questions.map(function(_, i){ return i; }));
+  var quota = m.examTopicQuota;
+  if (!quota) return order.slice(0, 50);
+  var topic = [], other = [];
+  order.forEach(function(i){ (m.questions[i].examTopic === quota.topic ? topic : other).push(i); });
+  var low = Math.max(quota.min, 50 - other.length), high = Math.min(quota.max, topic.length);
+  if (high < low) return null;
+  var take = low + Math.floor(Math.random() * (high - low + 1));
+  return shuffle(topic.slice(0, take).concat(other.slice(0, 50 - take)));
+}
 function newAttempt(m){
-  var order = m.blueprint?.forms?.length ? shuffle(shuffle(m.blueprint.forms)[0]) : m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
+  var order = moduleExamOrder(m);
   if (!order) return null;
   var optOrder = {};
   order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
-  return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, revision: m.blueprint ? m.blueprint.revision : null, endsAt: Date.now() + EXAM_MINUTES * 60000};
+  return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, revision: matlabExamRevision(m), endsAt: Date.now() + EXAM_MINUTES * 60000};
 }
 function examEngine(m){
   var qs = m.questions;
   if (qs.length < 50) return;
   var p = prog();
   var attempt = p.examAttempt[m.id];
-  var changedBank = attempt && m.blueprint && attempt.revision !== m.blueprint.revision;
+  var changedBank = attempt && (attempt.bank !== qs.length || (attempt.revision || null) !== matlabExamRevision(m));
   if (!attempt || !attempt.order || attempt.order.length !== 50 || attempt.bank !== m.questions.length || changedBank) attempt = null;
   var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
   if (!attempt) { attempt = newAttempt(m); }
-  if (!attempt){ document.getElementById('exam-body').textContent = 'This quiz could not assemble a balanced form. Your completed scores are unchanged.'; document.querySelector('.exam-bar').hidden = true; return; }
-  if (changedBank) { var alert = document.createElement('p'); alert.className = 'q-banner'; alert.textContent = 'The question bank changed since your last attempt. This is a new attempt; your completed scores are unchanged.'; document.querySelector('.exam-sec .q-banner').after(alert); }
+  if (!attempt){ document.getElementById('exam-body').textContent = 'تعذّر تجهيز نموذج الاختبار. نتائجك السابقة ما اتغيّرت.'; document.querySelector('.exam-bar').hidden = true; return; }
+  if (changedBank) { var alert = document.createElement('p'); alert.className = 'q-banner'; alert.dir = 'rtl'; alert.lang = 'ar'; alert.textContent = 'بنك الأسئلة اتحدّث. دي محاولة جديدة؛ نتائجك المكتملة ما اتغيّرت.'; document.querySelector('.exam-sec .q-banner').after(alert); }
   var submitted = false;
 
   function saveAttempt(){
@@ -251,9 +266,9 @@ function examEngine(m){
   body.innerHTML = attempt.order.map(function(qi, pos){
     var q = qs[qi];
     var h = '<div class="exam-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0">' +
-      '<div class="cat-tag">' + esc(CATS[q.cat] || q.cat) + '</div>' +
+      '<div class="cat-tag">' + esc(MATLAB_CATS_AR[q.cat] || q.cat) + '</div>' +
       '<fieldset><legend>' + (pos+1) + '. ' + fmtInline(q.q) +
-      '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>';
+      '<button class="flag-btn" lang="ar" type="button" data-pos="' + pos + '">⚑ راجع لاحقاً</button></legend>';
     if (q.diagram) h += q.diagram;
     if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
     h += attempt.optOrder[qi].map(function(orig){
@@ -297,7 +312,7 @@ function examEngine(m){
         window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
       });
     });
-    document.getElementById('answered-count').textContent = 'Answered ' + answeredCount() + ' of 50';
+    document.getElementById('answered-count').textContent = 'جاوبت ' + answeredCount() + ' من 50';
   }
   renderStrip();
 
@@ -331,7 +346,7 @@ function examEngine(m){
     if (submitted) return;
     var n = answeredCount();
     if (!auto && n < 50){
-      if (!window.confirm('You answered ' + n + ' of 50. Submit anyway?')) return;
+      if (!window.confirm('جاوبت على ' + n + ' من 50 سؤال. تسلّم الاختبار؟')) return;
     }
     submitted = true;
     clearInterval(examTimer);
@@ -348,7 +363,7 @@ function examEngine(m){
     delete pp.examAttempt[m.id]; saveProg(pp);
 
     var catRows = Object.keys(perCat).map(function(c){
-      return '<div class="progress-row"><span class="lbl">' + esc(CATS[c] || c) + '</span>' +
+      return '<div class="progress-row"><span class="lbl">' + esc(MATLAB_CATS_AR[c] || c) + '</span>' +
         '<span class="p-bar"><div style="width:' + Math.round(perCat[c].ok/perCat[c].n*100) + '%"></div></span>' +
         '<span class="pct">' + perCat[c].ok + '/' + perCat[c].n + '</span></div>';
     }).join('');
@@ -356,27 +371,28 @@ function examEngine(m){
       var q = qs[qi];
       var yours = attempt.answers[pos];
       var ok = yours === q.answer;
-      var reviewOrder = m.blueprint?.forms ? attempt.optOrder[qi] : q.options.map(function(_,j){return j;});
+      var reviewOrder = attempt.optOrder[qi];
       var opts = reviewOrder.map(function(j){
         var o=q.options[j];
         var mark = '';
-        if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ correct</strong>';
-        else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ your answer</strong>';
+        if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ صحيح</strong>';
+        else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ إجابتك</strong>';
         return '<div style="margin-inline-start:14px">' + fmtInline(o) + mark + '</div>';
       }).join('');
       return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + fmtInline(q.q) + '</strong>' +
         (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
-        (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">— not answered</div>' : '') +
+        (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">ما جاوبت</div>' : '') +
         (q.ar ? '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:4px">' + esc(q.ar) + '</div>' : '') +
         '</div>';
     }).join('');
     document.querySelector('.exam-bar').style.display = 'none';
     strip.style.display = 'none';
     body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / 50</div><p>' + pct + '%</p>' +
-      '<p>' + (pct >= 80 ? 'Excellent.' : pct >= 50 ? 'Good — review below.' : 'Go back through the lesson, then retake.') + '</p></div>' +
-      '<h3 style="text-align:left">Report by topic</h3>' + catRows +
-      '<h3 style="text-align:left;margin-top:14px">Full review (all 50)</h3><div class="q-review">' + reviewHtml + '</div>' +
-      '<div style="margin-top:14px"><a class="btn" href="#/matlab/exam/' + m.id + '">Retake (shuffled)</a> <a class="btn ghost" href="#/matlab/module/' + m.id + '">Module page</a></div>';
+      '<p>' + (pct >= 80 ? 'ممتاز.' : pct >= 50 ? 'كويس، راجع إجاباتك تحت.' : 'ارجع للشرح وبعدها جرّب تاني.') + '</p></div>' +
+      '<h3 dir="rtl" lang="ar" style="text-align:right">النتيجة حسب نوع السؤال</h3>' + catRows +
+      '<h3 dir="rtl" lang="ar" style="text-align:right;margin-top:14px">مراجعة كل الأسئلة (50)</h3><div class="q-review">' + reviewHtml + '</div>' +
+      '<div style="margin-top:14px"><a class="btn" href="#/matlab/exam/' + m.id + '">أعد الاختبار</a> <a class="btn ghost" href="#/matlab/module/' + m.id + '">صفحة الوحدة</a></div>';
+    document.querySelector('.exam-sec .q-banner').hidden = true;
     enhanceCodeBlocks();
     window.scrollTo(0, 0);
   }
