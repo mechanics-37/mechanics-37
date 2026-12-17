@@ -6,10 +6,10 @@ window.M37_SUBJECT_MATLAB = {
   title: "تطبيقات الحاسوب (ماتلاب)",
   enTitle: "Computer Applications — MATLAB",
   sections: [
-    { id: "dashboard",  title: "Dashboard",       type: "dashboard" },
-    { id: "modules",    title: "Course Modules",  type: "modules" },
-    { id: "quiz",       title: "Quiz Center",     type: "exam-center" },
-    { id: "cheatsheet", title: "Cheat Sheet",     type: "cheatsheet" },
+    { id: "dashboard",  title: "لوحة المقرر",       type: "dashboard" },
+    { id: "modules",    title: "الوحدات",  type: "modules" },
+    { id: "quiz",       title: "مركز الاختبارات",     type: "exam-center" },
+    { id: "cheatsheet", title: "ملخص الأوامر",     type: "cheatsheet" },
     { id: "trainer",    title: "مدرب الأوامر",   type: "custom" }
   ],
   /* overall % of this subject's available content finished (lesson read + practice sets + exam),
@@ -19,39 +19,39 @@ window.M37_SUBJECT_MATLAB = {
   }
 };
 var MODULES = [
- {id:1, title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
+ {id:1, navLabel:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"council-r3-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
   desc:"MATLAB environment, vectors, matrices, and the core difference between algebraic multiplication (*) and element-wise operations (.* ./ .^).",
   ar:"بيئة ماتلاب، المتجهات والمصفوفات، والفرق الجوهري بين الضرب الجبري (*) والضرب العنصري (.* ./ .^).",
   lesson:[], questions:[]},
- {id:2, title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
+ {id:2, navLabel:"الوحدة 2: الدوال الجاهزة وكثيرات الحدود", examRevision:"council-r3-20261217", title:"Built-in Functions & Polynomial Mechanics", lecture:"Lecture 2",
   desc:"Display formats (format), complex numbers, rounding functions (fix, floor), and polynomials (polyval, roots, conv, deconv).",
   ar:"صيغ العرض (format)، الأعداد المركبة، دوال التقريب (fix, floor)، وكثيرات الحدود (polyval, roots, conv, deconv).",
   lesson:[], questions:[]},
- {id:3, title:"Advanced Matrices, Linear Systems & 2D Plotting", lecture:"Lecture 3",
+ {id:3, examTopicQuota:{topic:"specialized-plots", min:10, max:12}, navLabel:"الوحدة 3: المصفوفات والأنظمة الخطية والرسم ثنائي الأبعاد", examRevision:"council-r2-20261217", title:"Advanced Matrices, Linear Systems & 2D Plotting", lecture:"Lecture 3",
   desc:"Matrix functions (tril, triu, flipud, fliplr, inv, find), solving linear systems (A\\B), and 2D plotting (plot, axis, labels, plotting functions).",
   ar:"دوال المصفوفات (tril, triu, flipud, fliplr, inv, find)، حل أنظمة المعادلات الخطية (A\\B)، والرسم ثنائي الأبعاد (plot, axis, ودوال الرسم المتخصصة).",
   lesson:[], questions:[]},
- {id:4, title:"MATLAB Programming: M-Files & Custom Functions", lecture:"Lecture 4",
+ {id:4, navLabel:"الوحدة 4: البرمجة بملفات M والدوال", examRevision:"council-r2-20261217", title:"MATLAB Programming: M-Files & Custom Functions", lecture:"Lecture 4",
   desc:"Creating and running M-files, comments, input and disp, user-defined functions with multiple inputs and outputs, and local variable scope.",
   ar:"إنشاء وتشغيل ملفات M، التعليقات، input و disp، الدوال المعرّفة بواسطة المستخدم بمداخل ومخارج متعددة، ونطاق المتغيرات المحلية.",
   lesson:[], questions:[]},
- {id:5, title:"Program Control Flow & Algorithm Flowcharts", lecture:"Lecture 5",
+ {id:5, navLabel:"الوحدة 5: التحكم في سير البرنامج والمخططات الانسيابية", title:"Program Control Flow & Algorithm Flowcharts", lecture:"Lecture 5",
   desc:"Conditional statements (if-else), loops (for, while), and flowchart design and analysis.",
   ar:"الجمل الشرطية (if-else)، حلقات التكرار (for, while)، وتصميم وتحليل المخططات الانسيابية (Flowcharts).",
   lesson:[], questions:[]},
- {id:6, title:"Symbolic Mathematics Toolbox & Algebraic Calculus", lecture:"Lecture 6",
+ {id:6, navLabel:"الوحدة 6: الرياضيات الرمزية والتفاضل والتكامل", title:"Symbolic Mathematics Toolbox & Algebraic Calculus", lecture:"Lecture 6",
   desc:"Symbolic variables (syms), expansion and factoring (expand, factor, simplify), symbolic calculus (diff, int), and solving equations (solve).",
   ar:"المتغيرات الرمزية (syms)، التبسيط والتفكيك (expand, factor, simplify)، التفاضل والتكامل الرمزي (diff, int)، وحل المعادلات رمزياً (solve).",
   lesson:[], questions:[]},
- {id:7, title:"Simulink & Dynamic Systems Modeling", lecture:"Lecture 7 + practical files",
+ {id:7, navLabel:"الوحدة 7: Simulink ونمذجة الأنظمة الديناميكية", title:"Simulink & Dynamic Systems Modeling", lecture:"Lecture 7 + practical files",
   desc:"The Simulink environment, system blocks (Integrators, Gains, Scopes), and modeling differential equations of physical systems.",
   ar:"بيئة Simulink، لبنات النظام (Integrators, Gains, Scopes)، ونمذجة المعادلات التفاضلية للأنظمة الفيزيائية.",
   lesson:[], questions:[]}
 ];
 
 var CHEATSHEET = [
- {m:1, cmd:"*",        ex:"A * B",        ar:"الضرب الجبري للمصفوفات (أبعاد داخلية متوافقة)"},
- {m:1, cmd:".* ./ .^", ex:"A .* B",       ar:"عمليات عنصرية: كل عنصر مع العنصر المقابلو، والأبعاد لازم تتطابق"},
+ {m:1, cmd:"*",        ex:"A * B",        ar:"الضرب الجبري: عدد أعمدة الأولى يساوي عدد صفوف التانية؛ ولو طرف قيمة قياسية بتضرب كل عنصر"},
+ {m:1, cmd:".* ./ .^", ex:"A .* B",       ar:"عمليات عنصرية: الأبعاد لازم تكون متوافقة، يعني في كل بُعد المقاسان متساويين أو واحد منهم 1"},
  {m:1, cmd:"zeros / ones", ex:"zeros(2,3)",  ar:"توليد مصفوفة أصفار أو آحاد بالأبعاد المطلوبة"},
  {m:1, cmd:"rand",     ex:"rand(2,3)",     ar:"توليد مصفوفة أرقام عشوائية بين 0 و 1"},
  {m:1, cmd:"linspace", ex:"linspace(0,1,5)",ar:"متجه من نقاط متساوية المسافات بين قيمتين بعدد محدد"},
@@ -94,7 +94,7 @@ var CHEATSHEET = [
  {m:2, cmd:"roots",    ex:"roots([1 -3 2])",ar:"إيجاد جذور كثير الحدود من معاملاتو"},
  {m:2, cmd:"conv",     ex:"conv(p,q)",     ar:"ضرب كثيرتي حدود (التلافف بين المعاملات)"},
  {m:2, cmd:"deconv",   ex:"deconv(p,q)",   ar:"قسمة كثيرتي حدود، وترجع ناتج القسمة والباقي"},
- {m:4, cmd:"function", ex:"function y=f(x)",ar:"تعريف دالة في ملف M مستقل بمدخلات ومخرجات"},
+ {m:4, cmd:"function", ex:"function y=f(x)",ar:"تعريف دالة بمدخلات ومخرجات؛ الدالة الرئيسية لها ملف باسمها، والمحلية ممكن تشارك الملف"},
  {m:4, cmd:"%",        ex:"% comment",     ar:"تعليق توثيقي داخل الكود"},
  {m:5, cmd:"if-else",  ex:"if x>0 ... end",ar:"جملة شرطية: تنفيذ حسب تحقق الشرط"},
  {m:5, cmd:"for",      ex:"for i=1:10 ... end",ar:"حلقة تكرار بعدد معلوم من المرات"},
@@ -135,8 +135,8 @@ var CHEATSHEET = [
  {m:4, cmd:"edit", ex:"edit cone", ar:"بيفتح المحرر لإنشاء أو تعديل ملف M"},
  {m:4, cmd:"F5 / Run", ex:"F5", ar:"تشغيل ملف M من المحرر (أو كتابة اسم الملف في نافذة الأوامر)"},
  {m:4, cmd:"type", ex:"type cone", ar:"بيطبع محتوى ملف M في نافذة الأوامر للقراءة بس، بيحميك من التعديل بالغلط"},
- {m:4, cmd:"tic / toc", ex:"tic, toc", ar:"مؤقت: tic بتبدأ وtoc بترجع الزمن المنقضي"},
- {m:4, cmd:"[a,b] = f(...)", ex:"[a,f] = calc(x)", ar:"استقبال مخارج متعددة من دالة: متغيرات بعدد المخارج وبنفس الترتيب"},
+ {m:4, cmd:"tic / toc", ex:"tic, toc", ar:"مؤقت: tic بتبدأ وtoc بترجع الزمن المنقضي؛ ممكن تحفظ بداية المؤقت بـ timerVal = tic"},
+ {m:4, cmd:"[a,b] = f(...)", ex:"[a,f] = calc(x)", ar:"استقبال مخارج الدالة بالترتيب: اطلب القدر المحتاجو، واستخدم ~ عشان تتجاهل مخرج في النص"},
  {m:4, cmd:"global", ex:"global h", ar:"متغير عام بتشوفو الدوال ومساحة العمل مع بعض (استخدمو بحذر)"},
 
 ];
@@ -148,6 +148,7 @@ var CHEATSHEET = [
 /* cheat sheet rows stay grouped by module no matter the order rows are added */
 var CS_SORTED = CHEATSHEET.slice().sort(function(a, b){ return a.m - b.m; });
 var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
+var MATLAB_CATS_AR = {tf:"صح أو خطأ", syntax:"الصياغة والمعاملات", output:"توقع ناتج الكود", debug:"تصحيح الأخطاء", concept:"المفاهيم والنمذجة"};
 var EXAM_MINUTES = 60;
 /* the subject owns its modules: the shell (js/app.js) reads them from here, never from the global */
 window.M37_SUBJECT_MATLAB.modules = MODULES;
