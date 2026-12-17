@@ -1,0 +1,60 @@
+body.hx-page .hx-jumps a.hx-assessment-primary,body.hx-page .hx-soft.hx-assessment-primary{border-color:var(--gold);background:var(--gold-tint);color:var(--ink);font-weight:800}
+body.hx-page .hx-jumps a.hx-assessment-primary:hover,body.hx-page .hx-soft.hx-assessment-primary:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.hx-assessment-meta{border-inline-start:1px solid var(--line);padding-inline-start:6px;margin-inline-start:6px;white-space:nowrap;font-size:.78em;color:var(--ink-2)}
+.hx-index .hx-assessment-card{margin-block:7px 11px;align-items:center;padding-inline:1px}
+.hx-assessment-card a{justify-content:center;min-width:fit-content}
+.hx-assessment-reading{margin-block:28px 12px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.hx-assessment-reading h2{font-size:1.05rem;margin:0 0 8px}
+.hx-assessment-reading+.hx-endnav{margin-block-start:10px}
+.hx-exam-page #exam-main{max-width:810px}.hx-exam-hero #exam-title{margin:5px 0 12px;line-height:1.25}.hx-exam-intro h2,.hx-exam-results h2{margin-block:4px 8px;font-size:1.22rem}.hx-exam-intro p{line-height:1.55}
+.hx-exam-page .hx-exam-status{position:sticky;top:58px;z-index:3;display:flex;gap:8px;justify-content:space-between;align-items:center;margin-block:12px 10px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-variant-numeric:tabular-nums}
+.hx-exam-status div:first-child span{display:block}.hx-exam-status #exam-position{font-weight:800}.hx-exam-status #exam-answered{font-size:.82rem;color:var(--ink-2)}
+.hx-exam-clock{text-align:end;white-space:nowrap}.hx-exam-clock span{display:block;font-size:.76rem;color:var(--ink-2)}.hx-exam-clock strong{font-size:1.18rem;letter-spacing:.025em}.hx-exam-clock[data-low=true] strong{color:#ac3329}
+#exam-question{margin:0;padding-block:13px}#exam-question .hx-exam-stem,.hx-exam-review .hx-exam-stem{margin-block:0 11px;font-weight:720;font-size:1rem;line-height:1.55;overflow-wrap:anywhere;scroll-margin-block-start:142px}
+.hx-exam-answers{margin:0;padding:0;border:0;min-inline-size:0}.hx-exam-answers label{display:grid;grid-template-columns:18px 1.25rem minmax(0,1fr);align-items:start;gap:5px;line-height:1.4;padding:9px 7px}.hx-exam-answers label input{margin:3px 0;accent-color:var(--gold)}
+.hx-exam-answers label:has(:checked){background:var(--gold-tint);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.hx-exam-answers label span:last-child{overflow-wrap:anywhere}.hx-exam-letter{font-weight:800}
+.hx-exam-controls{margin-block:10px 14px}.hx-exam-controls #exam-submit{margin-inline-start:auto}.hx-exam-page button:disabled{opacity:.5;cursor:default}
+.hx-exam-palette h2{font-size:1rem;margin:0}.hx-exam-palette p{margin:3px 0 6px}.hx-exam-palette #exam-numbers{display:flex;gap:6px;flex-wrap:wrap}.hx-exam-palette button{justify-content:center;min-width:44px;padding-inline:5px}.hx-exam-palette button[aria-current=step]{background:var(--gold-tint);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.hx-exam-palette button[data-answered=true]:not([aria-current]){border-color:var(--gold);color:var(--ink)}
+.hx-exam-page .hx-exam-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hx-exam-page .hx-exam-givens{margin:9px 0 13px;padding:8px 10px;border-inline-start:3px solid var(--gold);border-radius:5px;background:var(--surface-2);font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}.hx-exam-givens p{margin:5px 0 0}.hx-exam-figure{margin:8px 0 13px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white}.hx-exam-figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}.hx-exam-figure figcaption{padding:6px 9px;background:var(--surface-2);color:var(--ink-2);font-size:.84rem}.hx-exam-table{border-collapse:collapse;width:100%;margin:8px 0 12px}.hx-exam-table caption{font-size:.87rem;font-weight:800;text-align:start}.hx-exam-table th,.hx-exam-table td{padding:6px 8px;border:1px solid var(--line);text-align:start;overflow-wrap:anywhere}
+.hx-exam-page #exam-confirm{max-width:min(480px,calc(100% - 24px));color:var(--ink);background:var(--surface);border:1px solid var(--gold);border-radius:8px;padding:14px}.hx-exam-page #exam-confirm::backdrop{background:rgba(22,20,17,.65)}.hx-exam-page #exam-confirm h2{font-size:1.2rem;margin:0}
+.hx-exam-score{font-weight:850;font-size:1.9rem;margin:4px 0;font-variant-numeric:tabular-nums}.hx-exam-review{margin-block-start:12px}.hx-exam-review .hx-block>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;list-style:none}.hx-exam-review .hx-block>summary::-webkit-details-marker{display:none}.hx-exam-review .hx-block>summary::before{content:"▸"}.hx-exam-review .hx-block[open]>summary::before{content:"▾"}.hx-exam-review .hx-block>summary span:first-child{flex:1}.hx-exam-review .hx-block>div{border-top:1px solid var(--line);padding-top:10px}.hx-exam-review ol{padding-inline-start:1.7rem;margin-block:7px 11px}.hx-exam-review li{padding:.16rem;overflow-wrap:anywhere}.hx-exam-review .hx-good,.hx-exam-review .hx-bad{font-weight:750}.hx-exam-review .hx-qsolution{padding:9px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;margin:9px 0;overflow-wrap:anywhere}.hx-exam-review .hx-qsolution h4{margin:0 0 7px}.hx-exam-review .hx-book-eq{display:block;overflow-x:auto;text-align:center}
+@media(max-width:370px){.hx-exam-page .hx-exam-status{padding-inline:7px}.hx-exam-controls #exam-submit{margin-inline-start:0}.hx-assessment-reading{padding-inline:9px}.hx-assessment-card a{padding-inline:7px}}
+@media(prefers-color-scheme:dark){.hx-exam-clock[data-low=true] strong{color:#ffada4}}
+/* A reading link and its adjacent practice links share one module card. */
+.hx-dash-list .hx-index>li:has(>.hx-assessment-card){display:flex;flex-direction:column;border:1px solid #ded2b5;border-radius:9px;background:#fff;box-shadow:0 4px 12px rgba(56,43,18,.06)}
+.hx-dash-list .hx-index>li:has(>.hx-assessment-card)>.hx-module-card{height:auto;flex:1 0 auto;border:0;box-shadow:none;background:transparent;border-radius:8px 8px 0 0}
+.hx-dash-list .hx-index>li:has(>.hx-assessment-card)>.hx-module-card:hover{background:#fffcf2}
+.hx-dash-list .hx-index>li>.hx-assessment-card{margin:0;padding:8px clamp(12px,4vw,22px) 11px;border-top:1px solid #ded2b5}
+.hx-exam-page[data-exam-state=exam-active] .hx-exam-hero{padding-block:12px 8px}.hx-exam-page[data-exam-state=exam-active] #exam-title{font-size:clamp(1.1rem,3vw,1.5rem);margin-block:4px 0}
+.hx-dash-list .hx-index .hx-assessment-card>a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px}.hx-dash-list .hx-index .hx-assessment-card>a span{display:inline}
+.hx-exam-page .hx-exam-symbol{white-space:nowrap;font-family:Cambria,"Times New Roman",serif}.hx-exam-page .hx-exam-symbol sub{line-height:0;font-size:.76em}
+.hx-exam-item-actions{margin-top:6px}.hx-exam-page .hx-soft[aria-pressed=true]{background:var(--gold-tint);border-color:var(--gold)}
+.hx-exam-finish{margin-top:19px;padding-top:14px;border-top:1px solid var(--line)}.hx-exam-page #exam-filters,.hx-exam-review-filters{margin-block:6px 8px}.hx-exam-review-choice{margin-block:.45rem;line-height:1.5}.hx-exam-worked-label{margin-block:.75rem .25rem;font-size:.95rem}.hx-exam-lines{white-space:pre-line}
+#exam-figure-dialog{width:min(790px,calc(100vw - 16px));max-width:none;max-height:92dvh;overflow:auto;padding:10px;color:var(--ink);background:var(--surface);border:1px solid var(--gold);border-radius:8px}#exam-figure-dialog::backdrop{background:rgba(22,20,17,.66)}.hx-exam-zoom-head{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-block-end:5px}.hx-exam-zoom-head h2{font-size:1.05rem;margin:0}.hx-exam-zoom-scroll{overflow:auto;overscroll-behavior:contain;background:white;border:1px solid var(--line);margin-block-start:8px;max-height:66dvh;border-radius:5px}.hx-exam-zoom-scroll img{display:block;width:100%;height:auto;max-width:none}.hx-exam-zoom-scroll img[data-zoom=large]{width:200%}.hx-exam-figure figcaption button{margin-top:5px}
+.hx-exam-formula{max-inline-size:100%;overflow-wrap:anywhere;text-align:start;font-family:Cambria,"Times New Roman",serif}.hx-exam-review article[id]{margin-block:12px}
+
+/* Shared Heat II design polish. Use the batch theme for card chrome, not for chart paper. */
+.hx-dashboard .hx-header .wrap{min-height:58px;gap:8px;justify-content:space-between;flex-wrap:nowrap;padding-block:5px}
+.hx-dashboard .hx-header .brand{min-width:0}
+.hx-dashboard .hx-header-link{flex:none}
+.hx-dashboard .hx-dash-list .hx-index .hx-module-card{color:var(--ink);background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.hx-dashboard .hx-dash-list .hx-index .hx-module-card:is(:hover,:focus-visible){background:var(--surface-2);border-color:var(--gold)}
+.hx-dashboard .hx-dash-list .hx-index .hx-module-card .hx-module-sub{color:var(--ink-2)}
+.hx-dashboard .hx-module-entry{color:var(--ink);background:var(--surface-2);border-color:var(--line)}
+.hx-dashboard .hx-module-entry [aria-hidden=true]{color:var(--gold)}
+.hx-dashboard .hx-dash-list .hx-index>li:has(>.hx-assessment-card){background:var(--surface);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.hx-dashboard .hx-dash-list .hx-index>li:has(>.hx-assessment-card)>.hx-module-card{background:transparent;box-shadow:none}
+.hx-dashboard .hx-dash-list .hx-index>li:has(>.hx-assessment-card)>.hx-module-card:is(:hover,:focus-visible){background:var(--surface-2)}
+.hx-dashboard .hx-dash-list .hx-index>li>.hx-assessment-card{border-top-color:var(--line)}
+.hx-dashboard .boil-thumb{background:#fff;border-radius:5px}
+.hx-page .hx-reading .hx-addition{color:var(--ink);background:var(--surface-2);border-color:var(--line);border-inline-start-color:var(--gold)}
+.hx-page .hx-reading .hx-addition .hx-add-label{color:var(--gold)}
+.hx-page .hx-reading .hx-addition .hx-new-diagram{color:#211e18}
+.hx-exam-page .hx-exam-hero h1{text-align:start}
+.hx-exam-review>article[id]{scroll-margin-block-start:16px}
+
+.hx-lecture-practice{margin:14px 0 10px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:9px}
+.hx-lecture-practice h2{font-size:1.04rem;margin:0 0 4px}
+.hx-lecture-practice p{font-size:.86rem;margin:0;color:var(--ink-2)}
+.hx-lecture-practice .hx-jumps{margin-block:8px 0}
