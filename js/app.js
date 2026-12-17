@@ -64,7 +64,7 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var heat=subj.id==='heat-mass-transfer';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
@@ -78,10 +78,10 @@ function subjectHeaderHtml(subj){
     var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
     return '<a href="' + href + '">' + esc(sec.title) + '</a>';
   }).join('');
-  var nav='<nav class="topnav" aria-label="Subject navigation">'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
+  var nav='<nav class="topnav"'+(isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"')+'>'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
   return '<div class="wrap topbar-in">' +
-    brandHtml(esc(subj.title),heat) +
-    (heat ? headerPanel(nav) : nav) +
+    brandHtml(esc(subj.title),heat || isMatlab) +
+    ((heat || isMatlab) ? headerPanel(nav) : nav) +
   '</div>';
 }
 
@@ -152,6 +152,8 @@ var HOME_TITLE = 'صفحة ميكانيكا ٣٧ | SUST Mechanics — Batch 37';
 function setChrome(mode, subj){
   head.className = 'topbar ' + mode + (subj?.id==='heat-mass-transfer' ? ' hmt2-chrome' : '');
   app.className = 'wrap ' + mode;
+  if (subj) {head.dataset.subject = subj.id; app.dataset.subject = subj.id;}
+  else {delete head.dataset.subject; delete app.dataset.subject;}
   head.innerHTML = (mode === 'm37home') ? homeHeaderHtml() : subjectHeaderHtml(subj);
   hydrateEmblems(head);
   syncThemeBtn();
@@ -188,25 +190,25 @@ function routeSubject(subj, parts){
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
-  if (sec === 'dashboard'){ go(dashboardView(), 'Dashboard'); afterRender(); return; }
+  if (sec === 'dashboard'){ go(dashboardView(), 'لوحة المقرر'); afterRender(); return; }
   if (sec === 'module' && parts[1]){
     var m = modById(parseInt(parts[1], 10));
-    if (m){ go(moduleView(m), 'Module ' + m.id + ': ' + m.title); afterRender(); bindMarkRead(m); bindFlashcards(); return; }
+    if (m){ go(moduleView(m), m.navLabel || m.title); afterRender(); bindMarkRead(m); bindFlashcards(); return; }
   }
-  if (sec === 'quiz'){ go(quizCenterView(), 'Quiz Center'); afterRender(); return; }
+  if (sec === 'quiz'){ go(quizCenterView(), 'مركز الاختبارات'); afterRender(); return; }
   if (sec === 'practice' && parts[1]){
     var m2 = modById(parseInt(parts[1], 10));
     if (m2){
-      if (parts[2] != null){ go(runPractice(m2, parseInt(parts[2], 10)), 'Practice Set ' + (parseInt(parts[2], 10)+1) + ' — Module ' + m2.id); afterRender(); practiceEngine(m2, parseInt(parts[2], 10)); }
-      else { go(practiceHomeView(m2), 'Practice Sets — Module ' + m2.id); afterRender(); }
+      if (parts[2] != null){ go(runPractice(m2, parseInt(parts[2], 10)), 'التدريب ' + (parseInt(parts[2], 10)+1) + ' · الوحدة ' + m2.id); afterRender(); practiceEngine(m2, parseInt(parts[2], 10)); }
+      else { go(practiceHomeView(m2), 'تدريبات الوحدة ' + m2.id); afterRender(); }
       return;
     }
   }
   if (sec === 'exam' && parts[1]){
     var m3 = modById(parseInt(parts[1], 10));
-    if (m3){ go(examView(m3), 'Full Quiz — Module ' + m3.id); afterRender(); examEngine(m3); return; }
+    if (m3){ go(examView(m3), 'اختبار الوحدة ' + m3.id); afterRender(); examEngine(m3); return; }
   }
-  if (sec === 'cheatsheet'){ go(cheatsheetView(), 'Command Cheat Sheet'); afterRender(); bindCheatsheet(); return; }
+  if (sec === 'cheatsheet'){ go(cheatsheetView(), 'ملخص الأوامر'); afterRender(); bindCheatsheet(); return; }
   var secDef = subj.sections.find(function(s){ return s.id === sec; });
   if (secDef && secDef.type === 'custom'){ go(customToolView(subj, secDef), secDef.title); afterRender(); mountCustomTool(subj, secDef); return; }
   location.replace('#/' + subj.id);
