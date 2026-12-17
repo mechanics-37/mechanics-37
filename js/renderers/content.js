@@ -1,23 +1,27 @@
 /* Content renderer: subject dashboard, module pages, mark-as-read. */
+function matlabLectureTitle(m){
+  return '<span class="matlab-title-en" dir="ltr" lang="en">' + esc(m.navLabel) + '</span>' +
+    (m.navLabelAr ? '<span class="matlab-title-ar" dir="rtl" lang="ar">' + esc(m.navLabelAr) + '</span>' : '');
+}
 function dashboardView(){
   var p = prog(), ov = overallPct(p);
   var rows = MODULES.map(function(m){
     if (!moduleHasContent(m)){
-      return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">' + esc(m.navLabel) + '</span>' +
+      return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">' + matlabLectureTitle(m) + '</span>' +
         '<span class="soon-note" dir="rtl" lang="ar">لسه ما اترفع ليها محتوى</span></div>';
     }
     var pct = modulePct(m, p);
-    return '<div class="progress-row"><span class="lbl">' + esc(m.navLabel) + '</span>' +
+    return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span>' +
       '<span class="p-bar"><div style="width:' + pct + '%"></div></span><span class="pct">' + pct + '%</span></div>';
   }).join('');
   var cards = MODULES.map(function(m){
     var ready = lessonReady(m), qs = qCount(m);
     if (!ready && !qs){
-      return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 dir="rtl">' + esc(m.navLabel) + '</h3>' +
+      return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
         '<span class="badge wait">⏳ قريباً</span>' +
         '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
     }
-    return '<a class="card" href="#/matlab/module/' + m.id + '"><h3 dir="rtl">' + esc(m.navLabel) + '</h3>' +
+    return '<a class="card" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
       '<span class="badge ' + (ready ? 'ready' : 'wait') + '">' + (ready ? 'الشرح جاهز' : 'الشرح قيد الإعداد') + '</span>' +
       '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + qs + ' سؤال</span>' +
       '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
@@ -52,8 +56,7 @@ function moduleView(m){
     lessonHtml = '<div class="q-banner">⏳ قريباً — the lecture content lands here as soon as it is sent.</div>';
   }
   return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
-    '<section dir="rtl" lang="ar"><h2>' + esc(m.navLabel) + '</h2>' +
-    '<p class="ar-sub" dir="ltr" lang="en" style="text-align:right">' + esc(m.title) + '</p>' +
+    '<section dir="rtl" lang="ar"><h2 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h2>' +
     ((readBadge || examBest) ? '<p>' + readBadge + examBest + '</p>' : '') + '<p>' + esc(m.ar) + '</p>' +
     '<div class="m5-module-actions" style="margin-top:14px">' +
     (lessonReady(m) ? '<button type="button" class="btn ghost" id="m5-open-lesson">اقرأ الشرح الكامل</button>' : '') +
