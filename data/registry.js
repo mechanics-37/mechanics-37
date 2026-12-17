@@ -1,8 +1,15 @@
 /* Mechanics 37 - central subject registry. Add a subject here (and its data file) to open a new course.
    Closed subjects render on the home grid with the "لسه ما اترفع ليها محتوى" note and are not enterable. */
 window.M37_REGISTRY = (function(){
+  function matlabDescription(){
+    var modules = window.M37_SUBJECT_MATLAB && window.M37_SUBJECT_MATLAB.modules;
+    var schedule = "محاضرة مباشرة كل جمعة";
+    if (!Array.isArray(modules) || typeof moduleHasContent !== "function") return schedule;
+    var digits = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+    return digits(modules.filter(moduleHasContent).length) + " وحدات جاهزة من " + digits(modules.length) + " · " + schedule;
+  }
   var subjects = [
-    {"id": "matlab", "track": "general", "title": "تطبيقات الحاسوب (ماتلاب)", "en": "COMPUTER APPLICATIONS — MATLAB", "dataName": "تطبيقات الحاسوب ماتلاب computer applications matlab", "open": true, "desc": "٤ وحدات جاهزة من ٧ · محاضرة مباشرة كل جمعة"},
+    {"id": "matlab", "track": "general", "title": "تطبيقات الحاسوب (ماتلاب)", "en": "COMPUTER APPLICATIONS — MATLAB", "dataName": "تطبيقات الحاسوب ماتلاب computer applications matlab", "open": true, get desc(){ return matlabDescription(); }},
     {"id": "engineering-economics", "track": "general", "title": "الاقتصاد الهندسي", "en": "ENGINEERING ECONOMICS", "dataName": "الاقتصاد الهندسي engineering economics", "icon": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-8M22 20H2\"/><path d=\"m5 7 4.5-3L13 7.5 18.5 3\"/></svg>", "open": false},
     {"id": "heat-mass-transfer", "track": "power", "title": "انتقال الحرارة والكتلة ٢", "en": "HEAT &amp; MASS TRANSFER", "dataName": "انتقال الحرارة والكتلة ٢ heat mass transfer", "icon": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3c1 3-2.5 4.6-2.5 7.2a4.8 4.8 0 0 0 9.6 0c0-1.7-.8-2.8-1.6-4.1-.9 1-1.6 1.7-1.6 3-.9-1.7-2.7-3.4-3.9-6.1z\"/><path d=\"M7 21h10\"/></svg>", "open": true, "desc": "محاضرتان جاهزتان · الشرح والأسئلة والاختبارات"},
     {"id": "engineering-design-2", "track": "general", "title": "التصميم الهندسي ٢", "en": "ENGINEERING DESIGN 2", "dataName": "التصميم الهندسي ٢ engineering design 2", "open": true, "desc": "٥ وحدات · الوحدة ٢ جاهزة"},
