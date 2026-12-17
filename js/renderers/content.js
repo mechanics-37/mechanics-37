@@ -36,7 +36,7 @@ function moduleView(m){
   var readBadge = p.read[m.id] ? '<span class="badge ready">Lesson read ✓</span>' : '';
   var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">Best quiz: ' + p.examBest[m.id] + '%</span>' : '';
   var attempt = p.examAttempt[m.id];
-  var resumeNote = (attempt && Date.now() < attempt.endsAt) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">▶ Resume your in-progress quiz</a></p>' : '';
+  var resumeNote = (attempt && Date.now() < attempt.endsAt && (!m.blueprint || attempt.revision === m.blueprint.revision)) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">▶ Resume your in-progress quiz</a></p>' : '';
   var lessonHtml;
   if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + wrapTables(m.lessonHtml) + '</div>'; }
   else if (lessonReady(m)){
@@ -56,12 +56,12 @@ function moduleView(m){
     '<p><span class="badge wait">' + esc(m.lecture) + '</span>' + readBadge + examBest + '</p>' +
     '<p>' + esc(m.desc) + '</p>' +
     '<div class="ar ar-box" id="ar-mod-' + m.id + '" dir="rtl" lang="ar">' + esc(m.ar) + '</div>' + arToggle('ar-mod-' + m.id) +
-    '<div style="margin-top:14px">' +
+    (m.blueprint ? '<div class="m5-module-actions" style="margin-top:14px"><button type="button" class="btn ghost" id="m5-open-lesson" lang="ar" dir="rtl">اقرأ الشرح الكامل</button>' : '<div style="margin-top:14px">') +
     (qCount(m) ? '<a class="btn" href="#/matlab/practice/' + m.id + '">Practice Sets (' + Math.ceil(qCount(m)/10) + ' × 10)</a>' +
                  '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">Full Module Quiz (50 questions)</a>'
                : '<span class="note">Quizzes unlock when the question bank is filled (50 questions per module).</span>') +
     '</div>' + resumeNote + '</section>' +
-    '<section><h2>Lesson</h2>' + lessonHtml +
+    (m.blueprint ? '<section id="m5-lesson" tabindex="-1"><h2>Lesson</h2>' : '<section><h2>Lesson</h2>') + lessonHtml +
     (lessonReady(m) ? markReadHtml(m) : '') + '</section>' + flashcardsHtml(m);
 }
 function markReadHtml(m){
@@ -70,6 +70,11 @@ function markReadHtml(m){
   return '<button class="btn ghost" id="mark-read" type="button" style="margin-top:10px">Mark lesson as read</button>';
 }
 function bindMarkRead(m){
+  var jump = document.getElementById('m5-open-lesson');
+  if (jump) jump.addEventListener('click', function(){
+    var lesson = document.getElementById('m5-lesson');
+    if (lesson) { lesson.scrollIntoView({block:'start'}); lesson.focus({preventScroll:true}); }
+  });
   var b = document.getElementById('mark-read');
   if (!b) return;
   b.addEventListener('click', function(){
