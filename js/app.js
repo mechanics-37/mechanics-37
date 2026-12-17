@@ -42,15 +42,18 @@ function hydrateEmblems(scope){
   });
 }
 
-var THEME_BTN = '<button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg></button>';
+var THEME_BTN = '<button class="theme-btn" id="theme-toggle" type="button" aria-label="تبديل الوضع الفاتح والداكن" aria-pressed="false"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg><span class="theme-mobile-label" aria-hidden="true" lang="ar">المظهر</span></button>';
 
-function brandHtml(sub){
+function brandHtml(sub, heat){
   return '<a class="brand" href="#/" aria-label="صفحة ميكانيكا ٣٧"><span class="brand-emblem"><img src="" data-emblem alt="شعار دفعة ميكانيكا ٣٧"></span>' +
     '<span><span class="brand-name">صفحة ميكانيكا ٣٧</span><br>' +
-    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span> · ' + sub + '</span></span></a>';
+    '<span class="brand-sub"><span class="latin">SUST <span class="sep">|</span> MECHANICS</span>' + (heat ? '<span class="brand-context"> · ' + sub + '</span>' : ' · ' + sub) + '</span></span></a>';
 }
 
-/* ---------- home header (brand + theme toggle only) ---------- */
+var MOBILE_MENU = '<button class="mobile-nav-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" lang="ar"><span aria-hidden="true">☰</span> القائمة</button>';
+function headerPanel(html){return MOBILE_MENU+'<div class="mobile-nav-panel" id="mobile-nav-panel">'+html+'</div>';}
+
+/* ---------- home header ---------- */
 function homeHeaderHtml(){
   return '<div class="wrap topbar-in">' +
     brandHtml('مواد السمستر في مكان واحد') +
@@ -61,11 +64,12 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
+  var heat=subj.id==='heat-mass-transfer';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
       var items = (subj.modules || []).map(function(m){
-        return '<a href="#/' + subj.id + '/module/' + m.id + '">Module ' + m.id + ': ' + esc(m.title) + '</a>';
+        return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + esc(m.navLabel || ('Module ' + m.id + ': ' + m.title)) + '</a>';
       }).join('');
       /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
       ddMenu = '<span class="dd-menu" id="dd-menu" role="menu">' + items + '</span>';
@@ -74,19 +78,18 @@ function subjectHeaderHtml(subj){
     var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
     return '<a href="' + href + '">' + esc(sec.title) + '</a>';
   }).join('');
+  var nav='<nav class="topnav" aria-label="Subject navigation">'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
   return '<div class="wrap topbar-in">' +
-    brandHtml(esc(subj.title)) +
-    '<nav class="topnav" aria-label="Subject navigation">' + tabs +
-      '<a href="#/">اللوحة الرئيسية</a>' +
-    '</nav>' +
-    ddMenu +
-    THEME_BTN +
+    brandHtml(esc(subj.title),heat) +
+    (heat ? headerPanel(nav) : nav) +
   '</div>';
 }
 
-function bindDropdown(){
+var chromeListeners;
+function bindLegacyDropdown(){
   var b = document.getElementById('dd-btn'), m = document.getElementById('dd-menu');
   if (!b) return;
+  var listeners={signal:chromeListeners.signal};
   b.addEventListener('click', function(e){
     e.stopPropagation();
     var open = m.classList.toggle('open');
@@ -99,11 +102,46 @@ function bindDropdown(){
       m.style.top = ''; m.style.insetInlineStart = '';
     }
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', function(){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); });
+  },listeners);
+  document.addEventListener('click', function(){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); },listeners);
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); }
-  });
+  },listeners);
+}
+
+function bindDropdown(){
+  if(chromeListeners) chromeListeners.abort();
+  chromeListeners=new AbortController();
+  var listeners={signal:chromeListeners.signal};
+  var toggle=head.querySelector('.mobile-nav-btn'), panel=head.querySelector('.mobile-nav-panel');
+  if (!toggle) return bindLegacyDropdown();
+  var b=head.querySelector('#dd-btn'), m=head.querySelector('#dd-menu');
+  function closeModules(){if(b){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  function closePanel(){toggle.setAttribute('aria-expanded','false');closeModules();}
+  toggle.addEventListener('click',function(){
+    if(toggle.getAttribute('aria-expanded')==='true') closePanel();
+    else toggle.setAttribute('aria-expanded','true');
+  },listeners);
+  if(b) b.addEventListener('click', function(){
+    var open=m.classList.toggle('open');
+    if(open && window.matchMedia('(min-width:1021px)').matches){
+      var hr=head.getBoundingClientRect(), br=b.getBoundingClientRect();
+      m.style.top=(br.bottom-hr.top)+'px';
+      m.style.insetInlineStart=(getComputedStyle(m).direction==='rtl' ? hr.right-br.right : br.left-hr.left)+'px';
+    }else{
+      m.style.top='';m.style.insetInlineStart='';
+    }
+    b.setAttribute('aria-expanded',String(open));
+  },listeners);
+  document.addEventListener('click',function(e){
+    if(!head.contains(e.target) || panel.contains(e.target) && e.target.closest('a')) closePanel();
+    else if(b && !b.contains(e.target) && !m.contains(e.target)) closeModules();
+  },listeners);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    if(b && m.classList.contains('open')){closeModules();b.focus();}
+    else if(toggle.getAttribute('aria-expanded')==='true'){closePanel();toggle.focus();}
+  },listeners);
 }
 
 /* ---------- shared chrome helpers ---------- */
@@ -112,7 +150,7 @@ var app = document.getElementById('app');
 var HOME_TITLE = 'صفحة ميكانيكا ٣٧ | SUST Mechanics — Batch 37';
 
 function setChrome(mode, subj){
-  head.className = 'topbar ' + mode;
+  head.className = 'topbar ' + mode + (subj?.id==='heat-mass-transfer' ? ' hmt2-chrome' : '');
   app.className = 'wrap ' + mode;
   head.innerHTML = (mode === 'm37home') ? homeHeaderHtml() : subjectHeaderHtml(subj);
   hydrateEmblems(head);
