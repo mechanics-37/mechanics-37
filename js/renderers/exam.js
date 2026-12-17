@@ -150,7 +150,7 @@ function examView(m){
   }
   return '<nav class="back"><a href="#/matlab/module/' + m.id + '">← Module ' + m.id + '</a></nav>' +
     '<section class="exam-sec' + (m.setTitles ? ' m5-practice' : '') + '"><h2>Full Module Quiz — Module ' + m.id + '</h2>' +
-    '<div class="q-banner">' + (m.blueprint ? '50 questions, 60 minutes. Each attempt draws five questions per topic, with a mix of code, decisions and flowcharts.' : '50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt.') + ' Your answers and the timer are saved as you go. No feedback until the report.</div>' +
+    '<div class="q-banner">' + (m.blueprint ? esc(m.blueprint.summary || '50 questions, 60 minutes. Each attempt draws five questions per topic, with a mix of code, decisions and flowcharts.') : '50 questions drawn at random from the full bank of ' + qCount(m) + ', ' + EXAM_MINUTES + ' minutes, shuffled every attempt.') + ' Your answers and the timer are saved as you go. No feedback until the report.</div>' +
     '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div>' +
     '<div id="exam-body"></div>' +
     '<div class="exam-bar"><span class="timer" id="timer"></span>' +
@@ -220,7 +220,7 @@ function blueprintOrder(bank, bp){
 }
 
 function newAttempt(m){
-  var order = m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
+  var order = m.blueprint?.forms?.length ? shuffle(shuffle(m.blueprint.forms)[0]) : m.blueprint ? blueprintOrder(m.questions,m.blueprint) : shuffle(m.questions.map(function(_, i){ return i; })).slice(0, 50);
   if (!order) return null;
   var optOrder = {};
   order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
@@ -356,7 +356,9 @@ function examEngine(m){
       var q = qs[qi];
       var yours = attempt.answers[pos];
       var ok = yours === q.answer;
-      var opts = q.options.map(function(o, j){
+      var reviewOrder = m.blueprint?.forms ? attempt.optOrder[qi] : q.options.map(function(_,j){return j;});
+      var opts = reviewOrder.map(function(j){
+        var o=q.options[j];
         var mark = '';
         if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ correct</strong>';
         else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ your answer</strong>';
