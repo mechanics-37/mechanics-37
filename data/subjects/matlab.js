@@ -141,7 +141,7 @@ var CHEATSHEET = [
 
 ];
 
-['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4', 'HUB_MODULE_5'].forEach(function(name, i){
+['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4', 'HUB_MODULE_5', 'HUB_MODULE_6'].forEach(function(name, i){
   var d = window[name];
   if (d){ MODULES[i].lessonHtml = d.lessonHtml; MODULES[i].questions = d.questions || []; MODULES[i].flashcards = d.flashcards || []; if (d.setTitles) MODULES[i].setTitles = d.setTitles; if (d.blueprint) MODULES[i].blueprint = d.blueprint; }
 });
