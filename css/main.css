@@ -713,3 +713,20 @@ html,body{overflow-x:hidden}
 @media(max-width:400px){
   [data-subject="matlab"] :is(#q-body,#exam-body) .code{padding-inline:10px}
 }
+
+/* MATLAB construction practice, block recall and grouped mock. */
+[data-subject="matlab"] .matlab-quiz-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+[data-subject="matlab"] .matlab-mock-part{padding:.5rem .65rem;margin:1rem 0 .45rem;background:var(--surface-2);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:6px}
+[data-subject="matlab"] .matlab-block-icon{display:block;width:min(176px,100%);height:auto;margin:8px 0;border-radius:6px;background:#fcf7e9;color:#26241f;font-family:system-ui,sans-serif}
+[data-subject="matlab"] .matlab-type-label{display:block;text-align:left;font-size:.95rem}
+[data-subject="matlab"] .matlab-type-input{display:block;box-sizing:border-box;width:100%;max-width:340px;padding:10px;min-height:44px;margin:3px 0 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:var(--surface-2);font:inherit;font-size:16px}
+[data-subject="matlab"] .matlab-type-input:focus{outline:2px solid var(--gold);outline-offset:2px}
+[data-subject="matlab"] .matlab-type-result{margin:.55rem 0 0;font-weight:700}
+[data-subject="matlab"] .matlab-construct{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px}
+[data-subject="matlab"] .matlab-construct :is(summary,.code){margin:8px 0}
+[data-subject="matlab"] .matlab-construct summary{cursor:pointer;color:var(--ink);font-weight:700}
+[data-subject="matlab"] .matlab-construct p[lang="en"]{text-align:left}
+[data-subject="matlab"] .exam-q legend{float:none;width:auto;max-width:100%}
+[data-subject="matlab"] .exam-q .code{clear:both}
+[data-subject="matlab"] .matlab-flow text{direction:ltr;unicode-bidi:isolate}
+[data-subject="matlab"] .matlab-flow{direction:ltr;display:block;max-width:360px;width:100%;height:auto;margin:12px auto;border-radius:8px;background:#fcf7e9;font-family:system-ui,sans-serif}
