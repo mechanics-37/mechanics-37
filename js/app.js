@@ -69,6 +69,7 @@ function subjectHeaderHtml(subj){
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
       var items = (subj.modules || []).map(function(m){
+        if (isMatlab) return '<a href="#/' + subj.id + '/module/' + m.id + '">' + ( typeof matlabLectureTitle === 'function' ? matlabLectureTitle(m) : esc(m.navLabel || m.title)) + '</a>';
         return '<a href="#/' + subj.id + '/module/' + m.id + '"' + (m.navLabel ? ' dir="rtl" lang="ar"' : '') + '>' + esc(m.navLabel || ('Module ' + m.id + ': ' + m.title)) + '</a>';
       }).join('');
       /* menu lives outside the scrolling nav strip: overflow-x on the strip would clip it on mobile */
@@ -203,6 +204,13 @@ function routeSubject(subj, parts){
       else { go(practiceHomeView(m2), 'تدريبات الوحدة ' + m2.id); afterRender(); }
       return;
     }
+  }
+  if (sec === 'block-names'){ go(matlabBlockPracticeView(), 'كتابة أسماء البلوكات'); afterRender(); matlabBlockPracticeEngine(); return; }
+  if (sec === 'mock'){
+    var mock = matlabMock();
+    if (mock) { go(examView(mock), 'اختبار شامل'); afterRender(); examEngine(mock); }
+    else { go(quizCenterView(), 'مركز الاختبارات'); afterRender(); }
+    return;
   }
   if (sec === 'exam' && parts[1]){
     var m3 = modById(parseInt(parts[1], 10));
