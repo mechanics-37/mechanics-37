@@ -1,6 +1,6 @@
 /* Module 4 content - authored from Mohamed's Lecture 4 slides (M-files, scripts, user-defined functions). Slide-by-slide lesson, 100 questions covering every slide, 12 flashcards (Dec 1, 2026) */
 var HUB_MODULE_4 = {
-  lessonHtml: "<h3>1. مقدمة وأهداف المحاضرة (Overview &amp; Learning Objectives)</h3>\n<p>لحدي هسه كنا بنكتب الأوامر سطر سطر في نافذة الأوامر. المحاضرة دي بتنقلنا لخطوة أهم: <strong>نحفظ البرنامج في ملف</strong> ونرجع نشغّلو متى ما عايزين، وبعدين <strong>نكتب دوال خاصة بينا (User-Defined Functions)</strong> زي دوال ماتلاب الجاهزة.</p>\n<p>بنهاية المحاضرة ح تكون قادر على:</p>\n<ul><li>إنشاء ملف M من المحرر (Editor) وحفظو وتشغيلو.</li>\n<li>كتابة تعليقات بعلامة <code>%</code> وعمل ترويسة (header) للبرنامج.</li>\n<li>تصحيح خطأ في برنامج وإعادة تشغيلو، وأخذ مدخلات من المستخدم بـ <code>input</code>.</li>\n<li>كتابة دالة بالصيغة <code>function y = my_function(x)</code> وحفظها باسمها واستدعائها.</li>\n<li>كتابة دوال بمداخل ومخارج متعددة، وبدون مداخل، وبدون مخارج.</li>\n<li>فهم المتغيرات المحلية (local variables) داخل الدوال، واستخدام <code>type</code>.</li></ul>\n<h3>2. المحرر وملفات M (Editor &amp; M-Files)</h3>\n<p>ملف M (M-file) في ماتلاب زي ملف txt في المفكرة (Notepad). بتنشئو في <strong>محرر ماتلاب النصي (MATLAB text editor)</strong>.</p>\n<p>تقدر تحفظ برامجك (قائمة الأوامر القابلة للتنفيذ) كملفات M. وده بدّيك حاجتين:</p>\n<ul><li>ترجع تفتح البرنامج وتعدّلو.</li>\n<li>بتفيدك في <strong>التنقيح (debugging)</strong>: تصحح الأخطاء وإنت بتطوّر برنامجك.</li></ul>\n<h3>3. التعليقات في البرامج (Comments)</h3>\n<p>كل ما تكتب برنامج عشان تحفظو، من المفيد توثّقو بتعليقات (تشرح فيها الكود). عشان تكتب تعليق في سطر، في المحرر أو في نافذة الأوامر، استخدم <strong>عامل التعليق <code>%</code></strong> وبعدو اكتب تعليقك.</p>\n<ul><li>ماتلاب <strong>ما بشغّل</strong> الأسطر اللي بتبدأ بـ <code>%</code>، وفي المحرر التعليقات بتظهر <strong>بالأخضر</strong>.</li>\n<li>التعليقات بتسهّل فهم برنامجك ليك ولغيرك، والكود الواضح أسهل في الاستخدام بعدين.</li></ul>\n<div class=\"code\">% السطر ده كلو تعليق، ماتلاب بتجاهلو\nx = 3;   % الجزء ده تعليق بعد كود\n&gt;&gt; x\nx =\n     3</div>\n<p><strong>فن كتابة الكود (Art of well-written code):</strong> البرنامج الكويس زي الأدب، فيهو تعليقات بتشرح:</p>\n<ul><li>شنو مدخلات البرنامج (what your program requires as input).</li>\n<li>المتغيرات في البرنامج بتمثّل شنو.</li>\n<li>شنو البرنامج بيحسب وبيعرض.</li></ul>\n<p>ومفيد تضيف في أول الملف <strong>تعليقات ترويسة (header comments)</strong> فيها اسم البرنامج، اسمك كمبرمج، وتاريخ إنشاء البرنامج أو آخر تعديل.</p>\n<h3>4. حفظ الكود في ملف M: البرنامج cone</h3>\n<p>افتح المحرر بطريقتين: اكتب الأمر <code>edit</code> في نافذة الأوامر، أو اضغط أيقونة الورقة البيضاء في الزاوية العلوية اليسرى تحت File.</p>\n<p>بعدين اكتب الأسطر دي عشان تحسب حجم مخروط (volume of a cone):</p>\n<div class=\"code\">rr = 4\nh = 12\nv = (pi.*r.^2.*h)./3</div>\n<p>الصيغة هي V = π r² h / 3. لاحظ إنو السطر الأول فيهو <code>rr</code> بدل <code>r</code>، وده خطأ مقصود في المحاضرة وح نشوف نتيجتو الجاية.</p>\n<p>ملاحظة: لو ح تحفظو، ضيف تعليقات ترويسة وتعليقات تشرح البرنامج بيعمل شنو. بعد ما تكتب الكود احفظو باسم <strong><code>cone.m</code></strong>. شكل الملف في المحرر:</p>\n<div class=\"code\">%\n% Tool to compute the volume of a cone\n% A simple sample for first program\n% اسم المبرمج ... التاريخ\n%\nrr = 4\nh = 12\nv = (pi.*r.^2.*h)./3</div>\n<h3>5. تشغيل ملف M والخطأ المقصود</h3>\n<p>شغّل البرنامج (execute or run) بإحدى الطرق دي:</p>\n<ul><li>اضغط <strong>F5</strong> من المحرر.</li>\n<li>اكتب اسم الملف في نافذة الأوامر: <code>&gt;&gt; cone</code> وبعدين Enter.</li>\n<li>اضغط زر <strong>Run</strong> (شكلو صفحة وجنبها سهم لتحت، وبتلقاهو تحت Help في شريط أدوات المحرر).</li></ul>\n<p>لو كتبت الكود زي ما هو في الفقرة السابقة (بـ <code>rr</code>) ح يطلع ليك <strong>خطأ</strong>. ده اللي بيحصل في نافذة الأوامر:</p>\n<div class=\"code\">&gt;&gt; cone\nrr =\n     4\nh =\n    12\nUndefined function or variable 'r'.\n\nError in cone (line 9)\nv = (pi.*r.^2.*h)./3</div>\n<p>شنو الغلط؟ ماتلاب نفّذ السطرين الأولين (rr و h)، لكن السطر التالت بيستخدم <code>r</code> وإنت ما عرّفتو. إنت عرّفت <code>rr</code>. (في النسخ الأحدث رسالة الخطأ بتبقى <em>Unrecognized function or variable 'r'</em>، والمعنى واحد.)</p>\n<p><strong>الإصلاح:</strong> غيّر <code>rr = 4</code> لـ <code>r = 4</code>، احفظ الملف، وشغّلو تاني:</p>\n<div class=\"code\">r = 4\nh = 12\nv = (pi.*r.^2.*h)./3\n\n&gt;&gt; cone\nr =\n     4\nh =\n    12\nv =\n  201.0619</div>\n<p>تأكد بالإيد: π × 16 × 12 / 3 = 64π = 201.0619. في الـ Workspace بتشوف h و r و v، يعني <strong>السكربت بيخلّي متغيراتو في مساحة العمل</strong>.</p>\n<p>بعدين المحاضرة بتقول: غيّر الارتفاع لـ 24، احفظ وشغّل تاني. <strong>مهم تحفظ الملف قبل ما تشغّلو</strong> وإلا ماتلاب بيشغّل النسخة القديمة. بعد التغيير:</p>\n<div class=\"code\">h = 24\n&gt;&gt; cone\nv =\n  402.1239</div>\n<p>(الارتفاع ضعف، فالحجم ضعف: 201.0619 × 2 = 402.1239.)</p>\n<h3>6. إدخال البيانات من نافذة الأوامر (Input data)</h3>\n<p>بدل ما نكتب قيمة r و h جوه الملف، نخلّي البرنامج <strong>يسأل المستخدم</strong>. الدالة <code>disp</code> بتطبع رسالة، والدالة <code>input</code> بتطبع سؤال وبتستنى المستخدم يكتب قيمة وتخزّنها في متغير:</p>\n<div class=\"code\">disp('Enter radius and height of cone')\nr = input('radius = ');\nh = input('height = ');\nv = (pi.*r.^2.*h)./3</div>\n<p>لما تشغّلو بـ <code>cone</code> وتكتب 4 و 12:</p>\n<div class=\"code\">&gt;&gt; cone\nEnter radius and height of cone\nradius = 4\nheight = 12\n\nv =\n  201.0619</div>\n<p>لاحظ إنو السطرين اللي فيهم input خلّيناهم بفاصلة منقوطة (;) عشان ما يطبع ماتلاب قيم r و h تاني، والسطر الأخير من غير فاصلة منقوطة عشان يطبع v.</p>\n<h3>7. ملخص السكربتات (Script files) والفرق بينها وبين الدوال</h3>\n<ul><li>ماتلاب ممكن يُستخدم زي آلة حاسبة لعمل الحسابات.</li>\n<li>تقدر تعرّف (تسند) متغيرات بأرقام وتعبيرات وتحسب، زي مثال حجم المخروط.</li>\n<li>ميزة حفظ البرامج كملفات M إنك بتفتحو، تغيّر فيهو أو تشغّلو تاني من غير ما تكتب كل حاجة من الأول.</li></ul>\n<p>ماتلاب مبني على <strong>أوامر (commands)</strong> و<strong>دوال (functions)</strong>. الاتنين أكواد بتستقبل مدخلات من المستخدم وبتدّي مخرجات. الفرق: <strong>الدالة ما بتستخدم ولا بتحفظ متغيرات في مساحة العمل</strong> (workspace)، بينما السكربت بيشتغل جوه مساحة العمل وبيخلّي متغيراتو فيها (زي r و h و v في cone).</p>\n<p>الدوال والسكربتات بتخليك تعمل الحسابات التقنية بكفاءة، والكود المصمّم كويس بيساعدك تكرر المهام أكتر من مرة. ولازم إنت كمبرمج تعرف بالضبط كيف الدالة بتنفّذ مهمتها، وإلا كيف ح تتأكد إنها شغّالة صح.</p>\n<h3>8. مفهوم الدالة وصيغتها (Function M-files)</h3>\n<p>الدوال اللي بنكتبوها (User-defined functions) <strong>شبيهة بدوال ماتلاب الجاهزة</strong>: بتاخد عدد معيّن من المداخل، بتعمل عملية، وبتدّي مخرج أو أكتر. وزي الدوال الجاهزة، لازم نعرف الدالة المفروض بتعمل شنو ونتأكد إنها بتعملو صح.</p>\n<p><strong>استدعاء</strong> دالة:</p>\n<div class=\"code\">my_function(x)</div>\n<p><strong>تعريف</strong> دالة:</p>\n<div class=\"code\">function y = my_function(x)</div>\n<ul><li><code>x</code> قيمة هي <strong>المدخل (input)</strong> للدالة.</li>\n<li><code>my_function</code> هو اسم الدالة، والدالة بتعمل العملية المطلوبة.</li>\n<li><code>y</code> قيمة هي <strong>المخرج (output)</strong> للدالة.</li>\n<li>الدوال <strong>لازم</strong> تتكتب في ملفات M، وملف الـ M <strong>لازم</strong> يكون اسمو نفس اسم الدالة.</li></ul>\n<p><strong>ملاحظات على الدوال:</strong></p>\n<ul><li>قاعدة تسمية الدالة نفس قاعدة تسمية المتغيرات: تبدأ بحرف، يفضّل يكون اسم له معنى، ما يكون اسم دالة موجودة أصلاً، وما يكون طويل زيادة.</li>\n<li>سمّي المتغيرات جوه الدالة بأسماء ليها معنى عشان إنت وغيرك تفهموا الدالة بتعمل شنو.</li>\n<li>التعليقات بتبقى مهمة جداً في الدوال، لأنها بتساعدك وبتساعد أي زول يستخدم الدالة.</li></ul>\n<h3>9. أمثلة لدوال وكيف نستدعيها</h3>\n<p>التلات دوال دي من المحاضرة. كل واحدة بتتحفظ في ملف باسمها:</p>\n<div class=\"code\">function volume = volume_sphere(radius)\n   volume = (4/3)*pi.*(radius^3);\n\nfunction perimeter = perimeter_square(side)\n   perimeter = 4 .* side;\n\nfunction root = square_root(x)\n   root = x.^(1/2);</div>\n<p>الدوال بتتستدعى بنفس طريقة دوال ماتلاب الجاهزة. الدالة <code>perimeter_square</code> لازم تتحفظ باسم <strong><code>perimeter_square.m</code></strong> في الـ current directory (أو لازم تكون في المسار path). في نافذة الأوامر:</p>\n<div class=\"code\">&gt;&gt; perimeter_square(4)\nans =\n    16</div>\n<p><strong>تنبيه:</strong> لازم المجلد اللي حفظت فيهو الدالة يكون في المسار، وإلا ماتلاب ما ح يلاقيها ويشغّلها.</p>\n<p>نجرب كمان على قيم تانية. لاحظ إنو <code>perimeter_square</code> و <code>square_root</code> بيشتغلوا على المتجهات لأنهم استخدموا العمليات عنصر بعنصر (<code>.*</code> و <code>.^</code>):</p>\n<div class=\"code\">&gt;&gt; perimeter_square([1 2 3])\nans =\n     4     8    12\n&gt;&gt; square_root([4 9 16])\nans =\n     2     3     4\n&gt;&gt; square_root(2)\nans =\n    1.4142\n&gt;&gt; volume_sphere(3)\nans =\n  113.0973</div>\n<p><code>volume_sphere(3)</code> = (4/3) × π × 27 = 36π = 113.0973. وانتبه: <code>volume_sphere</code> بتستخدم <code>radius^3</code> (من غير نقطة)، فبتشتغل على رقم واحد بس. لو مرّرت ليها متجه زي [1 2 3] ح يطلع Error.</p>\n<h3>10. أنواع الدوال حسب المداخل والمخارج</h3>\n<p>في أربعة أنواع بتتكوّن من تركيبات مختلفة من مداخل ومخارج:</p>\n<ul><li>دوال بمداخل ومخارج (input and output arguments).</li>\n<li>دوال بمداخل وبدون مخارج.</li>\n<li>دوال بمخارج وبدون مداخل.</li>\n<li>دوال بدون مداخل وبدون مخارج.</li></ul>\n<p><strong>دالة بعدة مداخل (Function with multiple inputs):</strong> الدالة ممكن يكون ليها كذا مدخل، وكمان كذا مخرج. معادلة الإزاحة بتسارع ثابت (free fall): x = x₀ + v₀t + (1/2)at². بنكتبها كدالة:</p>\n<div class=\"code\">function x = displacement(xo, vo, a, t)\n   x = xo + vo.*t + (1/2).*a.*t.^2;</div>\n<div class=\"code\">&gt;&gt; displacement(0, 10, 2, 3)\nans =\n    39</div>\n<p>تأكد: 0 + 10×3 + 0.5×2×9 = 30 + 9 = 39.</p>\n<p><strong>دالة بعدة مداخل ومخارج:</strong> تسارع جسيم والقوة المؤثرة عليه:</p>\n<div class=\"code\">a = (v2-v1)./(t2-t1)   % تقريب\nF = m.*a                % قانون نيوتن التاني</div>\n<p>ننشئ دالة وحدة بتحسب الاتنين. لما تفتح ملف دالة جديد ماتلاب بيديك قالب (template) فيهو السطر <code>function [output_args] = untitled(input_args)</code> وتعليقات وكلمة end. نغيّرو لدالتنا ونحفظو باسم <code>acceleration_calculation.m</code>:</p>\n<div class=\"code\">function [a, F] = acceleration_calculation(v2, v1, t2, t1, m)\n   a = (v2-v1)./(t2-t1);   % An approximation!\n   F = m.*a;               % Newton's second law</div>\n<p><strong>تطبيق عملي (Hands on):</strong> احسب التسارع والقوة لجسم: v1 = 4 m/s، v2 = 7 m/s، m = 2 kg، t1 = 0 s، t2 = 10 s. الدالة ليها مخرجين، فلازم نساويها بمتغيرين وإحنا بنستدعيها:</p>\n<div class=\"code\">&gt;&gt; [acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m)</div>\n<p>وبنفس الطريقة لازم نتعامل مع أي دالة بعدة مخرجات عشان تشتغل صح. نفس النتيجة بالقيم مباشرة:</p>\n<div class=\"code\">&gt;&gt; [a, F] = acceleration_calculation(7, 4, 10, 0, 2)\na =\n    0.3000\nF =\n    0.6000</div>\n<p>تأكد: a = (7 − 4)/(10 − 0) = 0.3 و F = 2 × 0.3 = 0.6. وانتبه لترتيب المداخل: (v2, v1, t2, t1, m) يعني v2 أول، v1 تاني.</p>\n<p>لو استدعيت الدالة من غير ما تسند المخرجات، ماتلاب بيحفظ <strong>المخرج الأول بس</strong> في <code>ans</code>:</p>\n<div class=\"code\">&gt;&gt; acceleration_calculation(7, 4, 10, 0, 2)\nans =\n    0.3000</div>\n<h3>11. دوال بدون مدخل أو بدون مخرج أو بدونهم</h3>\n<p><strong>دالة بدون مدخل (Functions with no input):</strong> لو محتاج قيمة ثابتة كذا مرة، بدل ما تكتبها كل مرة، نكتبها مرة واحدة جوه دالة ما ليها مدخلات، ولما نحتاجها ننادي الدالة. مثلاً كتلة الأرض بالكيلوجرام:</p>\n<div class=\"code\">function mass_of_earth = moe()\n   mass_of_earth = 5.976E24;</div>\n<div class=\"code\">&gt;&gt; moe\nans =\n   5.9760e+24</div>\n<p><strong>دالة بدون مخرج (Functions with no output):</strong> بتُستخدم لأغراض كتيرة، زي رسم شكل من بيانات مدخلة، أو طباعة معلومات في نافذة الأوامر. (المخرج هنا معناه نتيجة عمليات على المدخلات، العرض بس ما بيتحسب مخرج.) الدالة الجاهزة <code>tic</code> ما عندها مخرج. بتبدأ مؤقت ليستخدمو مع الدالة الجاهزة <code>toc</code>.</p>\n<p><strong>دالة بدون مدخل ولا مخرج:</strong> بتحتوي معلومات ثابتة بتُستخدم في إجراء معيّن. مثلاً دالة بترسم شكل محدد. الرسم هو الحاجة الوحيدة اللي بتعملها، وما عندها مدخل ولا عمليات بتنتج قيم مخرجة. دالة النجمة من المحاضرة:</p>\n<div class=\"code\">function [] = star()\n   theta = pi/2 : 0.8*pi : 4.8*pi;\n   r = [1 1 1 1 1 1];\n   polar(theta, r);</div>\n<p>ملاحظة: بالرغم من إنو <code>star</code> بترسم شكل (نجمة خماسية في إحداثيات قطبية)، بالمعنى الدقيق ما عندها مخرج. لو حاولت تكتب <code>A = star</code> ح يطلع <strong>Error</strong> لأنو star ما عندها مخرج:</p>\n<div class=\"code\">&gt;&gt; A = star\nError using star\nToo many output arguments.</div>\n<p>وانتبه: <code>pi/2 : 0.8*pi : 4.8*pi</code> بتولّد 6 زوايا (من π/2 بخطوة 0.8π)، وده السبب إنو r فيها ستة آحاد.</p>\n<h3>12. المتغيرات المحلية وأمر type</h3>\n<p><strong>المتغيرات المحلية (local variables):</strong> المتغيرات اللي بتتكوّن جوه دالة بتتشاف من جوه الدالة بس. بعد ما الدالة تنتهي، المتغيرات المحلية <strong>بتتمسح من الذاكرة</strong>. المتغير الوحيد اللي بيظهر في مساحة العمل هو <strong>المخرج</strong> (لو في). وفي المقابل، الدوال <strong>ما بتقدر</strong> توصل لمتغيرات مساحة العمل، إلا مداخلها (input parameters) أو المتغيرات العامة (global variables، شوف help في ماتلاب).</p>\n<p>نجرب بدالة صغيرة فيها متغير محلي <code>temp</code>:</p>\n<div class=\"code\">function y = f(x)\n   temp = x*2;\n   y = temp + 1;</div>\n<div class=\"code\">&gt;&gt; f(3)\nans =\n     7\n&gt;&gt; temp\nUndefined function or variable 'temp'.</div>\n<p>الدالة حسبت 3×2+1 = 7، وبعد ما انتهت المتغير temp اتمسح. ولو في مساحة العمل عندك <code>x = 5</code> والدالة استخدمت x من غير ما تاخدو كمدخل، ح يطلع Error.</p>\n<p><strong>أمر type:</strong> بيطبع محتوى ملف M في نافذة الأوامر. بيشمل أي دالة أو سكربت متاح في ماتلاب، سواء من تكتبو إنت أو جاهز. استخدام <code>type</code> بدل المحرر بيحميك من تغيير محتوى ملفاتك بالغلط. وهو بديل لقائمة Help أو المحرر لمعرفة تفاصيل الدوال والأوامر.</p>\n<div class=\"code\">&gt;&gt; type perimeter_square\nfunction perimeter = perimeter_square(side)\n   perimeter = 4 .* side;</div>\n<h3>13. تمارين وملخص</h3>\n<p><strong>تمارين من المحاضرة:</strong></p>\n<ul><li>اكتب دالة بتحوّل درجات الحرارة من سيلزيوس لفهرنهايت.</li>\n<li>اكتب دالة بتاخد القوة والإزاحة والزاوية (بالدرجات) وبتطلّع الشغل. استخدم help في ماتلاب عشان تلاقي دالة cosine بتشتغل بالدرجات.</li></ul>\n<p>حل مقترح للتمرين الأول (F = C × 9/5 + 32):</p>\n<div class=\"code\">function F = c2f(C)\n   F = C .* 9/5 + 32;\n\n&gt;&gt; c2f(100)\nans =\n   212\n&gt;&gt; c2f(0)\nans =\n    32\n&gt;&gt; c2f(37)\nans =\n   98.6000</div>\n<p>حل مقترح للتمرين التاني. الشغل W = F × d × cos θ، والدالة اللي بتشتغل بالدرجات هي <code>cosd</code>:</p>\n<div class=\"code\">function W = work(F, d, theta)\n   W = F .* d .* cosd(theta);\n\n&gt;&gt; work(10, 5, 0)\nans =\n    50\n&gt;&gt; work(10, 5, 90)\nans =\n     0</div>\n<p>(لما الزاوية 0 القوة في اتجاه الحركة فالشغل أكبر ما يمكن 10×5 = 50، ولما 90 درجة القوة عمودية على الحركة فالشغل صفر.)</p>\n<p><strong>ملخص:</strong></p>\n<ul><li>ملف M بيتكتب في المحرر (<code>edit</code>) وبيتحفظ بامتداد <code>.m</code>. التعليق بـ <code>%</code> وبيظهر أخضر.</li>\n<li>التشغيل: F5 أو اسم الملف في نافذة الأوامر أو زر Run. احفظ قبل ما تشغّل.</li>\n<li><code>disp</code> بتطبع رسالة و <code>input</code> بتاخد قيمة من المستخدم.</li>\n<li>الدالة: <code>function y = my_function(x)</code> في ملف M بنفس اسم الدالة.</li>\n<li>مخرجات متعددة: <code>[a, F] = f(...)</code>. لو سبت المخرجات من غير إسناد بتاخد <code>ans</code> الأول بس.</li>\n<li>أنواع الدوال: بمداخل ومخارج، مداخل بس، مخارج بس، أو من غير مداخل ولا مخارج.</li>\n<li>المتغيرات الداخلية في الدالة محلية وبتتمسح بعد انتهاء الدالة.</li>\n<li><code>type name</code> بيطبع محتوى ملف M بأمان.</li></ul>",
+  lessonHtml: "<h3>1. مقدمة وأهداف المحاضرة <bdi dir=\"ltr\" lang=\"en\" class=\"lesson-heading-gloss\">(Overview &amp; Learning Objectives)</bdi></h3>\n<p>لحدي هسه كنا بنكتب الأوامر سطر سطر في نافذة الأوامر. المحاضرة دي بتنقلنا لخطوة أهم: <strong>نحفظ البرنامج في ملف</strong> ونرجع نشغّلو متى ما عايزين، وبعدين <strong>نكتب دوال خاصة بينا <bdi dir=\"ltr\" class=\"lesson-gloss\">(User-Defined Functions)</bdi></strong> زي دوال ماتلاب الجاهزة.</p>\n<p>بنهاية المحاضرة ح تكون قادر على:</p>\n<ul><li>إنشاء ملف M من المحرر (Editor) وحفظو وتشغيلو.</li>\n<li>كتابة تعليقات بعلامة <code>%</code> وعمل ترويسة (header) للبرنامج.</li>\n<li>تصحيح خطأ في برنامج وإعادة تشغيلو، وأخذ مدخلات من المستخدم بـ <code>input</code>.</li>\n<li>كتابة دالة بالصيغة <code>function y = my_function(x)</code> وحفظها باسمها واستدعائها.</li>\n<li>كتابة دوال بمداخل ومخارج متعددة، وبدون مداخل، وبدون مخارج.</li>\n<li>فهم المتغيرات المحلية (local variables) داخل الدوال، واستخدام <code>type</code>.</li></ul>\n<h3>2. المحرر وملفات M <bdi dir=\"ltr\" lang=\"en\" class=\"lesson-heading-gloss\">(Editor &amp; M-Files)</bdi></h3>\n<p>ملف M (M-file) في ماتلاب زي ملف txt في المفكرة (Notepad). بتنشئو في <strong>محرر ماتلاب النصي (MATLAB text editor)</strong>.</p>\n<p>تقدر تحفظ برامجك (قائمة الأوامر القابلة للتنفيذ) كملفات M. وده بدّيك حاجتين:</p>\n<ul><li>ترجع تفتح البرنامج وتعدّلو.</li>\n<li>بتفيدك في <strong>التنقيح (debugging)</strong>: تصحح الأخطاء وإنت بتطوّر برنامجك.</li></ul>\n<h3>3. التعليقات في البرامج <bdi dir=\"ltr\" lang=\"en\" class=\"lesson-heading-gloss\">(Comments)</bdi></h3>\n<p>كل ما تكتب برنامج عشان تحفظو، من المفيد توثّقو بتعليقات (تشرح فيها الكود). عشان تكتب تعليق في سطر، في المحرر أو في نافذة الأوامر، استخدم <strong>عامل التعليق <code>%</code></strong> وبعدو اكتب تعليقك.</p>\n<ul><li>ماتلاب <strong>ما بشغّل</strong> الأسطر اللي بتبدأ بـ <code>%</code>، وفي المحرر التعليقات بتظهر <strong>بالأخضر</strong>.</li>\n<li>التعليقات بتسهّل فهم برنامجك ليك ولغيرك، والكود الواضح أسهل في الاستخدام بعدين.</li></ul>\n<div class=\"code\">% السطر ده كلو تعليق، ماتلاب بتجاهلو\nx = 3;   % الجزء ده تعليق بعد كود\n&gt;&gt; x\nx =\n     3</div>\n<p><strong>فن كتابة الكود (Art of well-written code):</strong> البرنامج الكويس زي الأدب، فيهو تعليقات بتشرح:</p>\n<ul><li>شنو مدخلات البرنامج (what your program requires as input).</li>\n<li>المتغيرات في البرنامج بتمثّل شنو.</li>\n<li>شنو البرنامج بيحسب وبيعرض.</li></ul>\n<p>ومفيد تضيف في أول الملف <strong>تعليقات ترويسة (header comments)</strong> فيها اسم البرنامج، اسمك كمبرمج، وتاريخ إنشاء البرنامج أو آخر تعديل.</p>\n<h3>4. حفظ الكود في ملف M: البرنامج cone</h3>\n<p>افتح المحرر بطريقتين: اكتب الأمر <code>edit</code> في نافذة الأوامر، أو اضغط أيقونة الورقة البيضاء في الزاوية العلوية اليسرى تحت File.</p>\n<p>بعدين اكتب الأسطر دي عشان تحسب حجم مخروط (volume of a cone):</p>\n<div class=\"code\">rr = 4\nh = 12\nv = (pi.*r.^2.*h)./3</div>\n<p>الصيغة هي V = π r² h / 3. لاحظ إنو السطر الأول فيهو <code>rr</code> بدل <code>r</code>، وده خطأ مقصود في المحاضرة وح نشوف نتيجتو الجاية.</p>\n<p>ملاحظة: لو ح تحفظو، ضيف تعليقات ترويسة وتعليقات تشرح البرنامج بيعمل شنو. بعد ما تكتب الكود احفظو باسم <strong><code>cone.m</code></strong>. شكل الملف في المحرر:</p>\n<div class=\"code\">%\n% Tool to compute the volume of a cone\n% A simple sample for first program\n% اسم المبرمج ... التاريخ\n%\nrr = 4\nh = 12\nv = (pi.*r.^2.*h)./3</div>\n<h3>5. تشغيل ملف M والخطأ المقصود</h3>\n<p>شغّل البرنامج (execute or run) بإحدى الطرق دي:</p>\n<ul><li>اضغط <strong>F5</strong> من المحرر.</li>\n<li>اكتب اسم الملف في نافذة الأوامر: <code>&gt;&gt; cone</code> وبعدين Enter.</li>\n<li>اضغط زر <strong>Run</strong> (شكلو صفحة وجنبها سهم لتحت، وبتلقاهو تحت Help في شريط أدوات المحرر).</li></ul>\n<p>لو كتبت الكود زي ما هو في الفقرة السابقة (بـ <code>rr</code>) ح يطلع ليك <strong>خطأ</strong>. ده اللي بيحصل في نافذة الأوامر:</p>\n<div class=\"code\">&gt;&gt; cone\nrr =\n     4\nh =\n    12\nUndefined function or variable 'r'.\n\nError in cone (line 9)\nv = (pi.*r.^2.*h)./3</div>\n<p>شنو الغلط؟ ماتلاب نفّذ السطرين الأولين (rr و h)، لكن السطر التالت بيستخدم <code>r</code> وإنت ما عرّفتو. إنت عرّفت <code>rr</code>. (في النسخ الأحدث رسالة الخطأ بتبقى <em>Unrecognized function or variable 'r'</em>، والمعنى واحد.)</p>\n<p><strong>الإصلاح:</strong> غيّر <code>rr = 4</code> لـ <code>r = 4</code>، احفظ الملف، وشغّلو تاني:</p>\n<div class=\"code\">r = 4\nh = 12\nv = (pi.*r.^2.*h)./3\n\n&gt;&gt; cone\nr =\n     4\nh =\n    12\nv =\n  201.0619</div>\n<p>تأكد بالإيد: π × 16 × 12 / 3 = 64π = 201.0619. في الـ Workspace بتشوف h و r و v، يعني <strong>السكربت بيخلّي متغيراتو في مساحة العمل</strong>.</p>\n<p>بعدين المحاضرة بتقول: غيّر الارتفاع لـ 24، احفظ وشغّل تاني. <strong>مهم تحفظ الملف قبل ما تشغّلو</strong> وإلا ماتلاب بيشغّل النسخة القديمة. بعد التغيير:</p>\n<div class=\"code\">h = 24\n&gt;&gt; cone\nv =\n  402.1239</div>\n<p>(الارتفاع ضعف، فالحجم ضعف: 201.0619 × 2 = 402.1239.)</p>\n<h3>6. إدخال البيانات من نافذة الأوامر <bdi dir=\"ltr\" lang=\"en\" class=\"lesson-heading-gloss\">(Input data)</bdi></h3>\n<p>بدل ما نكتب قيمة r و h جوه الملف، نخلّي البرنامج <strong>يسأل المستخدم</strong>. الدالة <code>disp</code> بتطبع رسالة، والدالة <code>input</code> بتطبع سؤال وبتستنى المستخدم يكتب قيمة وتخزّنها في متغير:</p>\n<div class=\"code\">disp('Enter radius and height of cone')\nr = input('radius = ');\nh = input('height = ');\nv = (pi.*r.^2.*h)./3</div>\n<p>لما تشغّلو بـ <code>cone</code> وتكتب 4 و 12:</p>\n<div class=\"code\">&gt;&gt; cone\nEnter radius and height of cone\nradius = 4\nheight = 12\n\nv =\n  201.0619</div>\n<p>لاحظ إنو السطرين اللي فيهم input خلّيناهم بفاصلة منقوطة (;) عشان ما يطبع ماتلاب قيم r و h تاني، والسطر الأخير من غير فاصلة منقوطة عشان يطبع v.</p>\n<h3>7. ملخص السكربتات <bdi dir=\"ltr\" lang=\"en\" class=\"lesson-heading-gloss\">(Script files)</bdi> والفرق بينها وبين الدوال</h3>\n<ul><li>ماتلاب ممكن يُستخدم زي آلة حاسبة لعمل الحسابات.</li>\n<li>تقدر تعرّف (تسند) متغيرات بأرقام وتعبيرات وتحسب، زي مثال حجم المخروط.</li>\n<li>ميزة حفظ البرامج كملفات M إنك بتفتحو، تغيّر فيهو أو تشغّلو تاني من غير ما تكتب كل حاجة من الأول.</li></ul>\n<p>ماتلاب مبني على <strong>أوامر (commands)</strong> و<strong>دوال (functions)</strong>. الاتنين أكواد بتستقبل مدخلات من المستخدم وبتدّي مخرجات. الفرق: <strong>الدالة ما بتستخدم ولا بتحفظ متغيرات في مساحة العمل</strong> (workspace)، بينما السكربت بيشتغل جوه مساحة العمل وبيخلّي متغيراتو فيها (زي r و h و v في cone).</p>\n<p>الدوال والسكربتات بتخليك تعمل الحسابات التقنية بكفاءة، والكود المصمّم كويس بيساعدك تكرر المهام أكتر من مرة. ولازم إنت كمبرمج تعرف بالضبط كيف الدالة بتنفّذ مهمتها، وإلا كيف ح تتأكد إنها شغّالة صح.</p>\n<h3>8. مفهوم الدالة وصيغتها <bdi dir=\"ltr\" lang=\"en\" class=\"lesson-heading-gloss\">(Function M-files)</bdi></h3>\n<p>الدوال اللي بنكتبوها (User-defined functions) <strong>شبيهة بدوال ماتلاب الجاهزة</strong>: بتاخد عدد معيّن من المداخل، بتعمل عملية، وبتدّي مخرج أو أكتر. وزي الدوال الجاهزة، لازم نعرف الدالة المفروض بتعمل شنو ونتأكد إنها بتعملو صح.</p>\n<p><strong>استدعاء</strong> دالة:</p>\n<div class=\"code\">my_function(x)</div>\n<p><strong>تعريف</strong> دالة:</p>\n<div class=\"code\">function y = my_function(x)</div>\n<ul><li><code>x</code> قيمة هي <strong>المدخل (input)</strong> للدالة.</li>\n<li><code>my_function</code> هو اسم الدالة، والدالة بتعمل العملية المطلوبة.</li>\n<li><code>y</code> قيمة هي <strong>المخرج (output)</strong> للدالة.</li>\n<li>لو دي الدالة الرئيسية وعايز تناديها من مكان تاني باسمها، احفظها في ملف <code>my_function.m</code>. الدوال المحلية ممكن تكون مع الدالة الرئيسية في نفس الملف. والدالة المجهولة زي <code>f = @(x) x.^2</code> ممكن تعرّفها من غير ملف مستقل.</li></ul>\n<p><strong>ملاحظات على الدوال:</strong></p>\n<ul><li>قاعدة تسمية الدالة نفس قاعدة تسمية المتغيرات: تبدأ بحرف، يفضّل يكون اسم له معنى، ما يكون اسم دالة موجودة أصلاً، وما يكون طويل زيادة.</li>\n<li>سمّي المتغيرات جوه الدالة بأسماء ليها معنى عشان إنت وغيرك تفهموا الدالة بتعمل شنو.</li>\n<li>التعليقات بتبقى مهمة جداً في الدوال، لأنها بتساعدك وبتساعد أي زول يستخدم الدالة.</li></ul>\n<h3>9. أمثلة لدوال وكيف نستدعيها</h3>\n<p>التلات دوال دي من المحاضرة. كل واحدة بتتحفظ في ملف باسمها:</p>\n<div class=\"code\">function volume = volume_sphere(radius)\n   volume = (4/3)*pi.*(radius^3);\n\nfunction perimeter = perimeter_square(side)\n   perimeter = 4 .* side;\n\nfunction root = square_root(x)\n   root = x.^(1/2);</div>\n<p>الدوال بتتستدعى بنفس طريقة دوال ماتلاب الجاهزة. الدالة <code>perimeter_square</code> لازم تتحفظ باسم <strong><code>perimeter_square.m</code></strong> في الـ current directory (أو لازم تكون في المسار path). في نافذة الأوامر:</p>\n<div class=\"code\">&gt;&gt; perimeter_square(4)\nans =\n    16</div>\n<p><strong>تنبيه:</strong> خلي ملف الدالة في المجلد الحالي، أو أضف المجلد اللي فيه الملف لمسار البحث.</p>\n<p>نجرب كمان على قيم تانية. لاحظ إنو <code>perimeter_square</code> و <code>square_root</code> بيشتغلوا على المتجهات لأنهم استخدموا العمليات عنصر بعنصر (<code>.*</code> و <code>.^</code>):</p>\n<div class=\"code\">&gt;&gt; perimeter_square([1 2 3])\nans =\n     4     8    12\n&gt;&gt; square_root([4 9 16])\nans =\n     2     3     4\n&gt;&gt; square_root(2)\nans =\n    1.4142\n&gt;&gt; volume_sphere(3)\nans =\n  113.0973</div>\n<p><code>volume_sphere(3)</code> = (4/3) × π × 27 = 36π = 113.0973. وانتبه: <code>volume_sphere</code> بتستخدم <code>radius^3</code> (من غير نقطة)، فبتشتغل على رقم واحد بس. لو مرّرت ليها متجه زي [1 2 3] ح يطلع Error.</p>\n<h3>10. أنواع الدوال حسب المداخل والمخارج</h3>\n<p>في أربعة أنواع بتتكوّن من تركيبات مختلفة من مداخل ومخارج:</p>\n<ul><li>دوال بمداخل ومخارج (input and output arguments).</li>\n<li>دوال بمداخل وبدون مخارج.</li>\n<li>دوال بمخارج وبدون مداخل.</li>\n<li>دوال بدون مداخل وبدون مخارج.</li></ul>\n<p><strong>دالة بعدة مداخل (Function with multiple inputs):</strong> الدالة ممكن يكون ليها كذا مدخل، وكمان كذا مخرج. معادلة الإزاحة بتسارع ثابت (free fall): x = x₀ + v₀t + (1/2)at². بنكتبها كدالة:</p>\n<div class=\"code\">function x = displacement(xo, vo, a, t)\n   x = xo + vo.*t + (1/2).*a.*t.^2;</div>\n<div class=\"code\">&gt;&gt; displacement(0, 10, 2, 3)\nans =\n    39</div>\n<p>تأكد: 0 + 10×3 + 0.5×2×9 = 30 + 9 = 39.</p>\n<p><strong>دالة بعدة مداخل ومخارج:</strong> تسارع جسيم والقوة المؤثرة عليه:</p>\n<div class=\"code\">a = (v2-v1)./(t2-t1)   % تقريب\nF = m.*a                % قانون نيوتن التاني</div>\n<p>ننشئ دالة وحدة بتحسب الاتنين. لما تفتح ملف دالة جديد ماتلاب بيديك قالب (template) فيهو السطر <code>function [output_args] = untitled(input_args)</code> وتعليقات وكلمة end. نغيّرو لدالتنا ونحفظو باسم <code>acceleration_calculation.m</code>:</p>\n<div class=\"code\">function [a, F] = acceleration_calculation(v2, v1, t2, t1, m)\n   a = (v2-v1)./(t2-t1);   % An approximation!\n   F = m.*a;               % Newton's second law</div>\n<p><strong>تطبيق عملي (Hands on):</strong> احسب التسارع والقوة لجسم: v1 = 4 m/s، v2 = 7 m/s، m = 2 kg، t1 = 0 s، t2 = 10 s. الدالة ليها مخرجين. اطلب الاتنين لو محتاج التسارع والقوة مع بعض:</p>\n<div class=\"code\">&gt;&gt; [acceleration, force] = acceleration_calculation(v2, v1, t2, t1, m)</div>\n<p>لو محتاج التسارع بس، خُد المخرج الأول في متغير واحد. ولو محتاج القوة بس، استخدم <code>[~, F]</code> عشان تتجاهل الأول. نفس النتيجة بالقيم مباشرة لو طلبت الاتنين:</p>\n<div class=\"code\">&gt;&gt; [a, F] = acceleration_calculation(7, 4, 10, 0, 2)\na =\n    0.3000\nF =\n    0.6000</div>\n<p>تأكد: a = (7 − 4)/(10 − 0) = 0.3 و F = 2 × 0.3 = 0.6. وانتبه لترتيب المداخل: (v2, v1, t2, t1, m) يعني v2 أول، v1 تاني.</p>\n<p>لو استدعيت الدالة من غير ما تسند المخرجات، ماتلاب بيحفظ <strong>المخرج الأول بس</strong> في <code>ans</code>:</p>\n<div class=\"code\">&gt;&gt; acceleration_calculation(7, 4, 10, 0, 2)\nans =\n    0.3000</div>\n<h3>11. دوال بدون مدخل أو بدون مخرج أو بدونهم</h3>\n<p><strong>دالة بدون مدخل (Functions with no input):</strong> لو محتاج قيمة ثابتة كذا مرة، بدل ما تكتبها كل مرة، نكتبها مرة واحدة جوه دالة ما ليها مدخلات، ولما نحتاجها ننادي الدالة. مثلاً كتلة الأرض بالكيلوجرام:</p>\n<div class=\"code\">function mass_of_earth = moe()\n   mass_of_earth = 5.976E24;</div>\n<div class=\"code\">&gt;&gt; moe\nans =\n   5.9760e+24</div>\n<p><strong>دالة بدون مخرج (Functions with no output):</strong> بتُستخدم لأغراض كتيرة، زي رسم شكل من بيانات مدخلة، أو طباعة معلومات في نافذة الأوامر. (المخرج هنا معناه نتيجة عمليات على المدخلات، العرض بس ما بيتحسب مخرج.) لتوقيت كود، استخدم <code>tic</code> ثم <code>toc</code>. وممكن تخزّن بداية مؤقت محدّد بـ <code>timerVal = tic</code>، وبعد الشغل تستخدم <code>toc(timerVal)</code> لقياس الزمن من البداية دي.</p>\n<p><strong>دالة بدون مدخل ولا مخرج:</strong> بتحتوي معلومات ثابتة بتُستخدم في إجراء معيّن. مثلاً دالة بترسم شكل محدد. الرسم هو الحاجة الوحيدة اللي بتعملها، وما عندها مدخل ولا عمليات بتنتج قيم مخرجة. دالة النجمة من المحاضرة:</p>\n<div class=\"code\">function [] = star()\n   theta = pi/2 : 0.8*pi : 4.8*pi;\n   r = [1 1 1 1 1 1];\n   polar(theta, r);</div>\n<p>ملاحظة: بالرغم من إنو <code>star</code> بترسم شكل (نجمة خماسية في إحداثيات قطبية)، بالمعنى الدقيق ما عندها مخرج. لو حاولت تكتب <code>A = star</code> ح يطلع <strong>Error</strong> لأنو star ما عندها مخرج:</p>\n<div class=\"code\">&gt;&gt; A = star\nError using star\nToo many output arguments.</div>\n<p>وانتبه: <code>pi/2 : 0.8*pi : 4.8*pi</code> بتولّد 6 زوايا (من π/2 بخطوة 0.8π)، وده السبب إنو r فيها ستة آحاد.</p>\n<h3>12. المتغيرات المحلية وأمر type</h3>\n<p><strong>المتغيرات المحلية (local variables):</strong> المتغيرات اللي بتتكوّن جوه دالة بتتشاف من جوه الدالة بس. بعد ما الدالة تنتهي، المتغيرات المحلية <strong>بتتمسح من الذاكرة</strong>. المتغير الوحيد اللي بيظهر في مساحة العمل هو <strong>المخرج</strong> (لو في). وفي المقابل، الدوال <strong>ما بتقدر</strong> توصل لمتغيرات مساحة العمل، إلا مداخلها (input parameters) أو المتغيرات العامة (global variables، شوف help في ماتلاب).</p>\n<p>نجرب بدالة صغيرة فيها متغير محلي <code>temp</code>:</p>\n<div class=\"code\">function y = f(x)\n   temp = x*2;\n   y = temp + 1;</div>\n<div class=\"code\">&gt;&gt; f(3)\nans =\n     7\n&gt;&gt; temp\nUndefined function or variable 'temp'.</div>\n<p>الدالة حسبت 3×2+1 = 7، وبعد ما انتهت المتغير temp اتمسح. ولو في مساحة العمل عندك <code>x = 5</code> والدالة استخدمت x من غير ما تاخدو كمدخل، ح يطلع Error.</p>\n<p><strong>أمر type:</strong> بيطبع محتوى ملف M في نافذة الأوامر. بيشمل أي دالة أو سكربت متاح في ماتلاب، سواء من تكتبو إنت أو جاهز. استخدام <code>type</code> بدل المحرر بيحميك من تغيير محتوى ملفاتك بالغلط. وهو بديل لقائمة Help أو المحرر لمعرفة تفاصيل الدوال والأوامر.</p>\n<div class=\"code\">&gt;&gt; type perimeter_square\nfunction perimeter = perimeter_square(side)\n   perimeter = 4 .* side;</div>\n<h3>13. تمارين وملخص</h3>\n<p><strong>تمارين من المحاضرة:</strong></p>\n<ul><li>اكتب دالة بتحوّل درجات الحرارة من سيلزيوس لفهرنهايت.</li>\n<li>اكتب دالة بتاخد القوة والإزاحة والزاوية (بالدرجات) وبتطلّع الشغل. استخدم help في ماتلاب عشان تلاقي دالة cosine بتشتغل بالدرجات.</li></ul>\n<p>حل مقترح للتمرين الأول (F = C × 9/5 + 32):</p>\n<div class=\"code\">function F = c2f(C)\n   F = C .* 9/5 + 32;\n\n&gt;&gt; c2f(100)\nans =\n   212\n&gt;&gt; c2f(0)\nans =\n    32\n&gt;&gt; c2f(37)\nans =\n   98.6000</div>\n<p>حل مقترح للتمرين التاني. الشغل W = F × d × cos θ، والدالة اللي بتشتغل بالدرجات هي <code>cosd</code>:</p>\n<div class=\"code\">function W = work(F, d, theta)\n   W = F .* d .* cosd(theta);\n\n&gt;&gt; work(10, 5, 0)\nans =\n    50\n&gt;&gt; work(10, 5, 90)\nans =\n     0</div>\n<p>(لما الزاوية 0 القوة في اتجاه الحركة فالشغل أكبر ما يمكن 10×5 = 50، ولما 90 درجة القوة عمودية على الحركة فالشغل صفر.)</p>\n<p><strong>ملخص:</strong></p>\n<ul><li>ملف M بيتكتب في المحرر (<code>edit</code>) وبيتحفظ بامتداد <code>.m</code>. التعليق بـ <code>%</code> وبيظهر أخضر.</li>\n<li>التشغيل: F5 أو اسم الملف في نافذة الأوامر أو زر Run. احفظ قبل ما تشغّل.</li>\n<li><code>disp</code> بتطبع رسالة و <code>input</code> بتاخد قيمة من المستخدم.</li>\n<li>الدالة: <code>function y = my_function(x)</code> في ملف M بنفس الاسم لو دي الدالة الرئيسية القابلة للاستدعاء باسمها.</li>\n<li>مخرجات متعددة: <code>[a, F] = f(...)</code>. لو سبت المخرجات من غير إسناد بتاخد <code>ans</code> الأول بس.</li>\n<li>أنواع الدوال: بمداخل ومخارج، مداخل بس، مخارج بس، أو من غير مداخل ولا مخارج.</li>\n<li>المتغيرات الداخلية في الدالة محلية وبتتمسح بعد انتهاء الدالة.</li>\n<li><code>type name</code> بيطبع محتوى ملف M بأمان.</li></ul>",
   questions: [
   {
     "cat": "syntax",
@@ -134,13 +134,13 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "tf",
-    "q": "In the editor, comments appear in green.",
+    "q": "The color of a comment determines whether MATLAB executes that line.",
     "options": [
       "True",
       "False"
     ],
-    "answer": 0,
-    "ar": "صح. التعليقات بتظهر بالأخضر في المحرر."
+    "answer": 1,
+    "ar": "لون العرض في المحرر للتوضيح بس. علامة % هي البتخلي النص تعليق ويتجاوزو ماتلاب."
   },
   {
     "cat": "concept",
@@ -404,35 +404,35 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "concept",
-    "q": "User-defined functions must be written in ________.",
+    "q": "You need a named primary function `perimeter_square` that you can call from another file. Where should you save its definition?",
     "options": [
-      "M-files",
-      "the Workspace",
-      "the Command Window",
-      "the Current Folder window"
+      "In `perimeter_square.m`",
+      "In `perimeter.m`",
+      "In `square.m`",
+      "In `side.m`"
     ],
     "answer": 0,
-    "ar": "الدوال لازم تتكتب في ملفات M."
+    "ar": "الدالة الرئيسية القابلة للاستدعاء باسمها من ملفات تانية تحفظ في ملف بنفس الاسم. الدوال المحلية ممكن تشارك الملف، والمجهولة ما بتحتاج ملف باسمها."
   },
   {
     "cat": "tf",
-    "q": "Functions must be written in M-files.",
+    "q": "Every user-defined function needs its own separate `.m` file.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 1,
+    "ar": "ممكن دوال محلية تشارك ملف واحد. والدالة المجهولة زي f = @(x) x.^2 بتتكتب من غير ملف مستقل."
+  },
+  {
+    "cat": "tf",
+    "q": "If a local helper is defined only inside `model.m`, a script outside `model.m` cannot normally call that helper directly by name.",
     "options": [
       "True",
       "False"
     ],
     "answer": 0,
-    "ar": "صح. وملف الـ M لازم اسمو نفس اسم الدالة."
-  },
-  {
-    "cat": "tf",
-    "q": "The M-file of a function must have the same name as the function.",
-    "options": [
-      "True",
-      "False"
-    ],
-    "answer": 0,
-    "ar": "صح. perimeter_square لازم تتحفظ في perimeter_square.m."
+    "ar": "الدالة المحلية اسمها متاح للدوال جوه نفس الملف، ما للسكربتات الخارجية."
   },
   {
     "cat": "debug",
@@ -448,15 +448,15 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "debug",
-    "q": "A student types `function y = f(x)` directly in the Command Window and it does not work as a function. Why?",
+    "q": "A student tries to define `function y = f(x)` directly at the Command Window prompt. Which fix works for a named primary function?",
     "options": [
-      "`f` is not a valid name",
-      "The Command Window cannot run MATLAB commands",
-      "Functions must be written in M-files",
-      "`y` must be a vector"
+      "Rename the function because `f` is reserved",
+      "Assign `y` in the Workspace before defining `f`",
+      "Save the definition in `f.m` and call it with an input, e.g. `f(3)`",
+      "Add a semicolon at the end of the declaration"
     ],
     "answer": 2,
-    "ar": "الدالة لازم تتكتب في ملف M وتتحفظ باسمها."
+    "ar": "احفظ التعريف في f.m، وبعدها استدعي الدالة بمدخل، مثلاً f(3). الدالة المجهولة زي f = @(x) x+1 ممكن تتعرّف في الموجه من غير ملف."
   },
   {
     "cat": "concept",
@@ -506,13 +506,13 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "tf",
-    "q": "Comments become extremely important in functions.",
+    "q": "MATLAB needs a comment above a function before it can run the definition.",
     "options": [
       "True",
       "False"
     ],
-    "answer": 0,
-    "ar": "صح. بتساعدك وبتساعد أي زول يستخدم الدالة."
+    "answer": 1,
+    "ar": "التعليقات مفيدة لشرح المدخلات والنتيجة، لكن ماتلاب ما بيشترطها لتشغيل الدالة."
   },
   {
     "cat": "syntax",
@@ -660,13 +660,13 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "tf",
-    "q": "The directory in which a function is saved must be in the path, otherwise MATLAB cannot find and run it.",
+    "q": "If a standalone `f.m` is in the current folder, MATLAB can find it without adding that folder to the search path.",
     "options": [
       "True",
       "False"
     ],
     "answer": 0,
-    "ar": "صح. وإلا ماتلاب ما بيلاقي الدالة."
+    "ar": "ماتلاب بيفتش في المجلد الحالي كمان. لو الملف في مجلد تاني، حط المجلد في المسار أو روح ليهو."
   },
   {
     "cat": "debug",
@@ -930,13 +930,13 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "tf",
-    "q": "The built-in function `tic` has no output and starts a timer used with `toc`.",
+    "q": "`tic` can start the timer only if you call it without assigning an output.",
     "options": [
       "True",
       "False"
     ],
-    "answer": 0,
-    "ar": "صح. حسب المحاضرة tic ما عندها مخرج."
+    "answer": 1,
+    "ar": "ممكن تستخدم tic ثم toc عادي. وممكن تحفظ بداية مؤقت محدد بـ timerVal = tic وبعدها تقيس الزمن بـ toc(timerVal)."
   },
   {
     "cat": "concept",
@@ -986,13 +986,13 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "tf",
-    "q": "A function with no input and no output consists of hard-coded information used in a specific procedure.",
+    "q": "A function with no input and no output has no visible effect when called.",
     "options": [
       "True",
       "False"
     ],
-    "answer": 0,
-    "ar": "صح. زي دالة بترسم شكل محدد."
+    "answer": 1,
+    "ar": "ممكن دالة بدون مداخل أو مخارج ترسم شكل أو تطبع رسالة. عدم وجود قيمة راجعة ما معناه ما بتعمل حاجة واضحة."
   },
   {
     "cat": "output",
@@ -1056,15 +1056,15 @@ var HUB_MODULE_4 = {
   },
   {
     "cat": "concept",
-    "q": "Which variables can a function access?",
+    "q": "Without globals or shared scope, which variables can a standalone function use directly?",
     "options": [
-      "Its own local variables and its input parameters (and global variables)",
-      "Only the variables of other functions",
-      "Not even its own input parameters",
-      "All the variables in the Workspace"
+      "Its input arguments and its local variables",
+      "Its local variables and the caller’s variables",
+      "The caller’s variables and all other locals",
+      "Its input arguments and all other locals"
     ],
     "answer": 0,
-    "ar": "الدالة ما بتقدر توصل لمتغيرات مساحة العمل إلا مداخلها أو المتغيرات العامة."
+    "ar": "الدالة المستقلة بتشوف مداخلها ومتغيراتها المحلية. متغيرات الدالة المستدعية ما بتظهر ليها تلقائياً."
   },
   {
     "cat": "tf",
@@ -1196,7 +1196,7 @@ var HUB_MODULE_4 = {
   },
   {
     "front": "صيغة الدالة",
-    "back": "function y = my_function(x). x مدخل، y مخرج. لازم تتكتب في ملف M باسم my_function.m. استدعاؤها: my_function(x)."
+    "back": "function y = my_function(x). x مدخل، y مخرج. لو دي الدالة الرئيسية القابلة للاستدعاء باسمها، احفظها في my_function.m. استدعاؤها: my_function(x)."
   },
   {
     "front": "تسمية الدالة",
