@@ -2,10 +2,10 @@
 
 /* wrap raw tables in lesson HTML so wide tables scroll sideways instead of clipping */
 function wrapTables(h){
-  return h.replace(/<table\b[^>]*>/g, function(m){ return '<div class="cs-wrap">' + m; }).replace(/<\/table>/g, '</table></div>').replace(/<code>([^<]{30,})<\/code>/g, '<code class="code-long">$1</code>');
+  return h.replace(/<table\b[^>]*>/g, function(m){ return '<p class="matlab-table-hint" hidden dir="rtl" lang="ar">↔ اسحب الجدول يمين أو يسار عشان تشوف باقي الأعمدة.</p><div class="cs-wrap">' + m; }).replace(/<\/table>/g, '</table></div>').replace(/<code>([^<]{30,})<\/code>/g, '<code class="code-long">$1</code>');
 }
 function markScrollable(){
-  document.querySelectorAll('.cs-wrap').forEach(function(w){ w.classList.toggle('scrollable', w.scrollWidth > w.clientWidth + 4); });
+  document.querySelectorAll('.cs-wrap').forEach(function(w){ var wide = w.scrollWidth > w.clientWidth + 4; w.classList.toggle('scrollable', wide); var hint = w.previousElementSibling; if (hint && hint.classList.contains('matlab-table-hint')) { hint.hidden = !wide; if (wide) { w.tabIndex = 0; w.setAttribute('role','region'); w.setAttribute('aria-label','جدول قابل للتمرير أفقياً'); } else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-label'); } } });
 }
 window.addEventListener('resize', markScrollable);
 function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
@@ -57,13 +57,17 @@ function highlightCode(txt){
 function enhanceCodeBlocks(){
   document.querySelectorAll('.code:not([data-done])').forEach(function(el){
     el.setAttribute('data-done', '1');
-    el.innerHTML = highlightCode(el.textContent);
+    var rawCode = el.textContent;
+    var isMatlab = !!el.closest('[data-subject="matlab"]');
+    el.innerHTML = highlightCode(rawCode);
     var btn = document.createElement('button');
-    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = isMatlab ? 'نسخ' : 'Copy';
     btn.addEventListener('click', function(){
-      var txt = el.innerText.replace(/^Copy\n?/, '');
-      if (navigator.clipboard) navigator.clipboard.writeText(txt);
-      btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500);
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(rawCode).then(function(){
+        btn.textContent = isMatlab ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(function(){ btn.textContent = isMatlab ? 'نسخ' : 'Copy'; }, 1500);
+      }).catch(function(){ btn.textContent = isMatlab ? 'تعذّر النسخ' : 'Copy failed'; });
     });
     el.appendChild(btn);
   });

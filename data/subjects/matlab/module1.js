@@ -1,6 +1,6 @@
 /* Module 1 content - rewritten Nov 30, 2026: Sudanese-style lesson verified against lecture1.ppt; 70-question bank (15 True/False, 20 syntax, 15 code-output, 10 debug, 10 concept); 25 flashcards */
 var HUB_MODULE_1 = {
-  "lessonHtml": "<h3>الشرح التفصيلي للمحاضرة ١</h3>\n<h3>١. شنو هو ماتلاب؟</h3>\n<p>ماتلاب (MATLAB) اختصار لـ <strong>Matrix Laboratory</strong> يعني مختبر المصفوفات: لغة برمجة عالية المستوى وبيئة حسابية تفاعلية للحسابات الهندسية والرياضية. يعني إيه عالية المستوى؟ يعني فوق لغات زي C و Pascal، وفيها مكتبات أدوات جاهزة اسمها <strong>Toolboxes</strong> بتوفر ليك شغل كتير. وأهم فكرة تحفظها من أول يوم: كل حاجة في ماتلاب مصفوفة، حتى الرقم الواحد بيتخزن كمصفوفة 1×1.</p>\n<div class=\"code\">Assembly  ---&gt;  High Level (C, Pascal)  ---&gt;  MATLAB (أعلى + Toolboxes)</div>\n<h3>٢. الشبابيك الأربعة بتاعة ماتلاب</h3>\n<table class=\"cs-table\"><thead><tr><th>الشباك</th><th>بيعمل شنو</th></tr></thead><tbody><tr><td><strong>Command Window</strong></td><td>بتكتب فيه الأوامر عند علامة المحث <code>&gt;&gt;</code> وبتشوف النتائج.</td></tr><tr><td><strong>Current Directory</strong></td><td>بيعرض ملفات مجلد الشغل الحالي وملفات الـ M-files.</td></tr><tr><td><strong>Workspace</strong></td><td>بيعرض كل المتغيرات الموجودة في الذاكرة وقيمها. <strong>تنبيه:</strong> دبل-كليك على أي متغير بيفتحه في <strong>Array Editor</strong> عشان تشوف عناصرو وتعدلها.</td></tr><tr><td><strong>Command History</strong></td><td>سجل كل الأوامر اللي اتنفذت قبل كدا.</td></tr></tbody></table>\n<p><strong>تنبيه:</strong> الأمر <code>diary</code> بيحفظ كل اللي بيظهر في Command Window في ملف نصي، مفيد لو عايز ترجع لجلسة قديمة.</p>\n<h3>٣. المتغيرات</h3>\n<ul><li><strong>ما في إعلان نوع:</strong> ما بتحتاج تكتب <code>int a; double b;</code> زي لغة C. بتكتب <code>x = 5;</code> وماتلاب بيفهم لوحدو.</li><li><strong>النوع الافتراضي:</strong> أي رقم بيتخزن <strong>double precision</strong> (دقة مزدوجة).</li><li><strong>العدد الواحد (Scalar):</strong> زي <code>x = 5;</code> بيتعامل كمصفوفة 1×1.</li><li><strong>قواعد الأسماء:</strong> اسم المتغير لازم يبدأ بحرف (<code>6x</code> مرفوض)، وينفع يحتوي أرقام وشرطة سفلية، وماتلاب بيفرق بين الحروف الكبيرة والصغيرة (<code>Total</code> غير <code>total</code>).</li></ul>\n<h3>٤. أوامر أساسية بتريّحك</h3>\n<ul><li><code>clc</code>: بينظف شباك الأوامر من المكتوب. <strong>تنبيه:</strong> ما بيمسح المتغيرات، دي بتفضل في الـ Workspace.</li><li><code>disp(x)</code>: بيعرض قيمة المتغير بدون ما يطبع اسمو قبليها.</li><li><code>%</code>: علامة التعليق، أي حاجة بعديها في السطر ماتلاب بيتجاهلها.</li><li><code>Ctrl+C</code>: بيوقف تنفيذ أي أمر شغال في الحال.</li></ul>\n<h3>٥. إنشاء المتجهات والمصفوفات</h3>\n<h4>أ. المتجه الصفي والعمودي</h4>\n<ul><li><strong>المتجه الصفي:</strong> عناصر بين أقواس مربعة مفصولة بمسافات أو فواصل: <code>x = [1 2 5 1]</code></li><li><strong>المتجه العمودي:</strong> بفصل العناصر بفاصلة منقوطة <code>y = [1; 2; 3]</code> أو بتقليب الصفي بعلامة المنقول <code>y = x'</code> فبتقلب الصفوف أعمدة.</li></ul>\n<h4>ب. المصفوفة ثنائية الأبعاد</h4>\n<p>العناصر في الصف الواحد بتتفصل بمسافات، والصفوف بتتفصل بفاصلة منقوطة:</p>\n<div class=\"code\">y = [1 2 3; 5 1 4; 3 2 -1]</div>\n<p><strong>تنبيه مهم:</strong> كل صف لازم يكون فيه نفس عدد العناصر. <code>x = [1 2 3; 4 5]</code> بيطلع خطأ أبعاد، لأن الصف الأول فيه 3 عناصر والتاني عنصرين.</p>\n<h4>ج. معامل النقطتين <code>:</code></h4>\n<ul><li><code>t = 1:10</code> ← متجه من 1 لحد 10 بزيادة افتراضية 1.</li><li><code>k = 2:-0.5:-1</code> ← الصيغة بداية : خطوة : نهاية، فيطلع <code>[2 1.5 1 0.5 0 -0.5 -1]</code>.</li><li><code>B = [1:4; 5:8]</code> ← مصفوفة 2×4: الصف الأول <code>[1 2 3 4]</code> والتاني <code>[5 6 7 8]</code>.</li></ul>\n<h4>د. دوال التوليد الجاهزة</h4>\n<ul><li><code>zeros(M,N)</code>: مصفوفة صفار. مثال: <code>zeros(1,3)</code> ← <code>[0 0 0]</code></li><li><code>ones(M,N)</code>: مصفوفة واحدات. مثال: <code>ones(1,3)</code> ← <code>[1 1 1]</code></li><li><code>rand(M,N)</code>: أرقام عشوائية بتوزيع منتظم على الفتحة (0,1).</li><li><code>linspace(x1,x2,N)</code>: N نقطة متساوية المسافة بين x1 و x2. مثال: <code>linspace(0, 4*pi, 100)</code>.</li></ul>\n<h3>٦. الفهرسة وتحديد العناصر</h3>\n<ul><li>الفهرسة بتبدأ من <strong>1</strong> مش من صفر زي لغة C.</li><li>الفهرس لازم يكون <strong>عدد صحيح موجب</strong>.</li></ul>\n<p>لو عندك المصفوفة <code>A = [3 5 3; 6 8 2; 2 7 3]</code>:</p>\n<ul><li><code>A(3,2)</code> ← العنصر في الصف 3 والعمود 2 = <code>7</code></li><li><code>A(2,:)</code> ← الصف التاني كامل = <code>[6 8 2]</code></li><li><code>A(:,2)</code> ← العمود التاني كامل</li><li><code>A(1:2,2)</code> ← عناصر الصف الأول والتاني في العمود التاني = <code>[5; 8]</code></li><li><code>A(6)</code> ← الفهرسة الخطية: العد بيكون عمود عمود (العمود الأول كامل وبعدين التاني)، فالعنصر السادس = <code>7</code></li></ul>\n<h4>أخطاء الفهرسة الشائعة</h4>\n<ul><li><code>A(0)</code> أو <code>A(-2)</code> ← <code>??? Subscript indices must either be real positive integers or logicals.</code></li><li><code>A(4,2)</code> في مصفوفة 3×3 ← <code>??? Index exceeds matrix dimensions.</code></li></ul>\n<h3>٧. تجميع المصفوفات</h3>\n<p>لو <code>x = [1 2]</code> و <code>y = [4 5]</code> و <code>z = [0 0]</code>:</p>\n<ul><li><code>A = [x y]</code> ← تجميع أفقي جنب بعض: <code>[1 2 4 5]</code> (لازم نفس عدد الصفوف).</li><li><code>B = [x ; y]</code> ← تجميع رأسي فوق بعض: مصفوفة 2×2 (لازم نفس عدد الأعمدة).</li></ul>\n<p><strong>الخطأ المتوقع:</strong> <code>C = [x y ; z]</code> ← الصف الأول طولو 4 عناصر و z فيها عنصرين بس، فيطلع:</p>\n<div class=\"code\">??? Error using ==&gt; vertcat\nCAT arguments dimensions are not consistent.</div>\n<h3>٨. العمليات على المصفوفات: الجبرية ضد العنصرية</h3>\n<h4>أ. العمليات الجبرية (Matrix Operations)</h4>\n<table class=\"cs-table\"><thead><tr><th>المعامل</th><th>الوظيفة</th><th>الشرط</th></tr></thead><tbody><tr><td><code>+</code></td><td>الجمع</td><td>نفس الأبعاد تمامًا</td></tr><tr><td><code>-</code></td><td>الطرح</td><td>نفس الأبعاد تمامًا</td></tr><tr><td><code>*</code></td><td>الضرب الجبري</td><td>عدد أعمدة الأولى = عدد صفوف الثانية</td></tr><tr><td><code>/</code></td><td>القسمة الجبرية</td><td>قسمة مصفوفات خطية</td></tr><tr><td><code>^</code></td><td>الأس الجبري</td><td><strong>المصفوفة لازم تكون مربعة (N×N)</strong></td></tr><tr><td><code>'</code></td><td>المنقول المرافق (Conjugate Transpose)</td><td>قلب الصفوف أعمدة</td></tr></tbody></table>\n<p><strong>تنبيه:</strong> الضرب الجبري ما تبديلي: <code>A*B</code> غير <code>B*A</code> في الغالب، لأن كل عنصر في الناتج بيتجمع من صف في عمود بالترتيب.</p>\n<h4>ب. العمليات العنصرية (بالنقطة)</h4>\n<p>لو عايز العملية تتم بين كل عنصر والعنصر المقابل ليه، حط نقطة قبل المعامل: <code>.*</code> للضرب و <code>./</code> للقسمة و <code>.^</code> للأس. الشرط الوحيد: المصفوفتين بنفس الأبعاد تمامًا. و <code>A.*B</code> هنا يساوي <code>B.*A</code> عادي.</p>\n<h4>ج. أخطاء نسيان النقطة (أشهر أخطاء المحاضرة)</h4>\n<ul><li><code>K = x^2</code> على متجه ← <code>??? Error using ==&gt; mpower Matrix must be square.</code> الصح: <code>x.^2</code></li><li><code>B = x * y</code> لمتجهين بنفس الحجم ← <code>??? Error using ==&gt; mtimes Inner matrix dimensions must agree.</code> الصح: <code>x.*y</code></li></ul>\n<h4>د. مثال محلول من المحاضرة</h4>\n<p>لو <code>A = [1 2 3; 5 1 4; 3 2 -1]</code>، بنجيب الصف الأول والتالت:</p>\n<ul><li><code>x = A(1,:)</code> ← <code>[1 2 3]</code></li><li><code>y = A(3,:)</code> ← <code>[3 2 -1]</code></li></ul>\n<p>وبعدين العمليات العنصرية:</p>\n<ul><li><code>b = x .* y</code> ← <code>[1*3, 2*2, 3*(-1)]</code> = <code>[3 4 -3]</code></li><li><code>c = x ./ y</code> ← <code>[1/3, 2/2, 3/(-1)]</code> = <code>[0.33 1 -3]</code></li><li><code>d = x .^ 2</code> ← <code>[1 4 9]</code></li></ul>\n<p><strong>ملاحظة:</strong> في نسخة السلايدات y مطبوعة <code>[3 4 -1]</code> والناتج <code>[3 8 -3]</code>، لكن ده بيتعارض مع مصفوفة A المكتوبة في نفس السلايد. حسب A كما هي مكتوبة، الصح <code>[3 2 -1]</code> والناتج <code>[3 4 -3]</code>.</p>\n<h3>٩. تطبيق: linspace مع الدوال</h3>\n<div class=\"code\">x = linspace(0, 4*pi, 100);\ny = sin(x);\ny1 = exp(-x/3);\ny2 = y .* y1;   % لازم نقطة: y*y1 بيطلع خطأ mtimes</div>\n<p>الفكرة: بنولد 100 نقطة بين 0 و 4π، وبعدين بنطبق الدوال على المتجه كله مرة واحدة، والضرب بين متجهين بنفس الطول لازم يكون عنصري.</p>\n<h3>١٠. العوامل العلائقية والمنطقية</h3>\n<ul><li>العلائقية: <code>==</code> يساوي، <code>~=</code> ما يساوي، <code>&lt;</code> أصغر، <code>&gt;</code> أكبر، <code>&lt;=</code> و <code>&gt;=</code>. النتيجة دايمًا <code>1</code> (صح) أو <code>0</code> (غلط).</li><li>المنطقية: <code>&amp;</code> يعني AND و <code>|</code> يعني OR، وبتشتغل عنصر بعنصر.</li></ul>\n<p><strong>تنبيه:</strong> المقارنة بتتكتب بعلامتين <code>==</code>. العلامة الواحدة <code>=</code> للتخزين والإسناد بس، وكتابة <code>if x = 5</code> غلط.</p>\n<h3>١١. المساعدة: help و lookfor</h3>\n<ul><li><code>help functionname</code>: بيجيب توثيق دالة تعرف اسمها، زي <code>help linspace</code>.</li><li><code>lookfor keyword</code>: بيدور بكلمة مفتاحية لما تكون ما عارف اسم الدالة بالضبط.</li></ul>",
+  "lessonHtml": "<h3>الشرح التفصيلي للمحاضرة ١</h3>\n<h3>١. شنو هو ماتلاب؟</h3>\n<p>ماتلاب (MATLAB) اختصار لـ <strong>Matrix Laboratory</strong> يعني مختبر المصفوفات: لغة برمجة عالية المستوى وبيئة حسابية تفاعلية للحسابات الهندسية والرياضية. يعني إيه عالية المستوى؟ يعني فوق لغات زي C و Pascal، وفيها مكتبات أدوات جاهزة اسمها <strong>Toolboxes</strong> بتوفر ليك شغل كتير. وأهم فكرة تحفظها من أول يوم: كل حاجة في ماتلاب مصفوفة، حتى الرقم الواحد بيتخزن كمصفوفة 1×1.</p>\n<div class=\"code\">Assembly  ---&gt;  High Level (C, Pascal)  ---&gt;  MATLAB (أعلى + Toolboxes)</div>\n<h3>٢. الشبابيك الأربعة بتاعة ماتلاب</h3>\n<table class=\"cs-table\"><thead><tr><th>الشباك</th><th>بيعمل شنو</th></tr></thead><tbody><tr><td><strong>Command Window</strong></td><td>بتكتب فيه الأوامر عند علامة المحث <code>&gt;&gt;</code> وبتشوف النتائج.</td></tr><tr><td><strong>Current Directory</strong></td><td>بيعرض ملفات مجلد الشغل الحالي وملفات الـ M-files.</td></tr><tr><td><strong>Workspace</strong></td><td>بيعرض كل المتغيرات الموجودة في الذاكرة وقيمها. <strong>تنبيه:</strong> دبل-كليك على أي متغير بيفتحه في <strong>Array Editor</strong> عشان تشوف عناصرو وتعدلها.</td></tr><tr><td><strong>Command History</strong></td><td>سجل كل الأوامر اللي اتنفذت قبل كدا.</td></tr></tbody></table>\n<p><strong>تنبيه:</strong> الأمر <code>diary</code> بيحفظ كل اللي بيظهر في Command Window في ملف نصي، مفيد لو عايز ترجع لجلسة قديمة.</p>\n<h3>٣. المتغيرات</h3>\n<ul><li><strong>ما في إعلان نوع:</strong> ما بتحتاج تكتب <code>int a; double b;</code> زي لغة C. بتكتب <code>x = 5;</code> وماتلاب بيفهم لوحدو.</li><li><strong>النوع الافتراضي:</strong> أي رقم بيتخزن <strong>double precision</strong> (دقة مزدوجة).</li><li><strong>العدد الواحد (Scalar):</strong> زي <code>x = 5;</code> بيتعامل كمصفوفة 1×1.</li><li><strong>قواعد الأسماء:</strong> اسم المتغير لازم يبدأ بحرف (<code>6x</code> مرفوض)، وينفع يحتوي أرقام وشرطة سفلية، وماتلاب بيفرق بين الحروف الكبيرة والصغيرة (<code>Total</code> غير <code>total</code>).</li></ul>\n<h3>٤. أوامر أساسية بتريّحك</h3>\n<ul><li><code>clc</code>: بينظف شباك الأوامر من المكتوب. <strong>تنبيه:</strong> ما بيمسح المتغيرات، دي بتفضل في الـ Workspace.</li><li><code>disp(x)</code>: بيعرض قيمة المتغير بدون ما يطبع اسمو قبليها.</li><li><code>%</code>: علامة التعليق، أي حاجة بعديها في السطر ماتلاب بيتجاهلها.</li><li><code>Ctrl+C</code>: بيوقف تنفيذ أي أمر شغال في الحال.</li></ul>\n<h3>٥. إنشاء المتجهات والمصفوفات</h3>\n<h4>أ. المتجه الصفي والعمودي</h4>\n<ul><li><strong>المتجه الصفي:</strong> عناصر بين أقواس مربعة مفصولة بمسافات أو فواصل: <code>x = [1 2 5 1]</code></li><li><strong>المتجه العمودي:</strong> بفصل العناصر بفاصلة منقوطة <code>y = [1; 2; 3]</code> أو بتقليب الصفي بعلامة المنقول <code>y = x'</code> فبتقلب الصفوف أعمدة.</li></ul>\n<h4>ب. المصفوفة ثنائية الأبعاد</h4>\n<p>العناصر في الصف الواحد بتتفصل بمسافات، والصفوف بتتفصل بفاصلة منقوطة:</p>\n<div class=\"code\">y = [1 2 3; 5 1 4; 3 2 -1]</div>\n<p><strong>تنبيه مهم:</strong> كل صف لازم يكون فيه نفس عدد العناصر. <code>x = [1 2 3; 4 5]</code> بيطلع خطأ أبعاد، لأن الصف الأول فيه 3 عناصر والتاني عنصرين.</p>\n<h4>ج. معامل النقطتين <code>:</code></h4>\n<ul><li><code>t = 1:10</code> ← متجه من 1 لحد 10 بزيادة افتراضية 1.</li><li><code>k = 2:-0.5:-1</code> ← الصيغة بداية : خطوة : نهاية، فيطلع <code>[2 1.5 1 0.5 0 -0.5 -1]</code>.</li><li><code>B = [1:4; 5:8]</code> ← مصفوفة 2×4: الصف الأول <code>[1 2 3 4]</code> والتاني <code>[5 6 7 8]</code>.</li></ul>\n<h4>د. دوال التوليد الجاهزة</h4>\n<ul><li><code>zeros(M,N)</code>: مصفوفة صفار. مثال: <code>zeros(1,3)</code> ← <code>[0 0 0]</code></li><li><code>ones(M,N)</code>: مصفوفة واحدات. مثال: <code>ones(1,3)</code> ← <code>[1 1 1]</code></li><li><code>rand(M,N)</code>: أرقام عشوائية بتوزيع منتظم على الفتحة (0,1).</li><li><code>linspace(x1,x2,N)</code>: N نقطة متساوية المسافة بين x1 و x2. مثال: <code>linspace(0, 4*pi, 100)</code>.</li></ul>\n<h3>٦. الفهرسة وتحديد العناصر</h3>\n<ul><li>الفهرسة بتبدأ من <strong>1</strong> مش من صفر زي لغة C.</li><li>لو الفهرس رقمي لازم يكون <strong>عدد صحيح موجب</strong>. ممكن كمان تستعمل فهرس منطقي: <code>A(A &gt; 5)</code> بيختار العناصر اللي الشرط فيها صحيح.</li></ul>\n<p>لو عندك المصفوفة <code>A = [3 5 3; 6 8 2; 2 7 3]</code>:</p>\n<ul><li><code>A(3,2)</code> ← العنصر في الصف 3 والعمود 2 = <code>7</code></li><li><code>A(2,:)</code> ← الصف التاني كامل = <code>[6 8 2]</code></li><li><code>A(:,2)</code> ← العمود التاني كامل</li><li><code>A(1:2,2)</code> ← عناصر الصف الأول والتاني في العمود التاني = <code>[5; 8]</code></li><li><code>A(6)</code> ← الفهرسة الخطية: العد بيكون عمود عمود (العمود الأول كامل وبعدين التاني)، فالعنصر السادس = <code>7</code></li></ul>\n<h4>أخطاء الفهرسة الشائعة</h4>\n<ul><li><code>A(0)</code> أو <code>A(-2)</code> ← <code>??? Subscript indices must either be real positive integers or logicals.</code></li><li><code>A(4,2)</code> في مصفوفة 3×3 ← <code>??? Index exceeds matrix dimensions.</code></li></ul>\n<h3>٧. تجميع المصفوفات</h3>\n<p>لو <code>x = [1 2]</code> و <code>y = [4 5]</code> و <code>z = [0 0]</code>:</p>\n<ul><li><code>A = [x y]</code> ← تجميع أفقي جنب بعض: <code>[1 2 4 5]</code> (لازم نفس عدد الصفوف).</li><li><code>B = [x ; y]</code> ← تجميع رأسي فوق بعض: مصفوفة 2×2 (لازم نفس عدد الأعمدة).</li></ul>\n<p><strong>الخطأ المتوقع:</strong> <code>C = [x y ; z]</code> ← الصف الأول طولو 4 عناصر و z فيها عنصرين بس، فيطلع:</p>\n<div class=\"code\">??? Error using ==&gt; vertcat\nCAT arguments dimensions are not consistent.</div>\n<h3>٨. العمليات على المصفوفات: الجبرية ضد العنصرية</h3>\n<h4>أ. العمليات الجبرية (Matrix Operations)</h4>\n<table class=\"cs-table\"><thead><tr><th>المعامل</th><th>الوظيفة</th><th>الشرط</th></tr></thead><tbody><tr><td><code>+</code></td><td>الجمع</td><td>أبعاد متوافقة</td></tr><tr><td><code>-</code></td><td>الطرح</td><td>أبعاد متوافقة</td></tr><tr><td><code>*</code></td><td>الضرب الجبري</td><td>عدد أعمدة الأولى = عدد صفوف الثانية، إلا لو واحد من الطرفين قيمة قياسية</td></tr><tr><td><code>/</code></td><td>القسمة الجبرية</td><td>قسمة مصفوفات خطية</td></tr><tr><td><code>^</code></td><td>الأس الجبري</td><td><strong>المصفوفة لازم تكون مربعة (N×N)</strong></td></tr><tr><td><code>'</code></td><td>المنقول المرافق (Conjugate Transpose)</td><td>قلب الصفوف أعمدة</td></tr></tbody></table>\n<p><strong>تنبيه:</strong> لو واحد من الطرفين قيمة قياسية، بتضرب كل عنصر في الطرف التاني: <code>2*[1 2] = [2 4]</code>. أما ضرب مصفوفتين غير قياسيتين فغالباً ما تبديلي: <code>A*B</code> غير <code>B*A</code> في الغالب، لأن كل عنصر في الناتج بيتجمع من صف في عمود بالترتيب.</p>\n<h4>ب. العمليات العنصرية (بالنقطة)</h4>\n<p>لو عايز العملية تتم بين كل عنصر والعنصر المقابل ليه، حط نقطة قبل المعامل: <code>.*</code> للضرب و <code>./</code> للقسمة و <code>.^</code> للأس. في الجمع والطرح والعمليات العنصرية، الأبعاد لازم تكون متوافقة: في كل بُعد، المقاسان يا متساويين يا واحد منهم 1. ماتلاب بيوسّع البُعد اللي مقاسو 1 تلقائياً. مثلاً <code>[1; 2] + [10 20]</code> بتدي <code>[11 21; 12 22]</code>. و <code>A.*B</code> هنا يساوي <code>B.*A</code> عادي.</p>\n<h4>ج. أخطاء نسيان النقطة (أشهر أخطاء المحاضرة)</h4>\n<ul><li><code>K = x^2</code> على متجه ← <code>??? Error using ==&gt; mpower Matrix must be square.</code> الصح: <code>x.^2</code></li><li><code>B = x * y</code> لمتجهين بنفس الحجم ← <code>??? Error using ==&gt; mtimes Inner matrix dimensions must agree.</code> الصح: <code>x.*y</code></li></ul>\n<h4>د. مثال محلول من المحاضرة</h4>\n<p>لو <code>A = [1 2 3; 5 1 4; 3 2 -1]</code>، بنجيب الصف الأول والتالت:</p>\n<ul><li><code>x = A(1,:)</code> ← <code>[1 2 3]</code></li><li><code>y = A(3,:)</code> ← <code>[3 2 -1]</code></li></ul>\n<p>وبعدين العمليات العنصرية:</p>\n<ul><li><code>b = x .* y</code> ← <code>[1*3, 2*2, 3*(-1)]</code> = <code>[3 4 -3]</code></li><li><code>c = x ./ y</code> ← <code>[1/3, 2/2, 3/(-1)]</code> = <code>[0.33 1 -3]</code></li><li><code>d = x .^ 2</code> ← <code>[1 4 9]</code></li></ul>\n<p><strong>ملاحظة:</strong> في نسخة السلايدات y مطبوعة <code>[3 4 -1]</code> والناتج <code>[3 8 -3]</code>، لكن ده بيتعارض مع مصفوفة A المكتوبة في نفس السلايد. حسب A كما هي مكتوبة، الصح <code>[3 2 -1]</code> والناتج <code>[3 4 -3]</code>.</p>\n<h3>٩. تطبيق: linspace مع الدوال</h3>\n<div class=\"code\">x = linspace(0, 4*pi, 100);\ny = sin(x);\ny1 = exp(-x/3);\ny2 = y .* y1;   % لازم نقطة: y*y1 بيطلع خطأ mtimes</div>\n<p>الفكرة: بنولد 100 نقطة بين 0 و 4π، وبعدين بنطبق الدوال على المتجه كله مرة واحدة، والضرب بين متجهين بنفس الطول لازم يكون عنصري.</p>\n<h3>١٠. العوامل العلائقية والمنطقية</h3>\n<ul><li>العلائقية: <code>==</code> يساوي، <code>~=</code> ما يساوي، <code>&lt;</code> أصغر، <code>&gt;</code> أكبر، <code>&lt;=</code> و <code>&gt;=</code>. النتيجة دايمًا <code>1</code> (صح) أو <code>0</code> (غلط).</li><li>المنطقية: <code>&amp;</code> يعني AND و <code>|</code> يعني OR، وبتشتغل عنصر بعنصر.</li></ul>\n<p><strong>تنبيه:</strong> المقارنة بتتكتب بعلامتين <code>==</code>. العلامة الواحدة <code>=</code> للتخزين والإسناد بس، وكتابة <code>if x = 5</code> غلط.</p>\n<h3>١١. المساعدة: help و lookfor</h3>\n<ul><li><code>help functionname</code>: بيجيب توثيق دالة تعرف اسمها، زي <code>help linspace</code>.</li><li><code>lookfor keyword</code>: بيدور بكلمة مفتاحية لما تكون ما عارف اسم الدالة بالضبط.</li></ul>",
   "questions": [
   {
     "cat": "tf",
@@ -108,15 +108,15 @@ var HUB_MODULE_1 = {
   },
   {
     "cat": "concept",
-    "q": "For A*B to be defined, the number of ________ of A must equal the number of ________ of B.",
+    "q": "If neither A nor B is a scalar, which dimensions must match for `A*B`?",
     "options": [
-      "rows, columns",
-      "columns, rows",
-      "rows, rows",
-      "columns, columns"
+      "Rows of A and columns of B",
+      "Columns of A and rows of B",
+      "Rows of A and rows of B",
+      "Columns of A and columns of B"
     ],
     "answer": 1,
-    "ar": "كل عنصر في الناتج بيتجمع من صف كامل في عمود كامل، فلازم طولهم يتطابق."
+    "ar": "ضرب مصفوفتين غير قياسيتين يحتاج طول صف A يساوي طول عمود B. لو واحد فيهم قيمة قياسية، الضرب بيضرب كل عنصر فيها: 2*[1 2] = [2 4]."
   },
   {
     "cat": "tf",
@@ -385,28 +385,29 @@ var HUB_MODULE_1 = {
     "ar": "ضرب عنصري: 1×3=3 و 2×2=4 و 3×(-1)=-3."
   },
   {
-    "cat": "debug",
-    "q": "Which expression multiplies two 1 × 100 vectors `y` and `y1` element by element?",
+    "cat": "output",
+    "q": "بعد التعريف في الكود، شنو ناتج `u*v`؟",
     "options": [
-      "`y * y1`",
-      "`y / y1`",
-      "`y .* y1`",
-      "`y ^ y1`"
+      "`[8 15]`",
+      "`23`",
+      "`[8 10; 12 15]`",
+      "`[8 12; 10 15]`"
     ],
     "answer": 2,
-    "ar": "عشان تضرب كل نقطة في مقابلتها لازم الضرب العنصري .*؛ النجمة الوحدها بتطلع خطأ mtimes."
+    "ar": "حجم u هو 2×1 وحجم v هو 1×2. الناتج 2×2: الصف الأول يساوي 2 ضرب v والتاني 3 ضرب v.",
+    "code": "u = [2; 3];\nv = [4 5];"
   },
   {
     "cat": "concept",
-    "q": "The command `lookfor` is used to ________.",
+    "q": "You need a function related to matrix inverses but do not know its name. Which command starts the search?",
     "options": [
-      "show the full help of a known function",
-      "search for a keyword when you do not know the function name",
-      "close MATLAB",
-      "clear the Command Window"
+      "`help inv`",
+      "`lookfor inverse`",
+      "`find(inverse)`",
+      "`diary inverse`"
     ],
     "answer": 1,
-    "ar": "help لازم تعرف اسم الدالة، لكن lookfor بتدور بأي كلمة مفتاحية."
+    "ar": "lookfor بيبحث بالكلمة المفتاحية. help inv مناسب بعد ما تعرف اسم الدالة."
   },
   {
     "cat": "tf",
@@ -526,13 +527,13 @@ var HUB_MODULE_1 = {
   },
   {
     "cat": "tf",
-    "q": "The `help` command is used to search for functions by keyword when you do not know the exact name.",
+    "q": "`help plot` draws an example graph in a new figure.",
     "options": [
       "True",
       "False"
     ],
     "answer": 1,
-    "ar": "البحث بالكلمة المفتاحية عمل lookfor، أما help لازم تعطيها اسم دالة تعرفو."
+    "ar": "help plot بعرض توثيق الأمر في نافذة الأوامر، ما بنفذ الرسم."
   },
   {
     "cat": "syntax",
@@ -618,25 +619,25 @@ var HUB_MODULE_1 = {
   },
   {
     "cat": "tf",
-    "q": "`linspace(0, 1, 5)` produces exactly 5 equally spaced values between 0 and 1.",
+    "q": "The spacing between adjacent values in `linspace(0,1,5)` is 0.25.",
     "options": [
       "True",
       "False"
     ],
     "answer": 0,
-    "ar": "linspace بتحدد البداية والنهاية وعدد النقاط، والمسافات بتطلع متساوية."
+    "ar": "خمس نقاط بين 0 و1 معناها أربع مسافات، فكل مسافة تساوي 1/4."
   },
   {
     "cat": "syntax",
-    "q": "The function ________ generates exactly N equally spaced points between two values.",
+    "q": "Which expression generates the row vector `[3 2 1 0]`?",
     "options": [
-      "the colon operator `:`",
-      "`linspace`",
-      "`range`",
-      "`space`"
+      "`linspace(0,3,4)`",
+      "`linspace(3,0,4)`",
+      "`linspace(3,0,3)`",
+      "`3:1:0`"
     ],
     "answer": 1,
-    "ar": "linspace(bidaya, nihaya, N) بتولد N نقطة متساوية المسافة بين القيمتين."
+    "ar": "حدّد البداية 3 والنهاية 0 وعدد النقاط 4. الخطوة هنا سالبة، فالنقاط مرتبة تنازلياً."
   },
   {
     "cat": "output",
@@ -802,15 +803,377 @@ var HUB_MODULE_1 = {
   },
   {
     "cat": "syntax",
-    "q": "The command ________ searches the documentation for a keyword when the exact function name is unknown.",
+    "q": "Which assignment updates only the second element of a row vector `v = [4 6 8]` to 10?",
     "options": [
-      "`help`",
-      "`find`",
-      "`lookfor`",
-      "`search`"
+      "`v = 10`",
+      "`v(1) = 10`",
+      "`v(2) = 10`",
+      "`v(3) = 10`"
     ],
     "answer": 2,
-    "ar": "lookfor كلمة بتدور على كل الدوال المتعلقة بالكلمة دي."
+    "ar": "إسناد قيمة إلى v(2) بغيّر موقع واحد فقط، فالمتجه بيبقى [4 10 8]."
+  },
+  {
+    "cat": "concept",
+    "q": "فريق محتاج ينفّذ عمليات مصفوفات باستخدام أوامر جاهزة بدل ما يكتبها من الصفر. شنو الوصف البناسب MATLAB؟",
+    "options": [
+      "محرر نصوص بس من غير حسابات",
+      "لغة تجميع بتحتاج تعليمات المعالج",
+      "برنامج عرض بيقرأ النتائج من ملفات",
+      "لغة عالية المستوى فيها دوال وحزم متخصصة"
+    ],
+    "answer": 3,
+    "ar": "في MATLAB أوامر عالية المستوى وحزم متخصصة بتوفّر عليك كتابة الحسابات من الصفر."
+  },
+  {
+    "cat": "concept",
+    "q": "نفّذت أوامر قبل شوية، وعايز ترجع لأمر بعينو وتعدّلو. وين تمشي أول؟",
+    "options": [
+      "Workspace",
+      "Command History",
+      "Current Folder",
+      "Array Editor"
+    ],
+    "answer": 1,
+    "ar": "Command History بعرض الأوامر السابقة. Workspace بعرض المتغيرات، ما سجل الأوامر."
+  },
+  {
+    "cat": "concept",
+    "q": "لقيت المتغير A في Workspace. كيف تفتح عرض جدولي عشان تراجع خاناتو؟",
+    "options": [
+      "اكتب اسم المجلد في Command History",
+      "نفّذ `clc` في نافذة الأوامر",
+      "اقفل نافذة Current Folder",
+      "اضغط مرتين على A في Workspace"
+    ],
+    "answer": 3,
+    "ar": "الضغط مرتين على المتغير بيفتح محرر المتغيرات، فبتشوف بياناتو كجدول."
+  },
+  {
+    "cat": "debug",
+    "q": "عايز تتأكد إن ملف شغلك موجود في المجلد الحالي، لكنك بتفتش عنه في Workspace. وين المكان المناسب؟",
+    "options": [
+      "Command History",
+      "Variable Editor",
+      "Current Folder",
+      "Command Window output"
+    ],
+    "answer": 2,
+    "ar": "Workspace فيها القيم المخزنة كمتغيرات، لكن Current Folder بتعرض الملفات والمجلدات."
+  },
+  {
+    "cat": "output",
+    "q": "بعد تنفيذ `x = 5; x1 = 2;`، شنو وضع المتغيرين؟",
+    "options": [
+      "اتخزنوا كقيمتين منفصلتين من نوع double",
+      "اتخزنوا كعنصرين في نفس المتجه",
+      "ما اتخزنوا لأن السطرين فيهم `;`",
+      "اتخزنوا كقيمتين نصيتين"
+    ],
+    "answer": 0,
+    "ar": "الأسماء مختلفة، وكل إسناد عمل متغير قياسي مستقل. الفاصلة المنقوطة بتكتم العرض بس."
+  },
+  {
+    "cat": "syntax",
+    "q": "عايز مصفوفة فيها الصف الأول `[1 2 3]` والصف التاني `[5 1 4]`. تختار شنو؟",
+    "options": [
+      "`[1 2 3; 5 1 4]`",
+      "`[1 2 3 5 1 4]`",
+      "`[1;2;3;5;1;4]`",
+      "`[1 5;2 1;3 4]`"
+    ],
+    "answer": 0,
+    "ar": "الفاصلة المنقوطة جوه الأقواس تفصل الصفوف؛ الفراغ يفصل العناصر جوه نفس الصف."
+  },
+  {
+    "cat": "output",
+    "q": "لو `u = [4; -1; 0]` قيم حقيقية، شنو ناتج `u'`؟",
+    "options": [
+      "`[4; -1; 0]`",
+      "`[0 -1 4]`",
+      "`[4 -1 0]`",
+      "`[-4 1 0]`"
+    ],
+    "answer": 2,
+    "ar": "المنقول بيحوّل العمود إلى صف بنفس الترتيب. القيم الحقيقية ما بتتغير إشارتها."
+  },
+  {
+    "cat": "output",
+    "q": "شنو بيطلع من `2:-0.5:0.7`؟",
+    "options": [
+      "`[2 1.5 1 0.7]`",
+      "`[2 1.5 1]`",
+      "`[2 1.5 1 0.5]`",
+      "`[2 1.3]`"
+    ],
+    "answer": 1,
+    "ar": "الخطوة ثابتة ناقص نص. بعد 1 القيمة الجاية 0.5، ودي بتتجاوز حد 0.7، فبتتوقف عند 1."
+  },
+  {
+    "cat": "output",
+    "q": "شنو ناتج `[1:3; 4:6]`؟",
+    "options": [
+      "`[1 2 3 4 5 6]`",
+      "`[1 4; 2 5; 3 6]`",
+      "`[1 2 3; 4 5 6]`",
+      "`[1 3; 4 6]`"
+    ],
+    "answer": 2,
+    "ar": "النقطتين بتولد كل متجه كامل. الفاصلة المنقوطة بتخلي المتجه التاني صف تحت الأول."
+  },
+  {
+    "cat": "syntax",
+    "q": "محتاج عمود طويل فيه أربعة آحاد، ما صف. تكتب شنو؟",
+    "options": [
+      "`ones(1,4)`",
+      "`ones(4,1)`",
+      "`ones(4,4)`",
+      "`zeros(4,1)`"
+    ],
+    "answer": 1,
+    "ar": "4 عدد الصفوف و1 عدد الأعمدة؛ ones بتملأ العمود بالآحاد."
+  },
+  {
+    "cat": "concept",
+    "q": "شنو المضمون في كل تشغيل للأمر `rand(2,3)`؟",
+    "options": [
+      "مصفوفة 2×3 وقيمها بين صفر وواحد",
+      "مصفوفة 3×2 وقيمها أعداد صحيحة",
+      "نفس المصفوفة بالضبط مهما كانت حالة المولّد",
+      "مجموع كل صف لازم يكون 1"
+    ],
+    "answer": 0,
+    "ar": "rand بتولد أرقام عشوائية موزعة بانتظام بين 0 و1. الأبعاد ثابتة لكن القيم ما مضمونة تتكرر."
+  },
+  {
+    "cat": "output",
+    "q": "لو `A = [3 5 3;6 8 2;2 7 3]`، شنو ناتج `A(:,end)`؟",
+    "options": [
+      "`[2 7 3]`",
+      "`[2;8;7]`",
+      "`[3 5 3]`",
+      "`[3;2;3]`"
+    ],
+    "answer": 3,
+    "ar": "النقطتين في مكان الصف بتاخد كل الصفوف؛ end في مكان العمود معناها العمود الأخير."
+  },
+  {
+    "cat": "output",
+    "q": "لو `A = [3 5 3;6 8 2;2 7 3]`، شنو ناتج `A(A>6)` بالترتيب؟",
+    "options": [
+      "`[8;7]`",
+      "`[7;8]`",
+      "`[6;8;7]`",
+      "`[5;8;7]`"
+    ],
+    "answer": 0,
+    "ar": "الشرط أكبر من 6 ما بشمل 6. الفهرسة المنطقية بتمشي عمود عمود وتاخد 8 ثم 7."
+  },
+  {
+    "cat": "debug",
+    "q": "المطلوب تجيب عناصر الصف التاني من العمود التالت للأول. كتبت `A(2,1:3)` فطلع الترتيب معكوس. شنو التصحيح؟",
+    "options": [
+      "`A(3:-1:1,2)`",
+      "`A(2,3:-1:1)`",
+      "`A(2,3:1)`",
+      "`A(2,1:-1:3)`"
+    ],
+    "answer": 1,
+    "ar": "ثبّت فهرس الصف عند 2، ومرّ على الأعمدة 3 ثم 2 ثم 1 بخطوة ناقص واحد."
+  },
+  {
+    "cat": "debug",
+    "q": "لو `x=[1 2]; y=[4 5]; z=[9 8];`، عايز تحط z تحت `[x y]` وتكمّل الصف التاني بأصفار. أي كتابة شغالة؟",
+    "options": [
+      "`[x y; z 0 0]`",
+      "`[x y; z 0]`",
+      "`[x y; z]`",
+      "`[x y; z 0 0 0]`"
+    ],
+    "answer": 0,
+    "ar": "الصف الفوق فيه 4 عناصر. إضافة صفرين بعد z بتخلي طول الصف التحت 4 برضو."
+  },
+  {
+    "cat": "debug",
+    "q": "عندك `u=[1;2]` و `v=[3;4;5]`. أي طريقة بتجمعهم في عمود واحد من 5 عناصر؟",
+    "options": [
+      "`[u;v]`",
+      "`[u v]`",
+      "`[u.';v.']`",
+      "`u+v`"
+    ],
+    "answer": 0,
+    "ar": "التجميع الرأسي يحتاج نفس عدد الأعمدة، وهنا الاتنين عمود واحد. الأفقي بيحتاج نفس عدد الصفوف."
+  },
+  {
+    "cat": "output",
+    "q": "شنو ناتج `3 * [1 -2; 0 5]`؟",
+    "options": [
+      "`[4 1;3 8]`",
+      "`[3 -6;0 15]`",
+      "`[1 -6;0 5]`",
+      "خطأ في الأبعاد"
+    ],
+    "answer": 1,
+    "ar": "3 قيمة قياسية، فبتضرب كل عنصر من المصفوفة وما محتاجين شرط أبعاد الضرب بين مصفوفتين غير قياسيتين."
+  },
+  {
+    "cat": "output",
+    "q": "لو `A=[2 1;0 3]` و `B=[1;4]`، شنو ناتج `A*B`؟",
+    "options": [
+      "`[2;12]`",
+      "`[4;7]`",
+      "`[6 12]`",
+      "`[6;12]`"
+    ],
+    "answer": 3,
+    "ar": "صف A الأول في B بيدي 2×1+1×4=6، والتاني بيدي 0×1+3×4=12. الناتج عمود."
+  },
+  {
+    "cat": "output",
+    "q": "لو `A=[2 1;0 3]` و `B=[1 4;2 1]`، شنو ناتج `A-B`؟",
+    "options": [
+      "`[1 -3;-2 2]`",
+      "`[3 5;2 4]`",
+      "`[-1 3;2 -2]`",
+      "`[1 -2;-3 2]`"
+    ],
+    "answer": 0,
+    "ar": "الطرح عنصر مقابل عنصر. مثلاً في الصف الأول العمود التاني عندنا 1 ناقص 4 = −3."
+  },
+  {
+    "cat": "output",
+    "q": "شنو ناتج `[12 10 8] ./ [3 5 2]`؟",
+    "options": [
+      "`[36 50 16]`",
+      "`[9 5 6]`",
+      "`[0.25 0.5 0.25]`",
+      "`[4 2 4]`"
+    ],
+    "answer": 3,
+    "ar": "القسمة بالنقطة: 12÷3، بعدين 10÷5، بعدين 8÷2."
+  },
+  {
+    "cat": "output",
+    "q": "شنو ناتج `[1; 3] + [4 6]` مع التوسيع التلقائي؟",
+    "options": [
+      "`[5;9]`",
+      "`[5 7;7 9]`",
+      "`[5 9]`",
+      "الأبعاد ما متوافقة"
+    ],
+    "answer": 1,
+    "ar": "عمود 2×1 مع صف 1×2 بيتمددوا لجدول 2×2: أضف الصف [4 6] لكل عنصر في العمود."
+  },
+  {
+    "cat": "debug",
+    "q": "`u=[1 2 3]; v=[4 5 6];`، والمطلوب متجه جداءات بطول 3. أي إصلاح يدي النتيجة المطلوبة؟",
+    "options": [
+      "`u * v'`",
+      "`u' * v`",
+      "`u .* v`",
+      "`u .^ v`"
+    ],
+    "answer": 2,
+    "ar": "u.*v بيحسب [4 10 18]. ‏u*v' بيدي عدد واحد، وu'*v مصفوفة 3×3."
+  },
+  {
+    "cat": "output",
+    "q": "لو `A = [1 2 3;5 1 4;3 2 -1]`، شنو ناتج `A(1,:) .* A(3,:)`؟",
+    "options": [
+      "`[3 8 -3]`",
+      "`[4 4 2]`",
+      "`[3 2 -1]`",
+      "`[3 4 -3]`"
+    ],
+    "answer": 3,
+    "ar": "اقرأ الصف التالت من A نفسها: [3 2 -1]. اضربو عنصر بعنصر في [1 2 3]."
+  },
+  {
+    "cat": "concept",
+    "q": "شغّلت الكود ده. شنو أول قيمة في `decay` مقارنة بآخر قيمة؟",
+    "options": [
+      "الأولى أصغر من الأخيرة",
+      "القيمتين متساويتين",
+      "الأولى أكبر من الأخيرة",
+      "القيمة الأخيرة سالبة"
+    ],
+    "answer": 2,
+    "ar": "البداية عند x=0 فتكون القيمة 1. عند x=4π يكون الأس سالب والقيمة أصغر من 1 لكنها موجبة.",
+    "code": "x=linspace(0,4*pi,100);\ndecay = exp(-x/3);"
+  },
+  {
+    "cat": "output",
+    "q": "أول عينة زمن عند `x = 0`. بعد تشغيل الكود، شنو قيمة أول عنصر في `y`؟",
+    "options": [
+      "`1`",
+      "`-1`",
+      "`0`",
+      "`exp(-1/3)`"
+    ],
+    "answer": 2,
+    "ar": "عند x=0، الجيب صفر وexp(0)=1، فحاصل الضرب صفر.",
+    "code": "s = sin(x);\ndecay = exp(-x/3);\ny = s .* decay;"
+  },
+  {
+    "cat": "output",
+    "q": "شنو ناتج `[1 3 3 5] == 3`؟",
+    "options": [
+      "`[1 0 0 1]`",
+      "`[0 0 1 1]`",
+      "`[3 3 3 3]`",
+      "`[0 1 1 0]`"
+    ],
+    "answer": 3,
+    "ar": "== بيقارن كل عنصر مع 3. الموضعين التاني والتالت بس متساويين مع 3."
+  },
+  {
+    "cat": "syntax",
+    "q": "محتاج تختار العينات المساوية لـ0 أو الأكبر من 10. أي شرط يشتغل عنصر بعنصر على x؟",
+    "options": [
+      "`(x==0) & (x>10)`",
+      "`(x~=0) | (x>10)`",
+      "`(x==0) | (x>10)`",
+      "`(x<0) & (x>10)`"
+    ],
+    "answer": 2,
+    "ar": "علامة OR تكفي لو واحد من الشرطين تحقق. AND هنا ما بتنفع لأن القيمة ما ممكن تكون صفر وأكبر من 10 في نفس الوقت."
+  },
+  {
+    "cat": "output",
+    "q": "لو `x=[-2 0 1 4]`، شنو ناتج `(x>=0) & (x<4)`؟",
+    "options": [
+      "`[0 0 1 1]`",
+      "`[0 1 1 0]`",
+      "`[1 1 1 1]`",
+      "`[1 0 0 1]`"
+    ],
+    "answer": 1,
+    "ar": "لازم الشرطين يتحققوا: الصفر مقبول بـ >= لكن الأربعة مستبعدة بـ <."
+  },
+  {
+    "cat": "debug",
+    "q": "كتبت `x=3` وأنت قاصد تفحص هل x يساوي 3. شنو التصحيح؟",
+    "options": [
+      "`x~=3`",
+      "`x==3`",
+      "`x<=3`",
+      "`x>=3`"
+    ],
+    "answer": 1,
+    "ar": "= بتسند قيمة. == بتختبر المساواة بالضبط وترجع true أو false."
+  },
+  {
+    "cat": "syntax",
+    "q": "بتعرف اسم الدالة `linspace`، وعايز تشوف ترتيب مدخلاتها من نافذة الأوامر. تكتب شنو؟",
+    "options": [
+      "`lookfor spacing`",
+      "`diary linspace`",
+      "`help linspace`",
+      "`linspace` بدون أي مدخلات"
+    ],
+    "answer": 2,
+    "ar": "بما إنك عارف الاسم، help linspace بيفتح توثيق الدالة نفسها ويوضح ترتيب المدخلات."
   }
 ],
   "flashcards": [

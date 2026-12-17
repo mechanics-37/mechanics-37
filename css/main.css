@@ -638,21 +638,21 @@ html,body{overflow-x:hidden}
 .mobile-nav-btn,.theme-mobile-label{display:none}
 .mobile-nav-panel{display:contents}
 @media(max-width:1020px){
-  .topbar.hmt2-chrome .topbar-in{min-height:58px;flex-wrap:nowrap;justify-content:space-between;padding-block:5px}
-  .topbar.hmt2-chrome .brand{min-height:44px;flex:0 1 auto;min-width:0;gap:8px}
-  .topbar.hmt2-chrome .brand>span{min-width:0}
-  .topbar.hmt2-chrome .brand-emblem{width:36px;height:36px}
-  .topbar.hmt2-chrome .brand-name{font-size:15px}
-  .topbar.hmt2-chrome .brand-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
-  .topbar.hmt2-chrome .mobile-nav-btn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:4px 9px;border:1px solid #6c6451;border-radius:7px;font:inherit;font-size:.9rem;color:#f5efdd;background:#343129;cursor:pointer}
-  .topbar.hmt2-chrome .mobile-nav-panel{display:none;position:absolute;top:100%;inset-inline:0;z-index:1;max-height:70vh;max-height:70dvh;overflow:auto;overscroll-behavior:contain;background:var(--char-2);border-bottom:2px solid var(--gold-bright);padding:6px 16px 12px}
-  .topbar.hmt2-chrome .mobile-nav-btn[aria-expanded=true]+.mobile-nav-panel{display:block}
-  .topbar.hmt2-chrome .mobile-nav-panel .topnav{display:grid;justify-items:stretch;overflow:visible;padding:0 0 6px;gap:0}
-  .topbar.hmt2-chrome .mobile-nav-panel .topnav a,.topbar.hmt2-chrome .mobile-nav-panel .dd-btn{min-height:44px;white-space:normal}
-  .topbar.hmt2-chrome .mobile-nav-panel .dd-menu{position:static;margin:0 0 8px;max-height:none}
-  .topbar.hmt2-chrome .mobile-nav-panel .theme-btn{display:inline-flex;align-items:center;gap:7px;width:auto;min-width:44px;height:44px;padding:0 9px;font:inherit;font-size:.9rem}
-  .topbar.hmt2-chrome .theme-mobile-label{display:inline}
-  .topbar.hmt2-chrome .brand-context{display:none}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .topbar-in{min-height:58px;flex-wrap:nowrap;justify-content:space-between;padding-block:5px}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .brand{min-height:44px;flex:0 1 auto;min-width:0;gap:8px}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .brand>span{min-width:0}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .brand-emblem{width:36px;height:36px}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .brand-name{font-size:15px}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .brand-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-btn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:4px 9px;border:1px solid #6c6451;border-radius:7px;font:inherit;font-size:.9rem;color:#f5efdd;background:#343129;cursor:pointer}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-panel{display:none;position:absolute;top:100%;inset-inline:0;z-index:1;max-height:70vh;max-height:70dvh;overflow:auto;overscroll-behavior:contain;background:var(--char-2);border-bottom:2px solid var(--gold-bright);padding:6px 16px 12px}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-btn[aria-expanded=true]+.mobile-nav-panel{display:block}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-panel .topnav{display:grid;justify-items:stretch;overflow:visible;padding:0 0 6px;gap:0}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-panel .topnav a,.topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-panel .dd-btn{min-height:44px;white-space:normal}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-panel .dd-menu{position:static;margin:0 0 8px;max-height:none}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .mobile-nav-panel .theme-btn{display:inline-flex;align-items:center;gap:7px;width:auto;min-width:44px;height:44px;padding:0 9px;font:inherit;font-size:.9rem}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .theme-mobile-label{display:inline}
+  .topbar:is(.hmt2-chrome,[data-subject="matlab"]) .brand-context{display:none}
 }
 
 /* Heat II Socratic pilot state and inline notation. */
@@ -672,3 +672,44 @@ html,body{overflow-x:hidden}
 .m37hub .hmt2-socratic .hmt2-story-feedback[data-result]{border-inline-start-color:var(--pilot-state)}
 .m37hub .hmt2-story-unlock>details>summary{border-style:solid}
 .m37hub .hmt2-diagram-hint{font-size:.89rem;color:var(--muted);margin:0 0 9px}
+
+/* MATLAB syllabus review: Arabic controls and narrow-screen lesson details. */
+[data-subject="matlab"] .back{text-align:right}
+[data-subject="matlab"] .matlab-exam-notice{margin-top:10px}
+[data-subject="matlab"] .matlab-table-hint{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+[data-subject="matlab"] .cs-wrap:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+[data-subject="matlab"] .lesson-body .lesson-gloss{white-space:nowrap}
+[data-subject="matlab"] .lesson-body .code{padding-top:38px;overflow-wrap:anywhere}
+[data-subject="matlab"] .lesson-body .copy-btn{left:auto;right:8px;min-height:27px}
+[data-subject="matlab"] .m3-taylor-figure{max-width:440px;margin:12px auto;background:#fbf7eb;color:#302a20;border-radius:8px;padding:6px}
+[data-subject="matlab"] .m3-taylor-figure svg{display:block;width:100%;height:auto}
+[data-subject="matlab"] .m3-taylor-figure figcaption{font-size:.85rem;padding:4px 6px 6px}
+[data-subject="matlab"] .q-banner,[data-subject="matlab"] .exam-q legend,[data-subject="matlab"] .q-opt{overflow-wrap:anywhere}
+[data-subject="matlab"] [dir="rtl"] .desc,[data-subject="matlab"] .module-note{text-align:right}
+[data-subject="matlab"] .q-opt,[data-subject="matlab"] .q-question,[data-subject="matlab"] .exam-q legend,[data-subject="matlab"] .exam-q label{unicode-bidi:plaintext;text-align:start}
+[data-subject="matlab"] .exam-flagged-label,[data-subject="matlab"] .exam-mark{display:inline-block;direction:rtl;unicode-bidi:isolate}
+@media(max-width:1020px){
+  .m37hub[data-subject="matlab"] .topnav{flex-wrap:wrap;overflow:visible}
+}
+@media(max-width:400px){
+  [data-subject="matlab"] .lesson-body .lesson-gloss{white-space:normal}
+  [data-subject="matlab"] .exam-sec .exam-bar{padding:8px 10px;gap:8px}
+  [data-subject="matlab"] .exam-sec #exam-submit{min-height:40px}
+}
+
+/* Keep MATLAB code readable inside RTL prompts and mixed-language headings. */
+[data-subject="matlab"] .q-question code,
+[data-subject="matlab"] .q-opt code,
+[data-subject="matlab"] .exam-q code,
+[data-subject="matlab"] .q-review code{white-space:normal;overflow-wrap:anywhere;word-break:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+[data-subject="matlab"] .q-question code.code-long,
+[data-subject="matlab"] .q-opt code.code-long,
+[data-subject="matlab"] .exam-q code.code-long{display:inline-block;max-width:100%;box-sizing:border-box;text-align:left;vertical-align:baseline}
+[data-subject="matlab"] .exam-q fieldset{min-width:0;min-inline-size:0}
+[data-subject="matlab"] .lesson-heading-gloss{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;line-height:1.45;font-size:.9em;color:var(--muted)}
+[data-subject="matlab"] :is(#q-body,#exam-body) .code{padding-top:38px;overflow-wrap:anywhere}
+[data-subject="matlab"] :is(#q-body,#exam-body) .copy-btn{left:auto;right:8px;min-height:27px}
+[data-subject="matlab"] .lesson-body .lesson-gloss{display:inline-block;max-width:100%;white-space:normal;direction:ltr;unicode-bidi:isolate}
+@media(max-width:400px){
+  [data-subject="matlab"] :is(#q-body,#exam-body) .code{padding-inline:10px}
+}
