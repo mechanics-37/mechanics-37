@@ -3,6 +3,8 @@
 function quizCenterView(){
   var p = prog();
   var rows = MODULES.map(function(m){
+    var lock = matlabLectureLock(m.id);
+    if(lock) return '<a class="card soon" href="#/matlab/practice/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
     var qs = qCount(m);
     if (!qs){
       return '<a class="card soon"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
@@ -19,11 +21,14 @@ function quizCenterView(){
     return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
       '<div class="desc" dir="rtl">' + qs + ' سؤال · ' + done + '/' + nSets + ' مجموعات مكتملة' + best + '</div></a>';
   }).join('');
+  var l7 = matlabLectureLock(7);
+  var badge = l7 ? ' · مقفول' : '';
   return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
     '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
     '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
-    '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn" href="#/matlab/mock">اختبار شامل (50 سؤال)</a> ' +
-    '<a class="btn ghost" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧</a></div><div class="grid">' + rows + '</div>';
+    '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn" href="#/matlab/mock">اختبار شامل (50 سؤال)' + badge + '</a> ' +
+    '<a class="btn ghost" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧' + badge + '</a></div>' +
+    (l7 ? '<p class="note" dir="rtl" lang="ar">الاختبار الشامل وتدريب البلوكات بيفتحوا مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦.</p>' : '') + '<div class="grid">' + rows + '</div>';
 }
 
 /* ---------- practice ---------- */

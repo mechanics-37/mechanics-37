@@ -23,7 +23,7 @@ function modulePct(m, p){
 }
 function overallPct(p){
   var t = 0, n = 0;
-  MODULES.forEach(function(m){ if (!moduleHasContent(m)) return; t += modulePct(m, p); n++; });
+  MODULES.forEach(function(m){ if (matlabLectureLock(m.id) || !moduleHasContent(m)) return; t += modulePct(m, p); n++; });
   return n ? Math.round(t / n) : 0;
 }
 function shuffle(arr){

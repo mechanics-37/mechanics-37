@@ -28,6 +28,8 @@ function matlabTrainerGuide(){
 function dashboardView(){
   var p = prog(), ov = overallPct(p);
   var rows = MODULES.map(function(m){
+    var lock = matlabLectureLock(m.id);
+    if(lock) return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span><span class="soon-note" dir="rtl" lang="ar">مقفولة</span></div>';
     if (!moduleHasContent(m)){
       return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">' + matlabLectureTitle(m) + '</span>' +
         '<span class="soon-note" dir="rtl" lang="ar">لسه ما اترفع ليها محتوى</span></div>';
@@ -37,6 +39,8 @@ function dashboardView(){
       '<span class="p-bar"><div style="width:' + pct + '%"></div></span><span class="pct">' + pct + '%</span></div>';
   }).join('');
   var cards = MODULES.map(function(m){
+    var lock = matlabLectureLock(m.id);
+    if(lock) return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
     var ready = lessonReady(m), qs = qCount(m);
     if (!ready && !qs){
       return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
@@ -49,7 +53,7 @@ function dashboardView(){
       '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
   }).join('');
   return '<div class="intro" dir="rtl"><h1><span class="tick"></span>تطبيقات الحاسوب: MATLAB</h1>' +
-    '<p class="sub">ميكانيكا ٣٧ · ' + MODULES.filter(moduleHasContent).length + ' وحدات متاحة من 7</p></div>' +
+    '<p class="sub">ميكانيكا ٣٧ · ' + MODULES.filter(function(m){return !matlabLectureLock(m.id) && moduleHasContent(m);}).length + ' وحدات متاحة من 7</p></div>' +
     matlabTrainerGuide() +
     '<section dir="rtl"><h2>تقدّمك في المقرر</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
