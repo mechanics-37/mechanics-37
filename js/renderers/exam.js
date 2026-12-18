@@ -23,7 +23,7 @@ function quizCenterView(){
     '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
     '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
     '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn" href="#/matlab/mock">اختبار شامل (50 سؤال)</a> ' +
-    '<a class="btn ghost" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات</a></div><div class="grid">' + rows + '</div>';
+    '<a class="btn ghost" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧</a></div><div class="grid">' + rows + '</div>';
 }
 
 /* ---------- practice ---------- */
@@ -200,8 +200,8 @@ function matlabTypedField(i){
   return '<label class="matlab-type-label">Block name<input class="matlab-type-input" type="text" name="eq' + i + '" dir="ltr" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"></label>';
 }
 function matlabBlockPracticeView(){
-  return '<nav class="back"><a href="#/matlab/module/7">الوحدة 7</a> <a href="#/matlab/quiz">مركز الاختبارات</a></nav>' +
-    '<section><h2 dir="rtl" lang="ar">كتابة أسماء البلوكات</h2><p dir="rtl" lang="ar">اكتب اسم كل بلوك بالإنجليزي من غير اختيارات. بعد كل إجابة بتشوف الاسم والشرح.</p>' +
+  return '<nav class="back"><a href="#/matlab/module/7">المحاضرة ٧</a> · <a href="#/matlab/quiz">مركز الاختبارات</a></nav>' +
+    '<section><h2 dir="rtl" lang="ar">كتابة أسماء بلوكات Simulink · محاضرة ٧</h2><p dir="rtl" lang="ar">اكتب اسم كل بلوك بالإنجليزي من غير اختيارات. بعد كل إجابة بتشوف الاسم والشرح.</p>' +
     '<div id="q-progress" class="q-progress" dir="rtl"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div><div id="q-body"></div></section>';
 }
 function matlabBlockPracticeEngine(){
