@@ -47,6 +47,18 @@
     .m37hub .tr .tr-chip { padding:6px; min-height:44px; }
     .m37hub .tr .tr-chip[data-lec="0"] { grid-column:1/-1; }
   }
+  .m37home .home-install-hint { background:var(--surface); border:1px solid var(--line); border-inline-start:3px solid var(--gold-bright); border-radius:8px; padding:8px 12px; margin:0 0 16px; color:var(--ink); }
+  .m37home .home-install-hint h2 { margin:0 0 4px; font-size:1rem; line-height:1.5; }
+  .m37home .home-install-hint p { margin:0 0 4px; font-size:.87rem; line-height:1.65; }
+  .m37home .home-install-steps { color:var(--ink-2); border-top:1px solid var(--line); padding-top:8px; }
+  .m37home .home-install-toggle { text-decoration:underline; text-underline-offset:3px; }
+  .m37home .home-install-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
+  .m37home .home-install-actions button { min-height:44px; min-width:44px; padding:0 10px; color:var(--gold); font-size:.85rem; font-weight:700; border:0; border-radius:6px; background:transparent; }
+  .m37home .home-install-actions .home-install-native { background:var(--gold-bright); color:#221a04; }
+  @media (max-width:360px) {
+    .m37home .home-install-actions { gap:4px; }
+    .m37home .home-install-actions button { padding-inline:8px; }
+  }
 </style>
 </head>
 <body>
@@ -58,7 +70,7 @@
     <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
   </div>
 </footer>
-<script>window.M37_VERSION="20261218051430-de0eea3";</script>
+<script>window.M37_VERSION="20261218114600-home-install-narrow";</script>
 <script>
 /* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
 (function(){
@@ -95,7 +107,7 @@
 <script src="js/renderers/cheatsheet.js?v=20261218051430-de0eea3"></script>
 <script src="js/renderers/custom-tool.js?v=20261218051430-de0eea3"></script>
 <script src="js/renderers/trainer.js?v=20261218051430-de0eea3"></script>
-<script src="js/renderers/home.js?v=20261218051430-de0eea3"></script>
+<script src="js/renderers/home.js?v=20261218114600-home-install-narrow"></script>
 <script src="js/app.js?v=20261218051430-de0eea3"></script>
 </body>
 </html>
