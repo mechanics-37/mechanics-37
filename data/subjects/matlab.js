@@ -19,6 +19,20 @@ window.M37_SUBJECT_MATLAB = {
     try{ return overallPct(prog()); }catch(e){ return null; }
   }
 };
+/* Khartoum midnight = 22:00 UTC the preceding day for both 2026 releases. */
+var MATLAB_RELEASES = {
+  6: {at: Date.parse("2026-12-19T22:00:00Z"), note:"بتتفتح يوم الأحد ٢٠ ديسمبر ٢٠٢٦"},
+  7: {at: Date.parse("2026-12-26T22:00:00Z"), note:"بتتفتح يوم الأحد ٢٧ ديسمبر ٢٠٢٦"}
+};
+function matlabLectureLock(id){
+  var release = MATLAB_RELEASES[id];
+  return release && Date.now()<release.at ? release : null;
+}
+function matlabLockView(id, title, message){
+  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+    '<section class="matlab-locked-page" dir="rtl" lang="ar"><h2>' + title + '</h2>' +
+    '<p class="q-banner"><strong>مقفولة حالياً.</strong> ' + (message || matlabLectureLock(id).note) + '.</p></section>';
+}
 var MODULES = [
  {id:1, navLabel:"Lecture 1: MATLAB Fundamentals & Matrix Basics", navLabelAr:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"coverage-v1-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",
   desc:"MATLAB environment, vectors, matrices, and the core difference between algebraic multiplication (*) and element-wise operations (.* ./ .^).",

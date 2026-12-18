@@ -44,7 +44,8 @@ function statusOf(c){
 }
 
 /* ---------- اختيار العناصر ---------- */
-function pool(){ return COMMANDS.filter(function(c){ return lecSet[c.m]; }); }
+function unlocked(item){ return !matlabLectureLock(item.m); }
+function pool(){ return COMMANDS.filter(function(c){ return unlocked(c) && lecSet[c.m]; }); }
 function weightOf(c){
   var st = statusOf(c);
   if(st==="mastered") return 0.3;
@@ -68,7 +69,7 @@ function shuffled(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floo
 /* المشتتات: من المحاضرات المختارة، نفس النوع أولاً، ونفس المحاضرة أولاً */
 function distractors(c, n){
   var cand = pool().filter(function(x){ return x.cmd!==c.cmd; });
-  if(cand.length<n) cand = COMMANDS.filter(function(x){ return x.cmd!==c.cmd; });
+  if(cand.length<n) cand = COMMANDS.filter(function(x){ return unlocked(x) && x.cmd!==c.cmd; });
   var scored = cand.map(function(x){
     var sc = Math.random();
     if((x.kind||"command")===(c.kind||"command")) sc+=2;
@@ -103,8 +104,7 @@ function example(c){
 /* ---------- الهيكل ---------- */
 var mountEl = null;
 
-var HOME_HTML =
-'<div class="tr" dir="rtl" lang="ar">' +
+function homeHtml(){ return '<div class="tr" dir="rtl" lang="ar">' +
 '<div id="trHome">' +
   '<div class="q-banner tr-hidden" id="trSaveWarn">المتصفح ده ما بيحفظ التقدم. صدّر تقدمك من الزر تحت عشان ما يضيع.</div>' +
   '<div class="muted" style="margin-bottom:12px">محاضرات ١ لـ ٦ — احفظ الأوامر بالتكرار، وتدرّب على أسئلة النواتج بالإنجليزي.</div>' +
@@ -117,7 +117,10 @@ var HOME_HTML =
     '<h2>التدريب</h2>' +
     '<div class="muted" style="margin-bottom:8px">اختار المحاضرات اللي عايز تشتغل عليها (أي تشكيلة):</div>' +
     '<div class="tr-chips" id="trLecChips">' +
-      lectures.map(function(l){return '<button type="button" class="tr-chip" data-lec="'+l+'">'+LEC_AR[l]+'</button>';}).join('') +
+      lectures.map(function(l){
+        var lock = matlabLectureLock(l);
+        return '<button type="button" class="tr-chip" data-lec="'+l+'"'+ (lock ? ' disabled aria-describedby="trLock'+l+'"' : '') + '>'+LEC_AR[l]+(lock ? ' · مقفولة' : '')+'</button>';
+      }).join('') +
       '<button type="button" class="tr-chip" data-lec="0">الكل</button>' +
     '</div>' +
     '<div class="tr-modes">' +
@@ -125,14 +128,14 @@ var HOME_HTML =
       '<button type="button" class="tr-mode" onclick="M37Trainer.startQuiz()"><b>اختبار سريع</b><span>١٠ أسئلة اختيار من متعدد</span></button>' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>نشوف الشرح وأنت تكتب — وزنو أكبر</span></button>' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>ركّز على ضعفك</b><span>الغلطان والمستحق للمراجعة</span></button>' +
-      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + OUTPUTS.length + ' سؤال</span></button>' +
+      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + OUTPUTS.filter(unlocked).length + ' سؤال</span></button>' +
     '</div>' +
   '</section>' +
-  '<section>' +
+  (matlabLectureLock(6) ? '' : '<section>' +
     '<details><summary>أوامر قديمة في سلايدات المحاضرة ٦</summary>' +
     '<p><bdi dir="ltr">simple</bdi> اسم قديم للتبسيط. في MATLAB الحالي استخدم <bdi dir="ltr">simplify</bdi>.</p>' +
     '<p>السلايدات بتعرض <bdi dir="ltr">ezplot</bdi> للرسم الرمزي. للرسم الجديد استخدم <bdi dir="ltr">fplot</bdi>.</p></details>' +
-  '</section><section>' +
+  '</section>') + '<section>' +
     '<h2>عناصر محتاجة مراجعة</h2>' +
     '<ul class="tr-weak" id="trWeakList"></ul>' +
   '</section>' +
@@ -147,7 +150,7 @@ var HOME_HTML =
   '</section>' +
 '</div>' +
 '<div id="trStage" class="tr-hidden"></div>' +
-'</div>';
+'</div>'; }
 
 function renderHome(){
   document.getElementById("trHome").classList.remove("tr-hidden");
@@ -155,11 +158,16 @@ function renderHome(){
   if(saveFailed) document.getElementById("trSaveWarn").classList.remove("tr-hidden");
   var bars="", mastered=0, due=0, weak=[];
   lectures.forEach(function(l){
+    var lock = matlabLectureLock(l);
+    if(lock){
+      bars += '<p class="note" id="trLock'+l+'"><strong>'+LEC_AR[l]+' مقفولة.</strong> '+lock.note+'.</p>';
+      return;
+    }
     var set = COMMANDS.filter(function(c){return c.m===l;});
     var md = set.filter(function(c){return statusOf(c)==="mastered";}).length;
     bars += '<div class="tr-bar-row"><span class="tr-bar-nm">'+LEC_AR[l]+'</span><div class="p-bar"><div style="width:'+Math.round(md/set.length*100)+'%"></div></div><span class="tr-bar-pc">'+md+'/'+set.length+'</span></div>';
   });
-  COMMANDS.forEach(function(c){
+  COMMANDS.filter(unlocked).forEach(function(c){
     var st=statusOf(c);
     if(st==="mastered") mastered++;
     if(st==="due"){ due++; weak.push(c.cmd); }
@@ -168,26 +176,26 @@ function renderHome(){
   });
   document.getElementById("trLecBars").innerHTML = bars;
   document.getElementById("trMastery").textContent =
-    mastered+" متقن من "+COMMANDS.length+" عنصر"+(due?" — "+due+" مستحق مراجعة (الإتقان بيرجع بعد ٤٨ ساعة)":"")+". الإتقان: ٣ نقاط صح — المكتوبة نقطتين والاختيارية نقطة — وأكتر من الغلطات، وأي غلطة بترجعو.";
+    mastered+" متقن من "+COMMANDS.filter(unlocked).length+" عنصر"+(due?" — "+due+" مستحق مراجعة (الإتقان بيرجع بعد ٤٨ ساعة)":"")+". الإتقان: ٣ نقاط صح — المكتوبة نقطتين والاختيارية نقطة — وأكتر من الغلطات، وأي غلطة بترجعو.";
   var wl = document.getElementById("trWeakList");
   wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>ما في عناصر ضعيفة لحد الآن — شغل مرتب</li>";
 }
 function syncChips(){
-  var all = lectures.every(function(l){return lecSet[l];});
+  var all = lectures.every(function(l){return matlabLectureLock(l) || lecSet[l];});
   document.querySelectorAll("#trLecChips .tr-chip").forEach(function(c){
-    var l = +c.dataset.lec, sel = l===0 ? all : !!lecSet[l];
+    var l = +c.dataset.lec, sel = l===0 ? all : !matlabLectureLock(l) && !!lecSet[l];
     c.classList.toggle("on", sel);
     c.setAttribute("aria-pressed", String(sel));
   });
 }
 function bindChips(){
   document.getElementById("trLecChips").addEventListener("click", function(e){
-    var b = e.target.closest(".tr-chip"); if(!b) return;
+    var b = e.target.closest(".tr-chip"); if(!b || b.disabled) return;
     var l = +b.dataset.lec;
     if(l===0){ lecSet = allLectures(); }
     else{
       var next = !lecSet[l];
-      var count = lectures.filter(function(k){return lecSet[k];}).length;
+      var count = lectures.filter(function(k){return !matlabLectureLock(k) && lecSet[k];}).length;
       if(!next && count===1) return;
       lecSet[l] = next;
     }
@@ -274,7 +282,8 @@ function prevCard(){
 /* ---------- الاختبار السريع ---------- */
 var quiz=[], quizIx=0, quizScore=0;
 function startQuiz(fromList){
-  quiz = weightedPick(fromList || pool(), Math.min(10, (fromList||pool()).length));
+  var source = fromList ? fromList.filter(unlocked) : pool();
+  quiz = weightedPick(source, Math.min(10, source.length));
   quizIx=0; quizScore=0; showQuiz();
 }
 function showQuiz(){
@@ -330,7 +339,8 @@ function quizDone(){
 /* ---------- اكتب الأمر ---------- */
 var typeList=[], typeIx=0, typeScore=0;
 function startType(fromList){
-  typeList = weightedPick(fromList || pool(), Math.min(10, (fromList||pool()).length));
+  var source = fromList ? fromList.filter(unlocked) : pool();
+  typeList = weightedPick(source, Math.min(10, source.length));
   typeIx=0; typeScore=0; showType();
 }
 function showType(){
@@ -455,9 +465,9 @@ function resetProgress(){
 
 /* ---------- شنو الناتج؟ (أسئلة Output من بنك المحاضرات) ---------- */
 var outList=[], outIx=0, outScore=0;
-function outPool(){ return OUTPUTS.filter(function(o){ return lecSet[o.m]; }); }
+function outPool(){ return OUTPUTS.filter(function(o){ return unlocked(o) && lecSet[o.m]; }); }
 function startOut(fromList){
-  var src = fromList || outPool();
+  var src = fromList ? fromList.filter(unlocked) : outPool();
   outList = shuffled(src).slice(0, Math.min(10, src.length));
   outIx=0; outScore=0; showOut();
 }
@@ -523,7 +533,7 @@ window.M37Trainer = {
 
 return function mount(el){
   mountEl = el;
-  el.innerHTML = HOME_HTML;
+  el.innerHTML = homeHtml();
   bindChips();
   renderHome();
 };
