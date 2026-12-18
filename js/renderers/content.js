@@ -3,6 +3,28 @@ function matlabLectureTitle(m){
   return '<span class="matlab-title-en" dir="ltr" lang="en">' + esc(m.navLabel) + '</span>' +
     (m.navLabelAr ? '<span class="matlab-title-ar" dir="rtl" lang="ar">' + esc(m.navLabelAr) + '</span>' : '');
 }
+var matlabTrainerGuideDismissed = false;
+function matlabTrainerGuideToggle(details){
+  if(details.open) return;
+  matlabTrainerGuideDismissed = true;
+  try{ localStorage.setItem("m37:matlab:trainer-guide:v1", "1"); }catch(e){}
+}
+function matlabTrainerGuide(){
+  var dismissed = matlabTrainerGuideDismissed;
+  try{ dismissed = dismissed || localStorage.getItem("m37:matlab:trainer-guide:v1")==="1"; }catch(e){}
+  return '<section class="matlab-trainer-guide" dir="rtl" lang="ar">' +
+    '<details ontoggle="matlabTrainerGuideToggle(this)"' + (dismissed ? '' : ' open') + '>' +
+    '<summary>كيف تستخدم تدريبات ماتلاب؟</summary>' +
+    '<p>في <a href="#/matlab/trainer">مدرب الأوامر</a> اختار المحاضرات العايز تراجعها:</p>' +
+    '<ul>' +
+      '<li><strong>اكتب الأمر:</strong> اقرأ المطلوب واكتب الأمر أو كمّل الجزء الناقص.</li>' +
+      '<li><strong>شنو الناتج؟</strong> اقرأ الكود واختار الناتج المتوقع.</li>' +
+      '<li><strong>بطاقات:</strong> حاول تتذكّر الشرح، بعدين اقلب البطاقة وقيّم نفسك.</li>' +
+      '<li><strong>اختبار سريع:</strong> اختار الإجابة الصح. <strong>ركّز على ضعفك:</strong> راجع الحاجات الغلطت فيها أو حان وقت مراجعتها.</li>' +
+      '<li><strong>تقدّمك:</strong> بيتحفظ في المتصفح ده. صدّر ملف نسخة احتياطية واستورده لو غيّرت الجهاز.</li>' +
+      '<li><a href="#/matlab/block-names">تدريب أسماء البلوكات · محاضرة ٧</a>: تدريب منفصل تكتب فيه أسماء بلوكات <bdi lang="en">Simulink</bdi>.</li>' +
+    '</ul></details></section>';
+}
 function dashboardView(){
   var p = prog(), ov = overallPct(p);
   var rows = MODULES.map(function(m){
@@ -28,6 +50,7 @@ function dashboardView(){
   }).join('');
   return '<div class="intro" dir="rtl"><h1><span class="tick"></span>تطبيقات الحاسوب: MATLAB</h1>' +
     '<p class="sub">ميكانيكا ٣٧ · ' + MODULES.filter(moduleHasContent).length + ' وحدات متاحة من 7</p></div>' +
+    matlabTrainerGuide() +
     '<section dir="rtl"><h2>تقدّمك في المقرر</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
     rows +

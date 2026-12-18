@@ -2,8 +2,7 @@
    Registered here as M37_CUSTOM_TOOLS["matlab:trainer"]; the "trainer" section entry lives
    in data/subjects/matlab.js, so the tab and routing come from the site's own router.
    Chrome, theme, RTL/LTR page context and tokens are the site's; progress is stored under
-   the m37:matlab:trainer:v2 key. Data: data/subjects/matlab/trainer-data.js (77 commands,
-   69 output questions, lectures 1-4). */
+   the m37:matlab:trainer:v2 key. Data: data/subjects/matlab/trainer-data.js (lectures 1–6). */
 window.M37_CUSTOM_TOOLS = window.M37_CUSTOM_TOOLS || {};
 window.M37_CUSTOM_TOOLS["matlab:trainer"] = (function(){
 "use strict";
@@ -11,13 +10,15 @@ window.M37_CUSTOM_TOOLS["matlab:trainer"] = (function(){
 var COMMANDS = (window.M37_TRAINER_DATA && window.M37_TRAINER_DATA.commands) || [];
 var OUTPUTS  = (window.M37_TRAINER_DATA && window.M37_TRAINER_DATA.outputs)  || [];
 
-var LEC_AR = {1:"محاضرة ١", 2:"محاضرة ٢", 3:"محاضرة ٣", 4:"محاضرة ٤"};
+var LEC_AR = {1:"محاضرة ١", 2:"محاضرة ٢", 3:"محاضرة ٣", 4:"محاضرة ٤", 5:"محاضرة ٥", 6:"محاضرة ٦"};
 var KIND_AR = {command:"أمر", variable:"متغير جاهز", value:"قيمة جاهزة", operator:"معامل", symbol:"رمز", shortcut:"اختصار", syntax:"صيغة كتابة"};
 var TYPE_PROMPT = {command:"اكتب الأمر (أو واحد من الأوامر):", variable:"اكتب اسم المتغير:", value:"اكتب القيمة:", operator:"اكتب المعامل:", symbol:"اكتب الرمز:", shortcut:"اكتب الاختصار:", syntax:"اكتب الصيغة:"};
 var DUE_MS = 48*60*60*1000; /* الإتقان بيرجع للمراجعة بعد ٤٨ ساعة */
 var STORE_KEY = "m37:matlab:trainer:v2";
 function kindOf(c){ return KIND_AR[c.kind||"command"]; }
-var lecSet = {1:true, 2:true, 3:true, 4:true};
+var lectures = [1,2,3,4,5,6];
+function allLectures(){ return {1:true, 2:true, 3:true, 4:true, 5:true, 6:true}; }
+var lecSet = allLectures();
 
 /* ---------- التخزين ---------- */
 var store, saveFailed=false;
@@ -92,6 +93,13 @@ function accepted(c){
   return out;
 }
 
+function snippet(code){
+  return '<pre class="code tr-snippet" dir="ltr" lang="en">'+escT(code)+'</pre>';
+}
+function example(c){
+  return c.exact ? snippet(c.ex) : '<div class="tr-ex"><code>'+escT(c.ex)+'</code></div>';
+}
+
 /* ---------- الهيكل ---------- */
 var mountEl = null;
 
@@ -99,7 +107,7 @@ var HOME_HTML =
 '<div class="tr" dir="rtl" lang="ar">' +
 '<div id="trHome">' +
   '<div class="q-banner tr-hidden" id="trSaveWarn">المتصفح ده ما بيحفظ التقدم. صدّر تقدمك من الزر تحت عشان ما يضيع.</div>' +
-  '<div class="muted" style="margin-bottom:12px">محاضرات ١ لـ ٤ — احفظ الأوامر بالتكرار، وتدرّب على أسئلة النواتج بالإنجليزي.</div>' +
+  '<div class="muted" style="margin-bottom:12px">محاضرات ١ لـ ٦ — احفظ الأوامر بالتكرار، وتدرّب على أسئلة النواتج بالإنجليزي.</div>' +
   '<section>' +
     '<h2>إتقانك حسب المحاضرة</h2>' +
     '<div id="trLecBars"></div>' +
@@ -109,21 +117,22 @@ var HOME_HTML =
     '<h2>التدريب</h2>' +
     '<div class="muted" style="margin-bottom:8px">اختار المحاضرات اللي عايز تشتغل عليها (أي تشكيلة):</div>' +
     '<div class="tr-chips" id="trLecChips">' +
-      '<button class="tr-chip on" data-lec="1">محاضرة ١</button>' +
-      '<button class="tr-chip on" data-lec="2">محاضرة ٢</button>' +
-      '<button class="tr-chip on" data-lec="3">محاضرة ٣</button>' +
-      '<button class="tr-chip on" data-lec="4">محاضرة ٤</button>' +
-      '<button class="tr-chip on" data-lec="0">الكل</button>' +
+      lectures.map(function(l){return '<button type="button" class="tr-chip" data-lec="'+l+'">'+LEC_AR[l]+'</button>';}).join('') +
+      '<button type="button" class="tr-chip" data-lec="0">الكل</button>' +
     '</div>' +
     '<div class="tr-modes">' +
-      '<div class="tr-mode" onclick="M37Trainer.startCards()"><b>بطاقات</b><span>الأمر وشرحه، وقيّم نفسك</span></div>' +
-      '<div class="tr-mode" onclick="M37Trainer.startQuiz()"><b>اختبار سريع</b><span>١٠ أسئلة اختيار من متعدد</span></div>' +
-      '<div class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>نشوف الشرح وأنت تكتب — وزنو أكبر</span></div>' +
-      '<div class="tr-mode" onclick="M37Trainer.startWeak()"><b>ركّز على ضعفك</b><span>الغلطان والمستحق للمراجعة</span></div>' +
-      '<div class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة Output بالإنجليزي — ٦٩ سؤال من المحاضرات</span></div>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startCards()"><b>بطاقات</b><span>الأمر وشرحه، وقيّم نفسك</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startQuiz()"><b>اختبار سريع</b><span>١٠ أسئلة اختيار من متعدد</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>نشوف الشرح وأنت تكتب — وزنو أكبر</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>ركّز على ضعفك</b><span>الغلطان والمستحق للمراجعة</span></button>' +
+      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + OUTPUTS.length + ' سؤال</span></button>' +
     '</div>' +
   '</section>' +
   '<section>' +
+    '<details><summary>أوامر قديمة في سلايدات المحاضرة ٦</summary>' +
+    '<p><bdi dir="ltr">simple</bdi> اسم قديم للتبسيط. في MATLAB الحالي استخدم <bdi dir="ltr">simplify</bdi>.</p>' +
+    '<p>السلايدات بتعرض <bdi dir="ltr">ezplot</bdi> للرسم الرمزي. للرسم الجديد استخدم <bdi dir="ltr">fplot</bdi>.</p></details>' +
+  '</section><section>' +
     '<h2>عناصر محتاجة مراجعة</h2>' +
     '<ul class="tr-weak" id="trWeakList"></ul>' +
   '</section>' +
@@ -134,7 +143,7 @@ var HOME_HTML =
       '<button class="btn ghost tr-small" onclick="document.getElementById(\'trImpFile\').click()">استيراد</button>' +
       '<input type="file" id="trImpFile" accept=".json" style="display:none" onchange="M37Trainer.importProgress(this)">' +
       '<button class="btn ghost tr-small" onclick="M37Trainer.resetProgress()">مسح التقدم</button>' +
-    '</div>' +
+    '</div><p id="trImportError" class="q-banner tr-hidden" role="alert" lang="ar"></p>' +
   '</section>' +
 '</div>' +
 '<div id="trStage" class="tr-hidden"></div>' +
@@ -145,7 +154,7 @@ function renderHome(){
   document.getElementById("trStage").classList.add("tr-hidden");
   if(saveFailed) document.getElementById("trSaveWarn").classList.remove("tr-hidden");
   var bars="", mastered=0, due=0, weak=[];
-  [1,2,3,4].forEach(function(l){
+  lectures.forEach(function(l){
     var set = COMMANDS.filter(function(c){return c.m===l;});
     var md = set.filter(function(c){return statusOf(c)==="mastered";}).length;
     bars += '<div class="tr-bar-row"><span class="tr-bar-nm">'+LEC_AR[l]+'</span><div class="p-bar"><div style="width:'+Math.round(md/set.length*100)+'%"></div></div><span class="tr-bar-pc">'+md+'/'+set.length+'</span></div>';
@@ -163,35 +172,42 @@ function renderHome(){
   var wl = document.getElementById("trWeakList");
   wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>ما في عناصر ضعيفة لحد الآن — شغل مرتب</li>";
 }
+function syncChips(){
+  var all = lectures.every(function(l){return lecSet[l];});
+  document.querySelectorAll("#trLecChips .tr-chip").forEach(function(c){
+    var l = +c.dataset.lec, sel = l===0 ? all : !!lecSet[l];
+    c.classList.toggle("on", sel);
+    c.setAttribute("aria-pressed", String(sel));
+  });
+}
 function bindChips(){
   document.getElementById("trLecChips").addEventListener("click", function(e){
     var b = e.target.closest(".tr-chip"); if(!b) return;
     var l = +b.dataset.lec;
-    if(l===0){ lecSet = {1:true, 2:true, 3:true, 4:true}; }
+    if(l===0){ lecSet = allLectures(); }
     else{
       var next = !lecSet[l];
-      var count = Object.keys(lecSet).filter(function(k){return lecSet[k];}).length;
+      var count = lectures.filter(function(k){return lecSet[k];}).length;
       if(!next && count===1) return;
       lecSet[l] = next;
     }
-    var all = [1,2,3,4].every(function(k){return lecSet[k];});
-    this.querySelectorAll(".tr-chip").forEach(function(c){
-      var cl = +c.dataset.lec;
-      c.classList.toggle("on", cl===0 ? all : !!lecSet[cl]);
-    });
+    syncChips();
   });
+  syncChips();
 }
 function backBtn(){ return '<button class="btn ghost" onclick="M37Trainer.renderHome()">رجوع</button>'; }
 function stage(html){
   document.getElementById("trHome").classList.add("tr-hidden");
   var s=document.getElementById("trStage");
-  s.classList.remove("tr-hidden"); s.innerHTML=html;
+  s.classList.remove("tr-hidden", "tr-card-transition"); s.innerHTML=html;
   window.scrollTo(0,0);
 }
 
 /* ---------- البطاقات ---------- */
-var cardDeck=[], cardIx=0, flipped=false;
-function startCards(){ cardDeck = weightedPick(pool(), pool().length); cardIx=0; showCard(); }
+var cardDeck=[], cardIx=0, flipped=false, cardReadyAt=0;
+var CARD_TAP_MS = 400;
+function cardLocked(){ return performance.now() < cardReadyAt; }
+function startCards(){ cardDeck = weightedPick(pool(), pool().length); cardIx=0; cardReadyAt=0; showCard(); }
 function kindTag(c){
   var st = statusOf(c);
   var extra = st==="due" ? ' <span class="cat-tag tr-tag-due">مستحق مراجعة</span>' : (st==="mastered"?' <span class="cat-tag">متقن</span>':'');
@@ -204,7 +220,7 @@ function showCard(){
     '<section class="tr-flip" onclick="M37Trainer.flipCard()" id="trFlip">'+
       kindTag(c)+
       '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
-      '<div class="tr-ex"><code>'+escT(c.ex)+'</code></div>'+
+      example(c)+
       '<div class="muted" style="margin-top:10px">اضغط البطاقة عشان تشوف الشرح</div>'+
     '</section>'+
     '<div class="tr-row" id="trCardBtns">'+
@@ -212,9 +228,22 @@ function showCard(){
       '<button class="btn" onclick="M37Trainer.nextCard()">'+(cardIx<cardDeck.length-1?'التالي':'خلصت')+'</button>'+
       backBtn()+
     '</div>');
+  if(cardLocked()){
+    var controls = document.getElementById("trCardBtns");
+    var stageEl = document.getElementById("trStage");
+    var buttons = controls.querySelectorAll("button");
+    stageEl.classList.add("tr-card-transition");
+    buttons.forEach(function(b){ b.disabled=true; });
+    setTimeout(function(){
+      if(controls.isConnected){
+        stageEl.classList.remove("tr-card-transition");
+        buttons.forEach(function(b){ b.disabled=false; });
+      }
+    }, Math.ceil(cardReadyAt-performance.now()));
+  }
 }
 function flipCard(){
-  if(flipped) return; flipped=true;
+  if(flipped || cardLocked()) return; flipped=true;
   var c = cardDeck[cardIx];
   var f = document.getElementById("trFlip");
   f.classList.add("flipped");
@@ -222,20 +251,25 @@ function flipCard(){
     kindTag(c)+
     '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
     '<div class="tr-ar">'+escT(c.ar)+'</div>'+
-    '<div class="tr-ex" style="margin-top:8px"><code>'+escT(c.ex)+'</code></div>';
+    example(c);
   document.getElementById("trCardBtns").innerHTML =
     '<button class="btn" onclick="M37Trainer.cardKnow(true)">عارفو</button>'+
     '<button class="btn ghost" onclick="M37Trainer.cardKnow(false)">ما عارفو</button>'+
     '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطي</button>';
 }
 function cardKnow(ok){
+  if(!flipped || cardLocked()) return;
   mark(cardDeck[cardIx].cmd, ok, false);
   nextCard();
 }
 function nextCard(){
+  if(cardLocked()) return;
+  cardReadyAt=performance.now()+CARD_TAP_MS;
   if(cardIx<cardDeck.length-1){ cardIx++; showCard(); } else renderHome();
 }
-function prevCard(){ if(cardIx>0){ cardIx--; showCard(); } }
+function prevCard(){
+  if(!cardLocked() && cardIx>0){ cardReadyAt=performance.now()+CARD_TAP_MS; cardIx--; showCard(); }
+}
 
 /* ---------- الاختبار السريع ---------- */
 var quiz=[], quizIx=0, quizScore=0;
@@ -265,6 +299,7 @@ function showQuiz(){
     '</section><div class="tr-row">'+backBtn()+'</div>');
 }
 function answer(btn){
+  if(!btn || btn.disabled || !btn.isConnected) return;
   var ok = btn.dataset.ok==="1";
   var c = quiz[quizIx];
   mark(c.cmd, ok, false);
@@ -276,7 +311,7 @@ function answer(btn){
   if(ok) quizScore++;
   var why = document.getElementById("trWhy");
   why.style.display="block";
-  why.innerHTML = '<code>'+escT(c.cmd)+'</code> — '+escT(c.ar)+'<br><code>'+escT(c.ex)+'</code>';
+  why.innerHTML = '<code>'+escT(c.cmd)+'</code> — '+escT(c.ar)+example(c);
   var nxt = document.createElement("button");
   nxt.className="btn"; nxt.style.marginTop="12px";
   nxt.textContent = quizIx<quiz.length-1 ? "السؤال الجاي" : "النتيجة";
@@ -301,39 +336,43 @@ function startType(fromList){
 function showType(){
   if(typeIx>=typeList.length){ return typeDone(); }
   var c = typeList[typeIx];
-  var prompt = TYPE_PROMPT[c.kind||"command"];
+  var prompt = c.prompt || TYPE_PROMPT[c.kind||"command"];
   stage('<div class="cat-tag">'+LEC_AR[c.m]+' — '+(typeIx+1)+' من '+typeList.length+'</div>'+
-    '<section>'+kindTag(c)+'<div class="tr-ar">'+escT(c.ar)+'</div>'+
-    '<div class="muted" style="margin:10px 0 6px">'+prompt+'</div>'+
+    '<section>'+kindTag(c)+(c.exact ? '' : '<div class="tr-ar">'+escT(c.ar)+'</div>')+
+    '<label for="trAns" class="tr-type-prompt">'+escT(prompt)+'</label>'+
+    (c.blank ? snippet(c.blank)+'<p class="muted">اكتب الجزء الناقص بس، ما السطر كامل.</p>' : '')+
     '<input type="text" id="trAns" class="cs-search" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..." onkeydown="if(event.key===\'Enter\')M37Trainer.checkType()">'+
-    '<div class="tr-row"><button class="btn" onclick="M37Trainer.checkType()">تحقق</button>'+
+    '<div class="tr-row" id="trTypeActions"><button class="btn" onclick="M37Trainer.checkType()">تحقق</button>'+
     '<button class="btn ghost" onclick="M37Trainer.skipType()">ما عارف</button></div>'+
-    '<div id="trFb" style="margin-top:12px"></div></section><div class="tr-row">'+backBtn()+'</div>');
-  setTimeout(function(){ var i=document.getElementById("trAns"); if(i) i.focus(); },50);
+    '<div id="trFb" aria-live="polite" style="margin-top:12px"></div></section><div class="tr-row">'+backBtn()+'</div>');
+  setTimeout(function(){ var i=document.getElementById("trAns"); if(i && !i.disabled) i.focus(); },50);
 }
-function checkType(){
+function submitType(skip){
+  var input = document.getElementById("trAns");
+  if(!input || input.disabled || document.getElementById("trStage").classList.contains("tr-hidden")) return;
+  input.disabled = true;
+  document.querySelectorAll("#trTypeActions button").forEach(function(b){b.disabled=true;});
   var c = typeList[typeIx];
-  var v = document.getElementById("trAns").value;
-  var ok = accepted(c).indexOf(norm(v)) >= 0;
+  /* New entries check only the declared case-sensitive vocabulary or missing bit.
+     The old command-name exercises keep their existing normalization and aliases. */
+  var ok = !skip && (c.exact ? c.exact.includes(input.value.trim()) : accepted(c).includes(norm(input.value)));
   mark(c.cmd, ok, true);
   if(ok) typeScore++;
   typeFb(ok, c);
 }
-function skipType(){
-  var c = typeList[typeIx];
-  mark(c.cmd, false, true);
-  typeFb(false, c);
-}
+function checkType(){ submitType(false); }
+function skipType(){ submitType(true); }
 function typeFb(ok, c){
   document.getElementById("trFb").innerHTML =
     '<div style="color:var(--'+(ok?'ok':'bad')+');font-weight:700">'+(ok?"صح":"غلط")+'</div>'+
-    '<div class="tr-cmd">'+escT(c.cmd)+'</div><div class="tr-ex"><code>'+escT(c.ex)+'</code></div>';
+    '<div class="tr-cmd">'+escT(c.blank ? c.exact[0] : c.cmd)+'</div>'+
+    (c.exact ? '<div class="tr-ar">'+escT(c.ar)+'</div>' : '')+
+    (c.reveal ? snippet(c.reveal) : example(c));
   var nxt=document.createElement("button");
   nxt.className="btn"; nxt.style.marginTop="10px";
   nxt.textContent = typeIx<typeList.length-1 ? "الجاي" : "النتيجة";
   nxt.onclick=function(){ typeIx++; showType(); };
   document.getElementById("trFb").appendChild(nxt);
-  document.getElementById("trAns").disabled=true;
 }
 function typeDone(){
   var pct = Math.round(typeScore/typeList.length*100);
@@ -359,7 +398,7 @@ function startWeak(){
     '<button class="btn" onclick="M37Trainer.startType(M37Trainer.weakList)">اكتبهم</button>'+
     '<button class="btn ghost" onclick="M37Trainer.startWeakCards()">بطاقاتهم</button>'+backBtn()+'</div></section>');
 }
-function startWeakCards(){ cardDeck=weightedPick(weakList,weakList.length); cardIx=0; showCard(); }
+function startWeakCards(){ cardDeck=weightedPick(weakList,weakList.length); cardIx=0; cardReadyAt=0; showCard(); }
 
 /* ---------- تصدير واستيراد ومسح ---------- */
 function exportProgress(){
@@ -369,15 +408,44 @@ function exportProgress(){
   a.download = "matlab-trainer-progress.json";
   a.click();
 }
+function validProgress(d){
+  if(!d || typeof d!=="object" || Array.isArray(d)) return false;
+  var ids = new Set(COMMANDS.map(function(c){return c.cmd;}));
+  var fields = ["tr", "tw", "mr", "mw", "ms"];
+  return Object.keys(d).every(function(id){
+    var row = d[id];
+    return ids.has(id) && row && typeof row==="object" && !Array.isArray(row) &&
+      Object.keys(row).length===fields.length && fields.every(function(k){
+        return Object.prototype.hasOwnProperty.call(row,k) && Number.isSafeInteger(row[k]) && row[k]>=0;
+      });
+  });
+}
+function importError(message){
+  var box = document.getElementById("trImportError");
+  if(!box) return;
+  box.textContent = message;
+  box.classList.toggle("tr-hidden", !message);
+}
+var importRun=0;
 function importProgress(inp){
   var f = inp.files && inp.files[0]; if(!f) return;
-  var r = new FileReader();
+  var run=++importRun, r = new FileReader();
+  importError("");
+  function reject(){
+    if(run===importRun) importError("الملف ده ما نسخة صالحة من تقدّم مدرب الأوامر. تقدّمك ما اتغيّر.");
+  }
   r.onload = function(){
-    try{
-      var d = JSON.parse(r.result);
-      if(d && typeof d==="object"){ store = d; save(); renderHome(); }
-    }catch(e){ alert("الملف ده ما صالح للاستيراد"); }
+    if(run!==importRun) return;
+    var d;
+    try{ d = JSON.parse(r.result); }catch(e){ reject(); return; }
+    if(!validProgress(d)){ reject(); return; }
+    if(!Object.keys(d).length && Object.keys(store || {}).length){
+      importError("الملف ده ما فيه أي تقدّم. تقدّمك الحالي ما اتغيّر.");
+      return;
+    }
+    store = d; save(); renderHome();
   };
+  r.onerror = reject;
   r.readAsText(f);
   inp.value="";
 }
@@ -407,12 +475,14 @@ function showOut(){
   opts = shuffled(opts);
   stage('<div class="cat-tag">'+LEC_AR[o.m]+' — سؤال '+(outIx+1)+' من '+outList.length+'</div>'+
     '<section>'+
-    '<div class="q-question" dir="ltr" style="text-align:left;font-size:1.02rem">'+qWithCode(o.q)+'</div>'+
+    '<div class="q-question" dir="ltr" lang="en" style="text-align:left;font-size:1.02rem">'+qWithCode(o.q)+'</div>'+
+    (o.code ? snippet(o.code) : '')+
     opts.map(function(p){ return '<button class="q-opt '+(p.mono?'tr-qopt-mono':'tr-qopt-ar')+'" data-ok="'+(p.ok?1:0)+'" onclick="M37Trainer.answerOut(this)">'+escT(p.t)+'</button>'; }).join('')+
     '<div class="ar-box" id="trWhyO"></div>'+
     '</section><div class="tr-row">'+backBtn()+'</div>');
 }
 function answerOut(btn){
+  if(!btn || btn.disabled || !btn.isConnected) return;
   var ok = btn.dataset.ok==="1";
   var o = outList[outIx];
   btn.parentNode.querySelectorAll(".q-opt").forEach(function(x){

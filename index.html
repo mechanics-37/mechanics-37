@@ -30,6 +30,21 @@
   .m37hub .m5-practice .q-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
   .m37hub .matlab-title-en, .m37hub .matlab-title-ar { display:block; text-align:right; white-space:normal; overflow-wrap:anywhere; }
   .m37hub .matlab-title-ar { margin-top:.18em; color:var(--muted); font-size:.84em; font-weight:500; line-height:1.55; }
+  .m37hub .matlab-trainer-guide { padding:8px 14px; font-size:.9rem; line-height:1.55; }
+  .m37hub .matlab-trainer-guide summary { cursor:pointer; min-height:44px; line-height:44px; color:var(--gold); font-weight:700; }
+  .m37hub .matlab-trainer-guide p, .m37hub .matlab-trainer-guide ul { margin:0 0 8px; }
+  .m37hub .matlab-trainer-guide ul { padding-inline-start:19px; }
+  .m37hub .matlab-trainer-guide a { text-decoration:underline; }
+  .m37hub .tr .tr-snippet { max-width:100%; overflow-wrap:anywhere; text-align:left; }
+  .m37hub .tr button.tr-mode { color:inherit; text-align:start; font:inherit; min-width:0; }
+  .m37hub .tr .tr-type-prompt { display:block; margin:10px 0 6px; }
+  .m37hub .tr #trTypeActions button:disabled { opacity:.6; cursor:default; }
+  .m37hub .tr .tr-card-transition { user-select:none; -webkit-user-select:none; }
+  @media (max-width:460px) {
+    .m37hub .tr .tr-chips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+    .m37hub .tr .tr-chip { padding:6px; min-height:44px; }
+    .m37hub .tr .tr-chip[data-lec="0"] { grid-column:1/-1; }
+  }
 </style>
 </head>
 <body>
@@ -41,7 +56,7 @@
     <div class="latin" dir="ltr">SUST | MECHANICS — BATCH 37</div>
   </div>
 </footer>
-<script>window.M37_VERSION="20261217200635-4d5f8e9";</script>
+<script>window.M37_VERSION="20261218070700-matlab-trainer-release";</script>
 <script>
 /* Footer date comes from the deploy stamp (window.M37_VERSION), so it updates itself on every deploy. */
 (function(){
@@ -65,19 +80,19 @@
 <script src="data/subjects/matlab/module5.js?v=20261217200635-4d5f8e9"></script>
 <script src="data/subjects/matlab/module6.js?v=20261217200635-4d5f8e9"></script>
 <script src="data/subjects/matlab/module7.js?v=20261217200635-4d5f8e9"></script>
-<script src="data/subjects/matlab/trainer-data.js?v=20261217200635-4d5f8e9"></script>
-<script src="data/subjects/matlab.js?v=20261217200635-4d5f8e9"></script>
+<script src="data/subjects/matlab/trainer-data.js?v=20261218070700-matlab-trainer-release"></script>
+<script src="data/subjects/matlab.js?v=20261218070700-matlab-trainer-release"></script>
 <script src="data/subjects/engineering-design-2.js?v=20261217200635-4d5f8e9"></script>
 <script src="data/subjects/engineering-design-2/module2.js?v=20261217200635-4d5f8e9"></script>
 <script src="data/subjects/heat-mass-transfer/module1.js?v=20261217200635-4d5f8e9"></script>
 <script src="data/subjects/heat-mass-transfer.js?v=20261217200635-4d5f8e9"></script>
 <script src="js/renderers/explanations.js?v=20261217200635-4d5f8e9"></script>
-<script src="js/renderers/content.js?v=20261217200635-4d5f8e9"></script>
+<script src="js/renderers/content.js?v=20261218070700-matlab-trainer-release"></script>
 <script src="js/renderers/flashcards.js?v=20261217200635-4d5f8e9"></script>
-<script src="js/renderers/exam.js?v=20261217200635-4d5f8e9"></script>
+<script src="js/renderers/exam.js?v=20261218070700-matlab-trainer-release"></script>
 <script src="js/renderers/cheatsheet.js?v=20261217200635-4d5f8e9"></script>
 <script src="js/renderers/custom-tool.js?v=20261217200635-4d5f8e9"></script>
-<script src="js/renderers/trainer.js?v=20261217200635-4d5f8e9"></script>
+<script src="js/renderers/trainer.js?v=20261218070700-matlab-trainer-release"></script>
 <script src="js/renderers/home.js?v=20261217200635-4d5f8e9"></script>
 <script src="js/app.js?v=20261217200635-4d5f8e9"></script>
 </body>

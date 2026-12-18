@@ -10,7 +10,8 @@ window.M37_SUBJECT_MATLAB = {
     { id: "modules",    title: "الوحدات",  type: "modules" },
     { id: "quiz",       title: "مركز الاختبارات",     type: "exam-center" },
     { id: "cheatsheet", title: "ملخص الأوامر",     type: "cheatsheet" },
-    { id: "trainer",    title: "مدرب الأوامر",   type: "custom" }
+    { id: "trainer",    title: "مدرب الأوامر",   type: "custom" },
+    { id: "block-names", title: "تدريب أسماء البلوكات · محاضرة ٧", type: "block-practice" }
   ],
   /* overall % of this subject's available content finished (lesson read + practice sets + exam),
      the same metric as the hub dashboard tracker; the batch home reads this hook per open subject. */
