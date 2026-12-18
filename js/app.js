@@ -191,6 +191,17 @@ function routeSubject(subj, parts){
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
+  if(subj.id === 'matlab'){
+    var lockedId = sec === 'block-names' || sec === 'mock' ? 7 :
+      /^(module|practice|exam)$/.test(sec) ? parseInt(parts[1], 10) : 0;
+    var lockedModule = matlabLectureLock(lockedId) && modById(lockedId);
+    if(lockedModule){
+      var lockTitle = sec === 'block-names' ? 'تدريب أسماء البلوكات · محاضرة ٧' : sec === 'mock' ? 'الاختبار الشامل' : matlabLectureTitle(lockedModule);
+      var lockMessage = sec === 'mock' ? 'الاختبار بفتح مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
+      go(matlabLockView(lockedId, lockTitle, lockMessage), lockedModule.navLabel);
+      afterRender(); return;
+    }
+  }
   if (sec === 'dashboard'){ go(dashboardView(), 'لوحة المقرر'); afterRender(); return; }
   if (sec === 'module' && parts[1]){
     var m = modById(parseInt(parts[1], 10));
@@ -250,7 +261,23 @@ document.addEventListener('click', function(e){
   if (a && a.getAttribute('href') === location.hash){ e.preventDefault(); route(); }
 });
 window.addEventListener('hashchange', route);
+var releaseTimer, releaseMark;
+function checkMatlabReleases(){
+  clearTimeout(releaseTimer);
+  var pending = [6,7].map(matlabLectureLock).filter(Boolean);
+  var marker = pending.length;
+  if(releaseMark!==undefined && marker!==releaseMark && app.dataset.subject==='matlab'){
+    var section = location.hash.split('/')[2] || 'dashboard';
+    var trainerHome = section==='trainer' && app.querySelector('#trHome:not(.tr-hidden)');
+    if(trainerHome || /^(dashboard|quiz|cheatsheet)$/.test(section) || app.querySelector('.matlab-locked-page')) route();
+  }
+  releaseMark = marker;
+  if(pending.length) releaseTimer = setTimeout(checkMatlabReleases, Math.min(2147483647,Math.max(0,pending[0].at-Date.now())));
+}
+window.addEventListener('pageshow', checkMatlabReleases);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkMatlabReleases(); });
 route();
+checkMatlabReleases();
 })();
 
 
