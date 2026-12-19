@@ -754,3 +754,69 @@ html,body{overflow-x:hidden}
 
 .m37hub #ed2-lesson-3 .exp :is(span,bdi)[dir=ltr]{display:inline-block;unicode-bidi:isolate;white-space:nowrap}
 .m37hub .matlab-quiz-back a{display:inline-flex;align-items:center;min-height:44px}
+
+/* One site identity for both the home and course shells. */
+#site-head .topbar-in{direction:rtl;text-align:right;flex-wrap:nowrap;justify-content:space-between;max-width:1240px}
+#site-head .brand{flex:0 1 auto;margin-inline:0;min-inline-size:0}
+#site-head .brand .latin{display:inline-block;direction:ltr;unicode-bidi:isolate}
+#site-head .site-nav-lock{border:1px solid #8b816d;border-radius:5px;padding:1px 4px;font-size:.7rem;color:#ede3c9}
+#site-head [hidden]{display:none!important}
+#site-head .site-block-entry{gap:4px}
+#site-head .site-block-entry.is-locked{color:#dacfb8}
+footer[dir=rtl]{text-align:right}
+footer[dir=rtl] .latin{text-align:right;unicode-bidi:isolate}
+@media(min-width:1161px){
+  #site-head .brand-context{display:none}
+  #site-head .topbar-in{min-height:58px}
+  #site-head.m37hub .topnav{display:flex;flex:0 1 auto;flex-wrap:nowrap;gap:1px;min-width:0}
+  #site-head .topnav a,#site-head .dd-btn{min-height:44px;white-space:nowrap;padding-inline:8px;font-size:.86rem}
+}
+@media(max-width:1160px){
+  #site-head.m37hub .brand-context{display:none}
+  #site-head.m37hub .mobile-nav-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:5px 9px;flex:none;border:1px solid #70634e;border-radius:7px;color:#f5efdd;background:#343129;font:inherit;font-size:.88rem;cursor:pointer}
+  #site-head.m37hub .mobile-nav-panel{display:none;position:absolute;top:100%;inset-inline:0;z-index:1;max-height:70dvh;overflow:auto;background:var(--char-2);border-bottom:2px solid var(--gold-bright);padding:6px 16px 12px}
+  #site-head.m37hub .mobile-nav-btn[aria-expanded=true]+.mobile-nav-panel{display:block}
+  #site-head.m37hub .mobile-nav-panel .topnav{display:grid;direction:rtl;justify-items:stretch;overflow:visible;padding:0 0 6px;gap:0}
+  #site-head.m37hub .mobile-nav-panel .topnav a,#site-head.m37hub .mobile-nav-panel .dd-btn{min-height:44px;white-space:normal}
+  #site-head.m37hub .mobile-nav-panel .dd-menu{position:static;margin:0 0 8px;max-height:none}
+  #site-head.m37hub .mobile-nav-panel .theme-btn{display:inline-flex;align-items:center;gap:7px;width:auto;min-width:44px;height:44px;padding:0 9px;font:inherit;font-size:.9rem}
+  #site-head.m37hub .theme-mobile-label{display:inline}
+}
+@media(max-width:560px){
+  #site-head.m37home .topbar-in{flex-wrap:wrap;column-gap:8px}
+  #site-head.m37home .count-badge{order:3;margin:0;max-width:100%}
+}
+.m37hub .site-hero.intro{margin:8px 0 15px;max-width:100%;padding:clamp(15px,3vw,27px);text-align:right}
+.m37hub .site-hero.intro :is(h1,.hmc-sub,.hmc-kicker,.hmc-note){margin:0}
+.m37hub .site-hero.intro h1{display:block;font-size:clamp(1.34rem,4vw,2.04rem);line-height:1.26;text-align:right;overflow-wrap:anywhere}
+.m37hub .site-hero .hmc-sub{color:var(--muted)}
+.m37hub .site-hero .hmc-kicker{color:var(--gold);font-size:.86rem;font-weight:750}
+.m37hub .site-hero .hmc-note{font-size:.9rem;color:var(--muted)}
+.m37hub .site-hero .hmc-stats{direction:rtl}
+.m37home .open-card,.m37home .site-lock,.m37hub a.card,.m37hub .hmc-card,.m37hub .hmc-topic{border-radius:12px}
+.m37home .site-lock,.m37hub .site-lock,.m37hub a.card.site-lock,.m37hub a.btn.site-lock{background:var(--surface-2)!important;border:1px dashed var(--muted);color:var(--ink-2);box-shadow:none;opacity:1}
+.m37home .site-lock::before,.m37home .site-lock::after{display:none}
+.m37home .site-lock .soon-note,.m37hub .site-lock .desc,.m37home .site-lock .status,.m37hub .site-lock .badge{color:var(--ink-2);background:var(--surface)}
+.m37hub .site-route{direction:rtl;text-align:right}
+.m37hub .site-route :is(.q-question,.q-opt,.ed2-option-text,.ed2-english){direction:ltr;text-align:left;unicode-bidi:isolate}
+.m37hub .site-route .q-review .item{direction:rtl;text-align:right}
+.m37hub .site-route .back a{min-height:44px;display:inline-flex;align-items:center}
+.m37hub .site-quiz-entry .grid{direction:rtl}
+.m37hub .site-quiz-entry .grid .card h3{text-align:right}
+.m37hub .site-quiz-entry a.btn{min-height:44px;display:inline-flex;align-items:center}
+
+.m37hub .site-quiz-row{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.m37hub .site-quiz-row>a.card{border:0;border-radius:0;box-shadow:none}
+.m37hub .site-quiz-links{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.m37hub .site-quiz-row .site-quiz-links{padding:0 13px 13px}
+
+.m37hub .site-hero{border-radius:12px;background:linear-gradient(140deg,var(--gold-tint),transparent 72%),var(--surface);border-inline-start:3px solid var(--gold-bright)}
+.m37hub .site-ratio{white-space:nowrap}
+@media(max-width:560px){
+  #site-head.m37home .brand-context{display:none}
+  #site-head.m37home .brand{gap:8px;min-height:44px}
+  #site-head.m37home .brand-emblem{width:36px;height:36px}
+  #site-head.m37home .brand-name{font-size:15px}
+  #site-head.m37home .brand-sub{font-size:11px}
+  #site-head.m37home .count-badge{margin-block-start:1px}
+}
