@@ -90,7 +90,7 @@ function moduleView(m){
     (qCount(m) ? '<a class="btn" href="#/matlab/practice/' + m.id + '">مجموعات التدريب (' + Math.ceil(qCount(m)/10) + ')</a>' +
                  '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">اختبار الوحدة (50 سؤال)</a>'
                : '<span class="note">الاختبار بيفتح بعد ما يكتمل بنك الأسئلة.</span>') +
-    '</div>' + (qCount(m) >= 50 ? '<p class="note matlab-exam-notice">⏱ مؤقت الـ60 دقيقة بيبدأ فور فتح الاختبار. لو عندك محاولة جارية، بتكمل بنفس الوقت المتبقي.</p>' : '') + resumeNote + '</section>' +
+    '</div>' + (qCount(m) >= 50 ? '<p class="note matlab-exam-notice">مؤقّت الـ60 دقيقة بيبدأ لما تضغط «ابدأ الاختبار». لو عندك محاولة جارية، بتكمل بالوقت المتبقي.</p>' : '') + resumeNote + '</section>' +
     '<section id="m5-lesson" tabindex="-1"><h2 dir="rtl" lang="ar">الشرح</h2>'  + lessonHtml +
     (lessonReady(m) ? markReadHtml(m) : '') + '</section>' + flashcardsHtml(m);
 }

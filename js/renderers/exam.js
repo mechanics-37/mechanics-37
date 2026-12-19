@@ -23,11 +23,12 @@ function quizCenterView(){
   }).join('');
   var l7 = matlabLectureLock(7);
   var badge = l7 ? ' · مقفول' : '';
-  return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
+  var locked = l7 ? ' ghost m37-locked' : '';
+  return '<nav class="back matlab-quiz-back"><a href="#/matlab">لوحة المقرر</a></nav>' +
     '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
     '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
-    '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn" href="#/matlab/mock">اختبار شامل (50 سؤال)' + badge + '</a> ' +
-    '<a class="btn ghost" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧' + badge + '</a></div>' +
+    '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn' + locked + '" href="#/matlab/mock">اختبار شامل (50 سؤال)' + badge + '</a> ' +
+    '<a class="btn ghost' + (l7 ? ' m37-locked' : '') + '" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧' + badge + '</a></div>' +
     (l7 ? '<p class="note" dir="rtl" lang="ar">الاختبار الشامل وتدريب البلوكات بيفتحوا مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦.</p>' : '') + '<div class="grid">' + rows + '</div>';
 }
 
@@ -214,24 +215,32 @@ function matlabBlockPracticeEngine(){
 }
 
 /* ---------- full module exam ---------- */
-function examView(m){
-  if (qCount(m) < 50){
-    return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
-      '<section dir="rtl" lang="ar"><h2 dir="rtl" lang="ar">اختبار الوحدة ' + m.id + '</h2>' +
-      '<div class="q-banner">الاختبار بيفتح بعد توفر 50 سؤال. بنك الوحدة الآن: ' + qCount(m) + '/50.</div></section>';
-  }
-  return (m.mock ? '<nav class="back"><a href="#/matlab/quiz">مركز الاختبارات</a></nav>' : '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>') +
-    '<section class="exam-sec' + (m.mock ? ' matlab-mock' : m.setTitles ? ' m5-practice' : '') + '"><h2 dir="rtl" lang="ar">' + (m.mock ? 'اختبار شامل · MATLAB وSimulink' : 'اختبار الوحدة ' + m.id) + '</h2>' +
-    '<div class="q-banner" dir="rtl" lang="ar"><strong>⏱ مؤقت الـ60 دقيقة بيبدأ فور فتح الاختبار.</strong> لو عندك محاولة جارية، بتكمل بالوقت المتبقي. ' +
-      (m.mock ? 'فيه 10 صح وخطأ، 10 كتابة اسم بلوك، و30 اختيار من متعدد. اكتب أسماء البلوكات بالإنجليزي. ' : 'الاختبار 50 سؤال، وترتيب الأسئلة والخيارات بيتغيّر. ') +
-      'الإجابات والوقت بيتحفظوا في الجهاز ده، وبتشوف التصحيح بعد التسليم.</div>' +
-    '<div class="qstrip" id="qstrip" aria-label="التنقل بين أسئلة الاختبار"></div>' +
-    '<div id="exam-body"></div>' +
-    '<div class="exam-bar" dir="rtl" lang="ar"><span class="timer" id="timer" dir="ltr" aria-label="الوقت المتبقي"></span>' +
-    '<span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
-    '<button class="btn" id="exam-submit" type="button" style="margin-inline-start:auto">سلّم الاختبار</button></div></section>';
+function matlabTimedSettings(m){
+  return {
+    key:'matlab:'+m.id, size:50, minutes:EXAM_MINUTES,
+    title:m.mock?'اختبار شامل · MATLAB وSimulink':'اختبار الوحدة '+M37TimedExam.ar(m.id),
+    back:m.mock?'#/matlab/quiz':'#/matlab/module/'+m.id,
+    backLabel:m.mock?'مركز الاختبارات':'صفحة الوحدة '+M37TimedExam.ar(m.id),
+    extra:m.mock?'١٠ صح وخطأ، ١٠ كتابة اسم بلوك، و٣٠ اختيار من متعدد. اكتب أسماء البلوكات بالإنجليزي.':'',
+    load:function(){return prog().examAttempt[m.id];},
+    valid:function(a){return (a.revision||null)===matlabExamRevision(m)&&M37TimedExam.validDraw(a,m.questions.length,50,function(i){return m.questions[i].options.length;});},
+    create:function(){return newAttempt(m);},
+    save:function(a){var p=prog();p.examAttempt[m.id]=a;return saveProg(p);},
+    finish:function(pct){var p=prog();if(p.examBest[m.id]==null||pct>p.examBest[m.id])p.examBest[m.id]=pct;delete p.examAttempt[m.id];return saveProg(p);},
+    item:function(i){var q=m.questions[i];return {...q,explanation:q.ar};},
+    correct:matlabIsCorrect,text:fmtInline,
+    subtitle:function(q){return m.mock?'<p class="cat-tag" dir="ltr" lang="en">'+esc(MATLAB_MOCK_PARTS[q.mockPart]||'')+'</p>':'';},
+    category:function(q){return m.mock?q.mockPart:q.cat;},
+    reportTitle:'النتيجة حسب نوع السؤال',
+    categoryName:function(k){return (m.mock?MATLAB_MOCK_PARTS[k]:MATLAB_CATS_AR[k])||k;},
+    categoryOrder:function(keys){return keys;}
+  };
 }
-var examTimer = null;
+function examView(m){
+  if(qCount(m)<50)return '<nav class="back"><a href="#/matlab/module/'+m.id+'">الوحدة '+m.id+'</a></nav><section dir="rtl" lang="ar"><h2>اختبار الوحدة '+m.id+'</h2><div class="q-banner">الاختبار بيفتح بعد توفر 50 سؤال. بنك الوحدة الآن: '+qCount(m)+'/50.</div></section>';
+  return M37TimedExam.shell(matlabTimedSettings(m));
+}
+function examEngine(m){if(qCount(m)>=50)M37TimedExam.mount(matlabTimedSettings(m));}
 /* Each seed uses five questions per topic, fixed cognitive and T/F counts, chart
    coverage, and conflict masks. Randomise candidates before constraint search. */
 function blueprintOrder(bank, bp){
@@ -317,187 +326,3 @@ function newAttempt(m){
   order.forEach(function(qi){ optOrder[qi] = shuffle(m.questions[qi].options.map(function(_, j){ return j; })); });
   return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: m.questions.length, revision: matlabExamRevision(m), endsAt: Date.now() + EXAM_MINUTES * 60000};
 }
-function examEngine(m){
-  var qs = m.questions;
-  if (qs.length < 50) return;
-  var p = prog();
-  var attempt = p.examAttempt[m.id];
-  var changedBank = attempt && (attempt.bank !== qs.length || (attempt.revision || null) !== matlabExamRevision(m));
-  if (!attempt || !attempt.order || attempt.order.length !== 50 || attempt.bank !== m.questions.length || changedBank) attempt = null;
-  var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
-  if (!attempt) { attempt = newAttempt(m); }
-  if (!attempt){ document.getElementById('exam-body').textContent = 'تعذّر تجهيز نموذج الاختبار. نتائجك السابقة ما اتغيّرت.'; document.querySelector('.exam-bar').hidden = true; return; }
-  if (changedBank) { var alert = document.createElement('p'); alert.className = 'q-banner'; alert.dir = 'rtl'; alert.lang = 'ar'; alert.textContent = 'بنك الأسئلة اتحدّث. دي محاولة جديدة؛ نتائجك المكتملة ما اتغيّرت.'; document.querySelector('.exam-sec .q-banner').after(alert); }
-  var submitted = false;
-
-  function saveAttempt(){
-    var pp = prog(); pp.examAttempt[m.id] = attempt; saveProg(pp);
-  }
-  function clearAttempt(){
-    var pp = prog(); delete pp.examAttempt[m.id]; saveProg(pp);
-  }
-  function answeredCount(){ return Object.keys(attempt.answers).length; }
-
-  var body = document.getElementById('exam-body');
-  body.innerHTML = attempt.order.map(function(qi, pos){
-    var q = qs[qi];
-    var h = '';
-    if (m.mock && (pos === 0 || q.mockPart !== qs[attempt.order[pos-1]].mockPart)){
-      h += '<h3 class="matlab-mock-part" dir="ltr" lang="en">' + ({tf:'A. ',block:'B. ',mcq:'C. '})[q.mockPart] + MATLAB_MOCK_PARTS[q.mockPart] + '</h3>';
-    }
-    h += '<div class="exam-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0">' +
-      (m.mock ? '' : '<div class="cat-tag">' + esc(MATLAB_CATS_AR[q.cat] || q.cat) + '</div>') +
-      '<fieldset><legend>' + (pos+1) + '. ' + fmtInline(q.q) +
-      '<button class="flag-btn" lang="ar" type="button" data-pos="' + pos + '">⚑ راجع لاحقاً</button></legend>';
-    if (q.diagram) h += q.diagram;
-    if (q.code) h += '<div class="code">' + esc(q.code) + '</div>';
-    if (q.typed) h += matlabTypedField(pos);
-    else h += attempt.optOrder[qi].map(function(orig){
-      return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + orig + '"> ' + fmtInline(q.options[orig]) + '</label>';
-    }).join('');
-    return h + '</fieldset></div>';
-  }).join('');
-  enhanceCodeBlocks();
-
-  /* restore saved answers + flags */
-  Object.keys(attempt.answers).forEach(function(pos){
-    var q = qs[attempt.order[pos]], value = attempt.answers[pos];
-    if (!q) return;
-    if (q.typed){
-      var typed = body.querySelector('input[type=text][name="eq' + pos + '"]');
-      if (typed && typeof value === 'string') typed.value = value;
-    } else if (Number.isInteger(value)){
-      var inp = body.querySelector('input[name="eq' + pos + '"][value="' + value + '"]');
-      if (inp) inp.checked = true;
-    }
-  });
-  Object.keys(attempt.flags).forEach(function(pos){
-    if (attempt.flags[pos]){
-      var fb = body.querySelector('.flag-btn[data-pos="' + pos + '"]');
-      if (fb) fb.classList.add('on');
-    }
-  });
-
-  var strip = document.getElementById('qstrip');
-  /* keep the sticky strip flush under the real header height */
-  function syncHeaderHeight(){
-    var hd = document.getElementById('site-head');
-    if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px');
-  }
-  syncHeaderHeight();
-  window.addEventListener('resize', syncHeaderHeight);
-  function renderStrip(){
-    strip.innerHTML = attempt.order.map(function(qi, pos){
-      var cls = (attempt.answers[pos] != null ? 'ans' : '') + (attempt.flags[pos] ? ' flag' : '');
-      return '<button type="button" class="' + cls.trim() + '" data-pos="' + pos + '">' + (pos+1) + '</button>';
-    }).join('');
-    strip.querySelectorAll('button').forEach(function(b){
-      b.addEventListener('click', function(){
-        var el = document.getElementById('eq' + b.getAttribute('data-pos'));
-        if (!el) return;
-        var hd = document.getElementById('site-head');
-        var y = el.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - strip.offsetHeight - 12;
-        window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
-      });
-    });
-    document.getElementById('answered-count').textContent = 'جاوبت ' + answeredCount() + ' من 50';
-  }
-  renderStrip();
-
-  body.addEventListener('input', function(e){
-    if (e.target.type !== 'text' || !e.target.classList.contains('matlab-type-input')) return;
-    var pos = parseInt(e.target.name.slice(2),10), v = e.target.value.trim();
-    if (v) attempt.answers[pos] = v; else delete attempt.answers[pos];
-    var button = strip.querySelector('button[data-pos="' + pos + '"]');
-    if (button) button.classList.toggle('ans', !!v);
-    document.getElementById('answered-count').textContent = 'جاوبت ' + answeredCount() + ' من 50';
-    saveAttempt();
-  });
-  body.addEventListener('change', function(e){
-    var nm = e.target.name;
-    if (e.target.type === 'radio' && nm && nm.indexOf('eq') === 0){
-      attempt.answers[parseInt(nm.slice(2), 10)] = parseInt(e.target.value, 10);
-      saveAttempt(); renderStrip();
-    }
-  });
-  body.addEventListener('click', function(e){
-    var fb = e.target.closest('.flag-btn');
-    if (!fb) return;
-    var pos = fb.getAttribute('data-pos');
-    attempt.flags[pos] = !attempt.flags[pos];
-    if (!attempt.flags[pos]) delete attempt.flags[pos];
-    fb.classList.toggle('on');
-    saveAttempt(); renderStrip();
-  });
-
-  var tEl = document.getElementById('timer');
-  function tick(){
-    var remaining = Math.max(0, Math.round((attempt.endsAt - Date.now()) / 1000));
-    var mm = Math.floor(remaining/60), ss = remaining%60;
-    tEl.textContent = '⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
-    if (remaining <= 0){ clearInterval(examTimer); submit(true); }
-  }
-  examTimer = setInterval(tick, 1000); tick();
-
-  function submit(auto){
-    if (submitted) return;
-    var n = answeredCount();
-    if (!auto && n < 50){
-      if (!window.confirm('جاوبت على ' + n + ' من 50 سؤال. تسلّم الاختبار؟')) return;
-    }
-    submitted = true;
-    clearInterval(examTimer);
-    var score = 0, perCat = {};
-    attempt.order.forEach(function(qi, pos){
-      var q = qs[qi], ok = matlabIsCorrect(q, attempt.answers[pos]);
-      if (ok) score++;
-      var c = m.mock ? q.mockPart : q.cat; perCat[c] = perCat[c] || {n:0, ok:0};
-      perCat[c].n++; if (ok) perCat[c].ok++;
-    });
-    var pct = Math.round(score / 50 * 100);
-    var pp = prog();
-    if (pp.examBest[m.id] == null || pct > pp.examBest[m.id]) pp.examBest[m.id] = pct;
-    delete pp.examAttempt[m.id]; saveProg(pp);
-
-    var catRows = Object.keys(perCat).map(function(c){
-      return '<div class="progress-row"><span class="lbl">' + esc((m.mock ? MATLAB_MOCK_PARTS[c] : MATLAB_CATS_AR[c]) || c) + '</span>' +
-        '<span class="p-bar"><div style="width:' + Math.round(perCat[c].ok/perCat[c].n*100) + '%"></div></span>' +
-        '<span class="pct">' + perCat[c].ok + '/' + perCat[c].n + '</span></div>';
-    }).join('');
-    var reviewHtml = attempt.order.map(function(qi, pos){
-      var q = qs[qi];
-      var yours = attempt.answers[pos];
-      var ok = matlabIsCorrect(q, yours);
-      var reviewOrder = attempt.optOrder[qi];
-      var opts = q.typed ? '<div>Correct name: <strong><bdi>' + esc(q.model) + '</bdi></strong></div>' +
-        (yours ? '<div>Your answer: <bdi>' + esc(yours) + '</bdi></div>' : '') : reviewOrder.map(function(j){
-        var o=q.options[j];
-        var mark = '';
-        if (j === q.answer) mark = ' <strong style="color:var(--ok)">✓ صحيح</strong>';
-        else if (j === yours) mark = ' <strong style="color:var(--bad)">✗ إجابتك</strong>';
-        return '<div style="margin-inline-start:14px">' + fmtInline(o) + mark + '</div>';
-      }).join('');
-      return '<div class="item"><strong>' + (ok ? '✓' : '✗') + ' ' + (pos+1) + '. ' + fmtInline(q.q) + '</strong>' +
-        (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') + opts +
-        (yours == null ? '<div style="margin-inline-start:14px;color:var(--warn)">ما جاوبت</div>' : '') +
-        (q.ar ? '<div class="ar" dir="rtl" lang="ar" style="color:var(--muted);margin-top:4px">' + esc(q.ar) + '</div>' : '') +
-        '</div>';
-    }).join('');
-    document.querySelector('.exam-bar').style.display = 'none';
-    strip.style.display = 'none';
-    body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / 50</div><p>' + pct + '%</p>' +
-      '<p>' + (pct >= 80 ? 'ممتاز.' : pct >= 50 ? 'كويس، راجع إجاباتك تحت.' : 'ارجع للشرح وبعدها جرّب تاني.') + '</p></div>' +
-      '<h3 dir="rtl" lang="ar" style="text-align:right">النتيجة حسب نوع السؤال</h3>' + catRows +
-      '<h3 dir="rtl" lang="ar" style="text-align:right;margin-top:14px">مراجعة كل الأسئلة (50)</h3><div class="q-review">' + reviewHtml + '</div>' +
-      '<div style="margin-top:14px"><a class="btn" href="' + (m.mock ? '#/matlab/mock' : '#/matlab/exam/' + m.id) + '">أعد الاختبار</a> ' +
-      (m.mock ? '<a class="btn ghost" href="#/matlab/quiz">مركز الاختبارات</a>' : '<a class="btn ghost" href="#/matlab/module/' + m.id + '">صفحة الوحدة</a>') + '</div>';
-    document.querySelector('.exam-sec .q-banner').hidden = true;
-    enhanceCodeBlocks();
-    window.scrollTo(0, 0);
-  }
-  document.getElementById('exam-submit').addEventListener('click', function(){ submit(false); });
-  if (expiredOnLoad) submit(true);
-  else saveAttempt();
-}
-
-
