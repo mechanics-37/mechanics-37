@@ -19,7 +19,7 @@ var M37CourseMeta=(function(){
         for(var j=0;j<sets;j++)if(practiceDone(p,n+'-'+j))done++;
         if(p.examBest[n]!=null)done+=Math.max(0,Math.min(100,p.examBest[n]))/100;
         total+=Math.round(100*done/(sets+2));available++;
-      });return [{label:'التقدّم',pct:available?Math.round(total/available):0}];
+      });return [{label:'الدراسة في الوحدات المتاحة',pct:available?Math.round(total/available):0}];
     }
     if(id==='engineering-design-2'){
       var dp=read('m37:ed2:progress'), sum=0;
@@ -27,7 +27,7 @@ var M37CourseMeta=(function(){
         for(var i=0;i<lessons;i++)['read','quiz','extra'].forEach(function(part){if(dp[n+'-'+i+'-'+part])done++;});
         if(dp['E'+n]!=null)done+=Math.max(0,Math.min(100,dp['E'+n]))/100;
         sum+=Math.round(100*done/(lessons*3+1));
-      });return [{label:'التقدّم',pct:Math.round(sum/design.length)}];
+      });return [{label:'تقدّم الوحدات الخمس',pct:Math.round(sum/design.length)}];
     }
     if(id==='heat-mass-transfer'){
       var legacy=read(heatKey), count=0, groups=0;
