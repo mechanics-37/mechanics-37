@@ -1,35 +1,25 @@
 /* Exam renderer: quiz center, practice sets, full module exams with timer + review. */
 /* ---------- quiz center ---------- */
 function quizCenterView(){
-  var p = prog();
-  var rows = MODULES.map(function(m){
-    var lock = matlabLectureLock(m.id);
-    if(lock) return '<a class="card soon" href="#/matlab/practice/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
-    var qs = qCount(m);
-    if (!qs){
-      return '<a class="card soon"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
-        '<span class="badge wait">⏳ قريباً</span><div class="desc">بنك الأسئلة بيتاح مع الشرح.</div></a>';
-    }
-    var best = (p.examBest[m.id] != null) ? ' · أفضل نتيجة ' + p.examBest[m.id] + '%' : '';
-    var nSets = Math.ceil(qs/10);
-    var done = 0, target = 0, found = false;
-    for (var s = 0; s < nSets; s++){
-      if (practiceDone(p, m.id + '-' + s)) done++;
-      else if (!found){ target = s; found = true; }
-    }
-    /* card starts a quiz: the module's first unfinished practice set (set 0 when all are done) */
-    return '<a class="card" href="#/matlab/practice/' + m.id + '/' + target + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
-      '<div class="desc" dir="rtl">' + qs + ' سؤال · ' + done + '/' + nSets + ' مجموعات مكتملة' + best + '</div></a>';
+  var p=prog(), ar=M37UI.digits;
+  var rows=MODULES.map(function(m){
+    var lock=matlabLectureLock(m.id), qs=qCount(m), module='#/matlab/module/'+m.id;
+    var heading='<h3 class="matlab-lecture-heading">'+matlabLectureTitle(m)+'</h3>';
+    if(lock||!qs)return '<a class="card soon site-lock" href="'+module+'">'+heading+'<span class="badge wait">'+(lock?'مقفولة':'قريباً')+'</span><div class="desc">'+(lock?lock.note+'.':'بنك الأسئلة بيتاح مع الشرح.')+'</div></a>';
+    var nSets=Math.ceil(qs/10), done=0, next=-1;
+    for(var i=0;i<nSets;i++)if(practiceDone(p,m.id+'-'+i))done++;else if(next<0)next=i;
+    var best=p.examBest[m.id]!=null?' · أفضل نتيجة '+M37UI.pct(p.examBest[m.id]):'';
+    return '<article class="site-quiz-row"><a class="card" href="'+module+'">'+heading+'<div class="desc">'+M37UI.questions(qs)+' · أكملت '+ar(done)+' من '+M37UI.groups(nSets)+best+'</div></a>'+
+      '<div class="site-quiz-links"><a class="btn ghost" href="#/matlab/practice/'+m.id+'">مجموعات التدريب</a>'+
+      (done&&next>=0?'<a class="btn ghost" href="#/matlab/practice/'+m.id+'/'+next+'">واصل المجموعة '+ar(next+1)+'</a>':'')+
+      (qs>=50?'<a class="btn ghost" href="#/matlab/exam/'+m.id+'">اختبار الوحدة</a>':'')+'</div></article>';
   }).join('');
-  var l7 = matlabLectureLock(7);
-  var badge = l7 ? ' · مقفول' : '';
-  var locked = l7 ? ' ghost m37-locked' : '';
-  return '<nav class="back matlab-quiz-back"><a href="#/matlab">لوحة المقرر</a></nav>' +
-    '<section dir="rtl" lang="ar"><h2>مركز الاختبارات</h2>' +
-    '<p>في كل وحدة <strong>مجموعات تدريب</strong>، كل مجموعة فيها 10 أسئلة مع شرح بعد الإجابة، و<strong>اختبار موقّت</strong> من 50 سؤال من بنك الوحدة مع تقرير بعد التسليم. ترتيب الأسئلة والخيارات بيتغيّر مع كل محاولة.</p></section>' +
-    '<div class="matlab-quiz-actions" dir="rtl" lang="ar"><a class="btn' + locked + '" href="#/matlab/mock">اختبار شامل (50 سؤال)' + badge + '</a> ' +
-    '<a class="btn ghost' + (l7 ? ' m37-locked' : '') + '" href="#/matlab/block-names">تدريب كتابة أسماء البلوكات · محاضرة ٧' + badge + '</a></div>' +
-    (l7 ? '<p class="note" dir="rtl" lang="ar">الاختبار الشامل وتدريب البلوكات بيفتحوا مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦.</p>' : '') + '<div class="grid">' + rows + '</div>';
+  var l7=matlabLectureLock(7), lockClass=l7?' ghost m37-locked site-lock':'', state=l7?' · مقفول':'';
+  return '<div class="site-quiz-entry" dir="rtl" lang="ar"><nav class="back matlab-quiz-back"><a href="#/matlab">لوحة المقرر</a></nav>'+
+    M37UI.hero('مركز الاختبارات','MATLAB','','في كل وحدة مجموعات تدريب من ١٠ أسئلة مع شرح بعد كل إجابة، واختبار موقّت من ٥٠ سؤال مع المراجعة بعد التسليم.')+
+    '<section class="matlab-quiz-actions"><h2>اختبارات وتدريبات المقرر</h2><div class="site-quiz-links"><a class="btn'+lockClass+'" href="#/matlab/mock">الاختبار الشامل (٥٠ سؤال)'+state+'</a> '+
+    '<a class="btn ghost'+(l7?' m37-locked site-lock':'')+'" href="#/matlab/block-names">تدريب أسماء البلوكات'+state+'</a></div>'+
+    (l7?'<p class="note">الاختبار الشامل وتدريب البلوكات بيفتحوا مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦.</p>':'')+'</section><div class="grid">'+rows+'</div></div>';
 }
 
 /* ---------- practice ---------- */
@@ -40,21 +30,21 @@ function practiceHomeView(m){
   for (var s = 0; s < nSets; s++){
     var sc = practiceScore(p, m.id + '-' + s);
     var done = practiceDone(p, m.id + '-' + s);
-    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>المجموعة ' + (s+1) + '</h3>' + (m.setTitles ? '<div class="desc"><strong>' + esc(m.setTitles[s]) + '</strong></div>' : '') +
-      '<div class="desc">10 أسئلة · شرح بعد الإجابة' + (sc ? ' · أفضل نتيجة ' + sc.score + '/' + sc.total : (done ? ' · ✓ اكتملت' : '')) + '</div></a>');
+    cards.push('<a class="card" href="#/matlab/practice/' + m.id + '/' + s + '"><h3>المجموعة ' + M37UI.digits(s+1) + '</h3>' + (m.setTitles ? '<div class="desc"><strong>' + esc(m.setTitles[s]) + '</strong></div>' : '') +
+      '<div class="desc">١٠ أسئلة · شرح بعد الإجابة' + (sc ? ' · أفضل نتيجة ' + M37UI.ratio(sc.score,sc.total) : (done ? ' · ✓ اكتملت' : '')) + '</div></a>');
   }
   var sets = cards.join('');
-  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + m.id + '</a></nav>' +
-    '<section dir="rtl" lang="ar"><h2>مجموعات التدريب · الوحدة ' + m.id + '</h2><div class="grid">' + sets + '</div></section>';
+  return '<nav class="back"><a href="#/matlab/module/' + m.id + '">الوحدة ' + M37UI.digits(m.id) + '</a></nav>' +
+    '<section dir="rtl" lang="ar"><h2>مجموعات التدريب · الوحدة ' + M37UI.digits(m.id) + '</h2><div class="grid">' + sets + '</div></section>';
 }
 function runPractice(m, setIdx){
   var qs = m.questions.slice(setIdx*10, setIdx*10+10);
   if (qs.length < 10){
     return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">مجموعات التدريب</a></nav>' +
-      '<section dir="rtl" lang="ar"><h2>المجموعة ' + (setIdx+1) + '</h2><div class="q-banner">المجموعة بتفتح بعد اكتمال بنك الوحدة.</div></section>';
+      '<section dir="rtl" lang="ar"><h2>المجموعة ' + M37UI.digits(setIdx+1) + '</h2><div class="q-banner">المجموعة بتفتح بعد اكتمال بنك الوحدة.</div></section>';
   }
   return '<nav class="back"><a href="#/matlab/practice/' + m.id + '">مجموعات التدريب</a></nav>' +
-    '<section' + (m.setTitles ? ' class="m5-practice"' : '') + '><h2 dir="rtl" lang="ar">الوحدة ' + m.id + ' · التدريب ' + (setIdx+1) + '</h2>' + (m.setTitles ? '<p>' + esc(m.setTitles[setIdx]) + '</p>' : '') +
+    '<section' + (m.setTitles ? ' class="m5-practice"' : '') + '><h2 dir="rtl" lang="ar">الوحدة ' + m.id + ' · التدريب ' + M37UI.digits(setIdx+1) + '</h2>' + (m.setTitles ? '<p>' + esc(m.setTitles[setIdx]) + '</p>' : '') +
     '<div class="q-progress" id="q-progress" dir="rtl" lang="ar"></div><div class="p-bar" style="margin-bottom:16px"><div id="q-bar"></div></div>' +
     '<div id="q-body"></div></section>';
 }
@@ -77,7 +67,7 @@ function runQuestionList(origQs, onFinish, ctx){
   function render(focusQuestion){
     answered = false;
     var q = qs[i];
-    prog.textContent = 'السؤال ' + (i+1) + ' من ' + qs.length;
+    prog.textContent = 'السؤال ' + M37UI.digits(i+1) + ' من ' + M37UI.digits(qs.length);
     bar.style.width = (i / qs.length * 100) + '%';
     var order = shuffle(q.options.map(function(_, j){ return j; }));
     var h = '<div class="cat-tag">' + esc(MATLAB_CATS_AR[q.cat] || q.cat) + '</div><div class="q-question"' + (ctx.fullReview ? ' tabindex="-1"' : '') + '>' + fmtInline(q.q) + '</div>';
@@ -131,16 +121,16 @@ function runQuestionList(origQs, onFinish, ctx){
   function finish(){
     bar.style.width = '100%';
     if (qs === firstRun) onFinish(score, wrong);
-    var h = '<div class="q-result"><div class="q-score">' + score + ' / ' + qs.length + '</div>' +
-      '<p>' + Math.round(score / qs.length * 100) + '%</p><div class="q-result-actions" style="margin-top:10px">';
-    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة الغلط (' + wrong.length + ')</button> ';
+    var h = '<div class="q-result"><div class="q-score">' + M37UI.ratio(score,qs.length) + '</div>' +
+      '<p>' + M37UI.pct(Math.round(score / qs.length * 100)) + '</p><div class="q-result-actions" style="margin-top:10px">';
+    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة الغلط (' + M37UI.digits(wrong.length) + ')</button> ';
     if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">راجع الإجابات</button> ';
     h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">صفحة الوحدة</a></div></div>';
     if (ctx.fullReview) {
       prog.textContent = 'اكتمل التدريب';
       h += '<h3 dir="rtl" lang="ar" style="text-align:right">مراجعة إجاباتك</h3><div class="q-review" id="set-review" tabindex="-1">' + qs.map(function(q, j){
         var picked = picks[j], ok = matlabIsCorrect(q, picked);
-        return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ صحيح' : '✗ غلط') + '</strong> · <strong>' + (j+1) + '. ' + fmtInline(q.q) + '</strong>' +
+        return '<div class="item"><strong style="color:var(--' + (ok ? 'ok' : 'bad') + ')">' + (ok ? '✓ صحيح' : '✗ غلط') + '</strong> · <strong>' + M37UI.digits(j+1) + '. ' + fmtInline(q.q) + '</strong>' +
           (q.diagram || '') + (q.code ? '<div class="code">' + esc(q.code) + '</div>' : '') +
           '<div>إجابتك: ' + (q.typed ? '<bdi>' + esc(picked) + '</bdi>' : fmtInline(q.options[picked])) + '</div>' +
           (ok ? '' : '<div>الصحيح: ' + (q.typed ? '<bdi>' + esc(q.model) + '</bdi>' : fmtInline(q.options[q.answer])) + '</div>') +

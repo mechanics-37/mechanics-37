@@ -1,3 +1,21 @@
+/* Site identity helpers for Arabic UI. Technical content keeps its source language. */
+var M37UI=(function(){
+  function digits(value){return String(value).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function qty(n,one,dual,many){n=Number(n);var last=n%100;return n===2?dual:digits(n)+' '+(last>=3&&last<=10?many:one);}
+  function questions(n){return qty(n,'سؤال','سؤالين','أسئلة');}
+  function groups(n){return qty(n,'مجموعة','مجموعتين','مجموعات');}
+  function units(n){return qty(n,'وحدة','وحدتين','وحدات');}
+  function lessons(n){return qty(n,'درس','درسين','دروس');}
+  function hero(title,gloss,kicker,note,extra,english){
+    return '<header class="intro hmc-hero site-hero" dir="rtl" lang="ar">'+(kicker?'<p class="hmc-kicker">'+esc(kicker)+'</p>':'')+
+      '<h1'+(english?' lang="en" dir="ltr"':'')+'>'+esc(title)+'</h1>'+
+      (gloss?'<p class="hmc-sub"><bdi dir="'+(english?'rtl':'ltr')+'" lang="'+(english?'ar':'en')+'">'+esc(gloss)+'</bdi></p>':'')+
+      (note?'<p class="hmc-note">'+esc(note)+'</p>':'')+(extra||'')+'</header>';
+  }
+  function ratio(a,b){return '<bdi class="site-ratio" dir="rtl">'+digits(Number(a))+' من '+digits(Number(b))+'</bdi>';}
+  function pct(n){return digits(Number(n))+'٪';}
+  return {digits:digits,questions:questions,groups:groups,units:units,lessons:lessons,hero:hero,ratio:ratio,pct:pct};
+})();
 /* Shared content utilities: escaping, tables, Arabic explanation toggles, code blocks. */
 
 /* wrap raw tables in lesson HTML so wide tables scroll sideways instead of clipping */

@@ -19,10 +19,10 @@ window.M37_SUBJECT_MATLAB = {
     try{ return overallPct(prog()); }catch(e){ return null; }
   }
 };
-function matlabLockView(id, title, message){
+function matlabLockView(id, title, message, activity){
   return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
     '<section class="matlab-locked-page" dir="rtl" lang="ar"><h2>' + title + '</h2>' +
-    '<p class="q-banner"><strong>مقفولة حالياً.</strong> ' + (message || matlabLectureLock(id).note) + '.</p></section>';
+    '<p class="q-banner site-lock"><strong>'+(activity?'مقفول حالياً.':'مقفولة حالياً.')+'</strong> ' + (message || matlabLectureLock(id).note) + '.</p></section>';
 }
 var MODULES = [
  {id:1, navLabel:"Lecture 1: MATLAB Fundamentals & Matrix Basics", navLabelAr:"الوحدة 1: أساسيات MATLAB والمصفوفات", examRevision:"coverage-v1-20261217", title:"MATLAB Fundamentals & Matrix Basics", lecture:"Lecture 1",

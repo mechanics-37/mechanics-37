@@ -69,7 +69,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function examLink(scope){
     const m={id:scope}, g={exam:true}, s=readRaw(m,g);
     const heading=scope?'امتحان المحاضرة':'الامتحان العام';
-    const caption=scope?ar(LECTURE_COUNT)+' سؤال من المحاضرة دي':ar(GENERAL_COUNT)+' سؤال من المحاضرات الأربع';
+    const caption=scope?count(LECTURE_COUNT)+' من المحاضرة دي':count(GENERAL_COUNT)+' من المحاضرات الأربع';
     const action=s?.submitted?'شوف النتيجة':s?.draw?'واصل الامتحان':'ابدأ الامتحان';
     return '<a class="hmc-exam-link" href="'+(scope?LECTURE_EXAM(scope):EXAM)+'"><span><strong>'+heading+'</strong><small>'+caption+'</small></span><span class="hmc-exam-action">'+action+'</span></a>';
   }
@@ -84,13 +84,12 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function shell(inner){return '<div class="hmc" lang="ar" dir="rtl">'+inner+'</div>';}
   function back(label,href){return '<nav class="hmc-back" aria-label="الرجوع"><a href="'+href+'">'+esc(label)+'</a></nav>';}
   function label(m){return 'المحاضرة '+ar(m.id);}
-  function count(n){return '<bdi>'+ar(n)+'</bdi> سؤال';}
+  function count(n){return M37UI.questions(n);}
   function en(tag,title,attrs=''){return '<'+tag+' lang="en" dir="ltr"'+attrs+'>'+esc(title)+'</'+tag+'>';}
   function course(){
-    return shell('<header class="hmc-hero"><p class="hmc-kicker">بنك الأسئلة</p>' + en('h1','Heat and Mass Transfer II') +
-      '<p class="hmc-sub">انتقال الحرارة والكتلة ٢</p><p class="hmc-note">ضع دائرة: اختار إجابة واحدة. التصحيح والشرح بالعربي بعد التسليم.</p>'+
-      '<div class="hmc-stats"><span><b>'+ar(BANK.length)+'</b> محاضرات</span><span><b>'+ar(TOTAL)+'</b> سؤال</span></div></header>'+
-      '<section class="hmc-course-progress" aria-label="التقدّم"><p>بنك الأسئلة: <b>'+ar(groupDone())+'</b> من <b>'+ar(GROUP_TOTAL)+'</b> مجموعات مكتملة</p></section>'+examLink(0)+
+    return shell(M37UI.hero('انتقال الحرارة والكتلة ٢','Heat and Mass Transfer II','بنك الأسئلة','ضع دائرة: اختار إجابة واحدة. التصحيح والشرح بالعربي بعد التسليم.',
+      '<div class="hmc-stats"><span>'+ar(BANK.length)+' محاضرات</span><span>'+count(TOTAL)+'</span></div>')+
+      '<section class="hmc-course-progress" aria-label="تقدّم بنك الأسئلة"><p>مجموعات الأسئلة المكتملة: <b>'+ar(groupDone())+'</b> من <b>'+ar(GROUP_TOTAL)+'</b>. التقدّم دا للمجموعات، والامتحانات منفصلة.</p></section>'+examLink(0)+
       '<h2 class="hmc-section-title">اختار المحاضرة</h2><ol class="hmc-grid">'+BANK.map(m=>{
         const s=scores(m);
         return '<li><a class="hmc-card" href="'+MODULE(m.id)+'"><div class="hmc-card-meta"><span>'+label(m)+'</span><span>'+count(s.total)+'</span></div>'+en('h3',m.title)+'<p>'+esc(m.ar)+'</p><div class="hmc-card-foot"><span>افتح الأسئلة</span><span>'+(s.seen?ar(s.seen)+' من '+ar(m.groups.length)+' مجموعات':'')+'</span></div></a></li>';
@@ -98,11 +97,11 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   }
   function lecture(m){
     const s=scores(m);
-    return shell(back('→ كل المحاضرات',ROOT)+'<header class="hmc-hero compact"><p class="hmc-kicker">'+label(m)+'</p>'+en('h1',m.title)+'<p class="hmc-sub">'+esc(m.ar)+'</p><div class="hmc-stats"><span>'+count(s.total)+'</span><span>'+'أكملت '+ar(s.seen)+' من '+ar(m.groups.length)+' مجموعات</span></div></header>'+
+    return shell(back('→ كل المحاضرات',ROOT)+M37UI.hero(m.title,m.ar,label(m),'','<div class="hmc-stats"><span>'+count(s.total)+'</span><span>أكملت '+ar(s.seen)+' من '+M37UI.groups(m.groups.length)+'</span></div>',true)+
       examLink(m.id)+
       '<h2 class="hmc-section-title">مجموعات الأسئلة</h2><ol class="hmc-topics">'+m.groups.map(g=>{
         const prog=read(m,g), n=g.items.length, answered=Object.keys(prog.answers).length;
-        return '<li><a href="'+TOPIC(m.id,g.id)+'" class="hmc-topic"><span class="hmc-topic-n" aria-hidden="true">'+ar(g.id)+'</span><div>'+en('h3',g.title)+'<p>'+count(n)+(prog.best!==null?' · أفضل نتيجة <bdi dir="ltr">'+prog.best+'/'+n+'</bdi>':'')+'</p></div><span class="hmc-topic-action">'+(prog.submitted?'النتيجة':answered?'واصل':'ابدأ')+'</span></a></li>';
+        return '<li><a href="'+TOPIC(m.id,g.id)+'" class="hmc-topic"><span class="hmc-topic-n" aria-hidden="true">'+ar(g.id)+'</span><div>'+en('h3',g.title)+'<p>'+count(n)+(prog.best!==null?' · أفضل نتيجة '+M37UI.ratio(prog.best,n):'')+'</p></div><span class="hmc-topic-action">'+(prog.submitted?'النتيجة':answered?'واصل':'ابدأ')+'</span></a></li>';
       }).join('')+'</ol>');
   }
   function flagLabel(s){const n=Object.keys(s.flags).length;return n?ar(n)+' ⚑':'';}
@@ -131,17 +130,17 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       const correct=g.items.filter(q=>s.answers[q[0]]===q[4]).length;
       const answered=Object.keys(s.answers).length;
       const details=g.exam?'<ul class="hmc-exam-summary" aria-label="تفاصيل النتيجة"><li>صح: '+ar(correct)+'</li><li>خطأ: '+ar(answered-correct)+'</li><li>بدون إجابة: '+ar(n-answered)+'</li></ul>':'';
-      return '<header class="hmc-result"><div><p class="hmc-kicker">النتيجة</p><h2 class="hmc-heading" tabindex="-1"><bdi dir="ltr">'+correct+' / '+n+'</bdi></h2></div><button type="button" class="btn ghost" data-hmc-action="retake">'+(g.exam?'امتحان جديد':'أعد المجموعة')+'</button></header>'+details+
+      return '<header class="hmc-result"><div><p class="hmc-kicker">النتيجة</p><h2 class="hmc-heading" tabindex="-1">'+M37UI.ratio(correct,n)+'</h2></div><button type="button" class="btn ghost" data-hmc-action="retake">'+(g.exam?'امتحان جديد':'أعد المجموعة')+'</button></header>'+details+
         '<h3 class="hmc-section-title">مراجعة الإجابات</h3><div class="hmc-review">'+g.items.map((q,i)=>{
           const a=s.answers[q[0]], ok=a===q[4];
-          return '<details class="hmc-review-item" data-qid="'+q[0]+'"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+(ok?'صح':a===undefined?'ما جاوبت':'خطأ')+'</span></span>'+en('span',(i+1)+'. '+q[2])+'</summary><div class="hmc-review-body"><p class="hmc-review-answer"><strong>الإجابة الصحيحة: </strong>'+en('bdi',ABC[q[4]]+'. '+q[3][q[4]])+'</p>'+(a!==undefined&&!ok?'<p class="hmc-your-answer">إجابتك: '+en('bdi',ABC[a]+'. '+q[3][a])+'</p>':'')+'<p class="hmc-explain">'+prettyArabic(q[5])+'</p><small>المحاضرة '+ar(Number(q[0][1]))+' · الشرائح <bdi dir="ltr">'+esc(q[1])+'</bdi></small></div></details>';
+          return '<details class="hmc-review-item" data-qid="'+q[0]+'"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+(ok?'صح':a===undefined?'ما جاوبت':'خطأ')+'</span></span>'+en('span',ar(i+1)+'. '+q[2])+'</summary><div class="hmc-review-body"><p class="hmc-review-answer"><strong>الإجابة الصحيحة: </strong>'+en('bdi',ABC[q[4]]+'. '+q[3][q[4]])+'</p>'+(a!==undefined&&!ok?'<p class="hmc-your-answer">إجابتك: '+en('bdi',ABC[a]+'. '+q[3][a])+'</p>':'')+'<p class="hmc-explain">'+prettyArabic(q[5])+'</p><small>المحاضرة '+ar(Number(q[0][1]))+' · الشرائح <bdi dir="ltr">'+esc(q[1])+'</bdi></small></div></details>';
         }).join('')+'</div>';
     }
     const q=g.items[s.at], count=Object.keys(s.answers).length;
     return '<div class="hmc-practice"><div class="hmc-tracker"><p>السؤال '+ar(s.at+1)+' من '+ar(n)+'</p><p role="status" class="hmc-answered">أجبت عن '+ar(count)+' من '+ar(n)+'</p></div><progress class="hmc-progress" value="'+count+'" max="'+n+'" aria-label="الأسئلة المجاب عنها"></progress>'+
       (g.exam?examTools(g,s):'')+'<fieldset class="hmc-question" lang="en" dir="ltr" data-qid="'+q[0]+'"><legend class="hmc-heading" tabindex="-1">'+esc(q[2])+'</legend><div class="hmc-options">'+q[3].map((o,j)=>'<label class="hmc-option"><input type="radio" name="hmc-choice" value="'+j+'"'+(s.answers[q[0]]===j?' checked':'')+'><span class="hmc-letter" aria-hidden="true">'+ABC[j]+'</span><span>'+esc(o)+'</span></label>').join('')+'</div></fieldset>'+
       '<div class="hmc-actions"><button class="btn ghost" type="button" data-hmc-action="prev"'+(s.at===0?' disabled':'')+'>السابق</button><button class="btn" type="button" data-hmc-action="next"'+(s.at===n-1?' disabled':'')+'>التالي</button><button class="btn ghost hmc-submit" type="button" data-hmc-action="submit">سلّم الإجابات</button></div>'+
-      '<div class="hmc-confirm" hidden><p>في <bdi>'+ar(n-count)+'</bdi> سؤال بدون إجابة. تسلّم كدا؟</p><button type="button" class="btn" data-hmc-action="confirm">سلّم</button> <button type="button" class="btn ghost" data-hmc-action="cancel">ارجع للأسئلة</button></div>'+
+      '<div class="hmc-confirm" hidden><p>في <bdi>'+M37UI.questions(n-count)+'</bdi> بدون إجابة. تسلّم كدا؟</p><button type="button" class="btn" data-hmc-action="confirm">سلّم</button> <button type="button" class="btn ghost" data-hmc-action="cancel">ارجع للأسئلة</button></div>'+
       '<p class="hmc-note hmc-save">'+(storageOk?'اختياراتك بتتحفظ على الجهاز دا.':'الحفظ على الجهاز غير متاح هنا.')+'</p></div>';
   }
   function practice(m,g){
@@ -152,7 +151,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const title=scope?'امتحان المحاضرة '+ar(scope):'الامتحان العام';
     return shell(back(scope?'→ مجموعات المحاضرة '+ar(scope):'→ كل المحاضرات',scope?MODULE(scope):ROOT)+
       '<header class="hmc-hero compact"><p class="hmc-kicker">'+(scope?esc(label(m)):'المحاضرات الأربع')+'</p><h1>'+title+'</h1>'+(scope?en('p',m.title,' class="hmc-sub"'):'')+
-      '<p class="hmc-note">'+ar(g.items.length)+' سؤال · التصحيح والشرح بعد التسليم.</p></header><div class="hmc-run" data-exam="'+scope+'">'+exercise(m,g,s)+'</div>');
+      '<p class="hmc-note">'+count(g.items.length)+' · التصحيح والشرح بعد التسليم.</p></header><div class="hmc-run" data-exam="'+scope+'">'+exercise(m,g,s)+'</div>');
   }
   function resolveRun(el){
     const box=el.closest('.hmc-run');if(!box)return null;
@@ -217,7 +216,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       box.querySelector('.hmc-confirm').hidden=true;box.querySelector('.hmc-submit').focus();return;
     }
     if(action==='submit' && Object.keys(s.answers).length<n){
-      box.querySelector('.hmc-confirm bdi').textContent=ar(n-Object.keys(s.answers).length);
+      box.querySelector('.hmc-confirm bdi').textContent=M37UI.questions(n-Object.keys(s.answers).length);
       box.querySelector('.hmc-confirm').hidden=false;
       box.querySelector('[data-hmc-action=confirm]').focus();return;
     }

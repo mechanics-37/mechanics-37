@@ -20,7 +20,7 @@ function matlabTrainerGuide(){
       '<li><strong>اكتب الأمر:</strong> اقرأ المطلوب واكتب الأمر أو كمّل الجزء الناقص.</li>' +
       '<li><strong>شنو الناتج؟</strong> اقرأ الكود واختار الناتج المتوقع.</li>' +
       '<li><strong>بطاقات:</strong> حاول تتذكّر الشرح، بعدين اقلب البطاقة وقيّم نفسك.</li>' +
-      '<li><strong>اختبار سريع:</strong> اختار الإجابة الصح. <strong>ركّز على ضعفك:</strong> راجع الحاجات الغلطت فيها أو حان وقت مراجعتها.</li>' +
+      '<li><strong>اختبار سريع:</strong> اختار الإجابة الصح. <strong>راجع أخطاءك:</strong> ارجع للأوامر الغلطات فيها أكتر من الإجابات الصح أو الحان وقت مراجعتها.</li>' +
       '<li><strong>تقدّمك:</strong> بيتحفظ في المتصفح ده. صدّر ملف نسخة احتياطية واستورده لو غيّرت الجهاز.</li>' +
       '<li><a href="#/matlab/block-names">تدريب أسماء البلوكات · محاضرة ٧</a>: تدريب منفصل تكتب فيه أسماء بلوكات <bdi lang="en">Simulink</bdi>.</li>' +
     '</ul></details></section>';
@@ -36,36 +36,35 @@ function dashboardView(){
     }
     var pct = modulePct(m, p);
     return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span>' +
-      '<span class="p-bar"><div style="width:' + pct + '%"></div></span><span class="pct">' + pct + '%</span></div>';
+      '<span class="p-bar"><div style="width:' + pct + '%"></div></span><span class="pct">' + M37UI.pct(pct) + '</span></div>';
   }).join('');
   var cards = MODULES.map(function(m){
     var lock = matlabLectureLock(m.id);
-    if(lock) return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
+    if(lock) return '<a class="card soon site-lock" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
     var ready = lessonReady(m), qs = qCount(m);
     if (!ready && !qs){
-      return '<a class="card soon" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
+      return '<a class="card soon site-lock" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
         '<span class="badge wait">⏳ قريباً</span>' +
         '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
     }
     return '<a class="card" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
       '<span class="badge ' + (ready ? 'ready' : 'wait') + '">' + (ready ? 'الشرح جاهز' : 'الشرح قيد الإعداد') + '</span>' +
-      '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + qs + ' سؤال</span>' +
+      '<span class="badge ' + (qs >= 50 ? 'ready' : 'wait') + '">' + M37UI.questions(qs) + '</span>' +
       '<div class="desc" dir="rtl">' + esc(m.ar) + '</div></a>';
   }).join('');
-  return '<div class="intro" dir="rtl"><h1><span class="tick"></span>تطبيقات الحاسوب: MATLAB</h1>' +
-    '<p class="sub">ميكانيكا ٣٧ · ' + MODULES.filter(function(m){return !matlabLectureLock(m.id) && moduleHasContent(m);}).length + ' وحدات متاحة من 7</p></div>' +
+  return M37UI.hero('تطبيقات الحاسوب (ماتلاب)','Computer Applications · MATLAB','المقرر',M37UI.units(M37CourseMeta.matlabAvailable())+' متاحة من '+M37UI.digits(M37CourseMeta.matlabTotal)) +
     matlabTrainerGuide() +
-    '<section dir="rtl"><h2>تقدّمك في المقرر</h2>' +
-    '<div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + ov + '%</span></div>' +
+    '<section dir="rtl"><h2>تقدّم الدراسة في الوحدات المتاحة</h2>' +
+    '<div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + M37UI.pct(ov) + '</span></div>' +
     rows +
-    '<p class="note">التقدّم في الشرح والتدريبات والاختبارات بيتحفظ في الجهاز ده.</p></section>' +
+    '<p class="note">بيحسب قراءة الشرح، المجموعات المكتملة، وأفضل نتيجة في اختبار الوحدة. الوحدات المقفولة ما بتدخل في النسبة، والتقدّم بيتحفظ في الجهاز دا.</p></section>' +
     '<div class="grid">' + cards + '</div>';
 }
 
 function moduleView(m){
   var p = prog();
   var readBadge = p.read[m.id] ? '<span class="badge ready">✓ الشرح مقروء</span>' : '';
-  var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">أفضل نتيجة: ' + p.examBest[m.id] + '%</span>' : '';
+  var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">أفضل نتيجة: ' + M37UI.pct(p.examBest[m.id]) + '</span>' : '';
   var attempt = p.examAttempt[m.id];
   var resumeNote = (attempt && Date.now() < attempt.endsAt && attempt.revision === matlabExamRevision(m) && attempt.bank === qCount(m)) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">كمّل الاختبار الجاري ▶</a></p>' : '';
   var lessonHtml;
@@ -83,14 +82,14 @@ function moduleView(m){
     lessonHtml = '<div class="q-banner">⏳ قريباً — the lecture content lands here as soon as it is sent.</div>';
   }
   return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
-    '<section dir="rtl" lang="ar"><h2 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h2>' +
+    M37UI.hero(m.title,m.navLabelAr,'المحاضرة '+M37UI.digits(m.id),'',null,true)+'<section dir="rtl" lang="ar">' +
     ((readBadge || examBest) ? '<p>' + readBadge + examBest + '</p>' : '') + '<p>' + esc(m.ar) + '</p>' +
     '<div class="m5-module-actions" style="margin-top:14px">' +
     (lessonReady(m) ? '<button type="button" class="btn ghost" id="m5-open-lesson">اقرأ الشرح الكامل</button>' : '') +
-    (qCount(m) ? '<a class="btn" href="#/matlab/practice/' + m.id + '">مجموعات التدريب (' + Math.ceil(qCount(m)/10) + ')</a>' +
-                 '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">اختبار الوحدة (50 سؤال)</a>'
+    (qCount(m) ? '<a class="btn" href="#/matlab/practice/' + m.id + '">مجموعات التدريب (' + M37UI.digits(Math.ceil(qCount(m)/10)) + ')</a>' +
+                 '<a class="btn ghost" href="#/matlab/exam/' + m.id + '">اختبار الوحدة (٥٠ سؤال)</a>'
                : '<span class="note">الاختبار بيفتح بعد ما يكتمل بنك الأسئلة.</span>') +
-    '</div>' + (qCount(m) >= 50 ? '<p class="note matlab-exam-notice">مؤقّت الـ60 دقيقة بيبدأ لما تضغط «ابدأ الاختبار». لو عندك محاولة جارية، بتكمل بالوقت المتبقي.</p>' : '') + resumeNote + '</section>' +
+    '</div>' + (qCount(m) >= 50 ? '<p class="note matlab-exam-notice">مؤقّت الـ٦٠ دقيقة بيبدأ لما تضغط «ابدأ الاختبار». لو عندك محاولة جارية، بتكمل بالوقت المتبقي.</p>' : '') + resumeNote + '</section>' +
     '<section id="m5-lesson" tabindex="-1"><h2 dir="rtl" lang="ar">الشرح</h2>'  + lessonHtml +
     (lessonReady(m) ? markReadHtml(m) : '') + '</section>' + flashcardsHtml(m);
 }

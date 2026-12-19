@@ -102,7 +102,7 @@ function example(c){
 }
 
 /* ---------- الهيكل ---------- */
-var mountEl = null;
+var mountEl = null, uiNumber=M37UI.digits;
 
 function homeHtml(){ return '<div class="tr" dir="rtl" lang="ar">' +
 '<div id="trHome">' +
@@ -126,9 +126,9 @@ function homeHtml(){ return '<div class="tr" dir="rtl" lang="ar">' +
     '<div class="tr-modes">' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startCards()"><b>بطاقات</b><span>الأمر وشرحه، وقيّم نفسك</span></button>' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startQuiz()"><b>اختبار سريع</b><span>١٠ أسئلة اختيار من متعدد</span></button>' +
-      '<button type="button" class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>نشوف الشرح وأنت تكتب — وزنو أكبر</span></button>' +
-      '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>ركّز على ضعفك</b><span>الغلطان والمستحق للمراجعة</span></button>' +
-      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + OUTPUTS.filter(unlocked).length + ' سؤال</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>اقرأ الشرح واكتب الأمر</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>راجع أخطاءك والأوامر المستحقة</b><span>الأوامر الغلطات فيها أكتر، أو الحان وقت مراجعتها</span></button>' +
+      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + M37UI.questions(OUTPUTS.filter(unlocked).length) + '</span></button>' +
     '</div>' +
   '</section>' +
   (matlabLectureLock(6) ? '' : '<section>' +
@@ -165,7 +165,7 @@ function renderHome(){
     }
     var set = COMMANDS.filter(function(c){return c.m===l;});
     var md = set.filter(function(c){return statusOf(c)==="mastered";}).length;
-    bars += '<div class="tr-bar-row"><span class="tr-bar-nm">'+LEC_AR[l]+'</span><div class="p-bar"><div style="width:'+Math.round(md/set.length*100)+'%"></div></div><span class="tr-bar-pc">'+md+'/'+set.length+'</span></div>';
+    bars += '<div class="tr-bar-row"><span class="tr-bar-nm">'+LEC_AR[l]+'</span><div class="p-bar"><div style="width:'+Math.round(md/set.length*100)+'%"></div></div><span class="tr-bar-pc">'+M37UI.ratio(md,set.length)+'</span></div>';
   });
   COMMANDS.filter(unlocked).forEach(function(c){
     var st=statusOf(c);
@@ -176,9 +176,10 @@ function renderHome(){
   });
   document.getElementById("trLecBars").innerHTML = bars;
   document.getElementById("trMastery").textContent =
-    mastered+" متقن من "+COMMANDS.filter(unlocked).length+" عنصر"+(due?" — "+due+" مستحق مراجعة (الإتقان بيرجع بعد ٤٨ ساعة)":"")+". الإتقان: ٣ نقاط صح — المكتوبة نقطتين والاختيارية نقطة — وأكتر من الغلطات، وأي غلطة بترجعو.";
+    uiNumber(mastered)+" من "+uiNumber(COMMANDS.filter(unlocked).length)+" متقنة"+(due?" · "+uiNumber(due)+" حان وقت مراجعتها":"")+
+    ". الإجابة المكتوبة الصح بنقطتين، والاختيار الصح بنقطة. عشان تتقن أمر لازم تجمع ٣ نقاط على الأقل، ويكون عدد إجاباتك الصح أكتر من الغلط. أي إجابة غلط بتشيل علامة الإتقان، ولو عدى ٤٨ ساعة على الإتقان بيحين وقت المراجعة.";
   var wl = document.getElementById("trWeakList");
-  wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>ما في عناصر ضعيفة لحد الآن — شغل مرتب</li>";
+  wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>ما في أوامر محتاجة مراجعة حالياً</li>";
 }
 function syncChips(){
   var all = lectures.every(function(l){return matlabLectureLock(l) || lecSet[l];});
@@ -224,7 +225,7 @@ function kindTag(c){
 function showCard(){
   flipped=false;
   var c = cardDeck[cardIx];
-  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — بطاقة '+(cardIx+1)+' من '+cardDeck.length+'</div>'+
+  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — بطاقة '+uiNumber(cardIx+1)+' من '+uiNumber(cardDeck.length)+'</div>'+
     '<section class="tr-flip" onclick="M37Trainer.flipCard()" id="trFlip">'+
       kindTag(c)+
       '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
@@ -301,7 +302,7 @@ function showQuiz(){
     var q1 = (c.kind && c.kind!=="command") ? 'أي واحد بيطابق الوصف ده؟' : 'أي أمر بيعمل الكلام ده؟';
     qHtml = '<div class="q-question">'+q1+'</div><div class="tr-ar" style="margin-bottom:12px">'+escT(c.ar)+'</div>';
   }
-  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — سؤال '+(quizIx+1)+' من '+quiz.length+'</div>'+
+  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — سؤال '+uiNumber(quizIx+1)+' من '+uiNumber(quiz.length)+'</div>'+
     '<section>'+qHtml+
     opts.map(function(o){ return '<button class="q-opt '+(o.mono?'tr-qopt-mono':'tr-qopt-ar')+'" data-ok="'+(o.ok?1:0)+'" onclick="M37Trainer.answer(this)">'+escT(o.t)+'</button>'; }).join("")+
     '<div class="ar-box" id="trWhy"></div>'+
@@ -331,7 +332,7 @@ function verdict(pct){ return pct>=80 ? "ممتاز، شغل نضيف" : pct>=50
 function quizDone(){
   var pct = Math.round(quizScore/quiz.length*100);
   stage('<section><div class="q-result">'+
-    '<div class="muted">نتيجتك</div><div class="q-score">'+quizScore+' / '+quiz.length+' ('+pct+'%)</div>'+
+    '<div class="muted">نتيجتك</div><div class="q-score">'+M37UI.ratio(quizScore,quiz.length)+' ('+M37UI.pct(pct)+')</div>'+
     '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
     '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startQuiz()">جولة جديدة</button>'+backBtn()+'</div>');
 }
@@ -347,7 +348,7 @@ function showType(){
   if(typeIx>=typeList.length){ return typeDone(); }
   var c = typeList[typeIx];
   var prompt = c.prompt || TYPE_PROMPT[c.kind||"command"];
-  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — '+(typeIx+1)+' من '+typeList.length+'</div>'+
+  stage('<div class="cat-tag">'+LEC_AR[c.m]+' — '+uiNumber(typeIx+1)+' من '+uiNumber(typeList.length)+'</div>'+
     '<section>'+kindTag(c)+(c.exact ? '' : '<div class="tr-ar">'+escT(c.ar)+'</div>')+
     '<label for="trAns" class="tr-type-prompt">'+escT(prompt)+'</label>'+
     (c.blank ? snippet(c.blank)+'<p class="muted">اكتب الجزء الناقص بس، ما السطر كامل.</p>' : '')+
@@ -387,12 +388,12 @@ function typeFb(ok, c){
 function typeDone(){
   var pct = Math.round(typeScore/typeList.length*100);
   stage('<section><div class="q-result">'+
-    '<div class="muted">نتيجتك</div><div class="q-score">'+typeScore+' / '+typeList.length+' ('+pct+'%)</div>'+
+    '<div class="muted">نتيجتك</div><div class="q-score">'+M37UI.ratio(typeScore,typeList.length)+' ('+M37UI.pct(pct)+')</div>'+
     '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
     '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startType()">جولة جديدة</button>'+backBtn()+'</div>');
 }
 
-/* ---------- ركّز على ضعفك ---------- */
+/* ---------- راجع أخطاءك والأوامر المستحقة ---------- */
 var weakList=[];
 function startWeak(){
   weakList = pool().filter(function(c){
@@ -400,13 +401,13 @@ function startWeak(){
     return statusOf(c)==="due" || (s && !s.ms && (s.tw+s.mw)>(s.tr+s.mr));
   });
   if(!weakList.length){
-    stage('<section><div class="tr-ar">ما في عناصر ضعيفة أو مستحقة للمراجعة في الاختيار ده. حلك نضيف — جرب اختبار سريع.</div></section><div class="tr-row">'+backBtn()+'</div>');
+    stage('<section><div class="tr-ar">ما في أوامر محتاجة مراجعة في المحاضرات الاختَرتها. ممكن تجرّب اختبار سريع.</div></section><div class="tr-row">'+backBtn()+'</div>');
     return;
   }
-  stage('<section><div class="tr-ar" style="margin-bottom:10px">عندك '+weakList.length+' عنصر محتاجين شغل (غلطان أو مستحق مراجعة). اختار طريقة المراجعة:</div>'+
-    '<div class="tr-row"><button class="btn" onclick="M37Trainer.startQuiz(M37Trainer.weakList)">اختبار فيهم</button>'+
-    '<button class="btn" onclick="M37Trainer.startType(M37Trainer.weakList)">اكتبهم</button>'+
-    '<button class="btn ghost" onclick="M37Trainer.startWeakCards()">بطاقاتهم</button>'+backBtn()+'</div></section>');
+  stage('<section><div class="tr-ar" style="margin-bottom:10px">عدد الأوامر المحتاجة مراجعة: '+uiNumber(weakList.length)+'. اختار طريقة المراجعة:</div>'+
+    '<div class="tr-row"><button class="btn" onclick="M37Trainer.startQuiz(M37Trainer.weakList)">اختبار سريع</button>'+
+    '<button class="btn" onclick="M37Trainer.startType(M37Trainer.weakList)">اكتب الأوامر</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.startWeakCards()">بطاقات</button>'+backBtn()+'</div></section>');
 }
 function startWeakCards(){ cardDeck=weightedPick(weakList,weakList.length); cardIx=0; cardReadyAt=0; showCard(); }
 
@@ -483,7 +484,7 @@ function showOut(){
   var opts = o.opts.map(function(t,ix){ return {t:t.t, mono:t.mono || !/[؀-ۿ]/.test(t.t), ok:ix===o.a}; });
   /* الخيارات بتتخلط لكن بتفضل نفس النوع */
   opts = shuffled(opts);
-  stage('<div class="cat-tag">'+LEC_AR[o.m]+' — سؤال '+(outIx+1)+' من '+outList.length+'</div>'+
+  stage('<div class="cat-tag">'+LEC_AR[o.m]+' — سؤال '+uiNumber(outIx+1)+' من '+uiNumber(outList.length)+'</div>'+
     '<section>'+
     '<div class="q-question" dir="ltr" lang="en" style="text-align:left;font-size:1.02rem">'+qWithCode(o.q)+'</div>'+
     (o.code ? snippet(o.code) : '')+
@@ -513,7 +514,7 @@ function answerOut(btn){
 function outDone(){
   var pct = Math.round(outScore/outList.length*100);
   stage('<section><div class="q-result">'+
-    '<div class="muted">نتيجتك</div><div class="q-score">'+outScore+' / '+outList.length+' ('+pct+'%)</div>'+
+    '<div class="muted">نتيجتك</div><div class="q-score">'+M37UI.ratio(outScore,outList.length)+' ('+M37UI.pct(pct)+')</div>'+
     '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
     '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startOut()">جولة جديدة</button>'+backBtn()+'</div>');
 }

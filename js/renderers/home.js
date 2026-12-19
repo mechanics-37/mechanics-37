@@ -11,7 +11,7 @@ function subjectProgressBars(s){
     if (row.pct == null) return '';
     var label = String(row.label).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});
     var pct = Math.max(0, Math.min(100, Math.round(row.pct)));
-    return '<span class="feat-prog"><span class="prog-lbl">' + label + '</span><span class="p-bar" aria-hidden="true"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct" dir="ltr">' + pct + '%</span></span>';
+    return '<span class="feat-prog"><span class="prog-lbl">' + label + '</span><span class="p-bar" aria-hidden="true"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct" dir="ltr">' + M37UI.pct(pct) + '</span></span>';
   }).join('');
 }
 function openCardHtml(s){
@@ -24,7 +24,7 @@ function openCardHtml(s){
     '<span class="enter">ادخل المادة ←</span></a>';
 }
 function soonCardHtml(s){
-  return '<article class="card soon-card" data-name="' + s.dataName + '">' +
+  return '<article class="card soon-card site-lock" data-name="' + s.dataName + '">' +
     '<div class="card-top"><span class="icon-box">' + s.icon + '</span>' +
     '<span class="card-tags">' + trackTag(s) + '<span class="status soon">قريباً</span></span></div>' +
     '<h3>' + s.title + '</h3>' +
