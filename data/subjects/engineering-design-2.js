@@ -34,7 +34,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   var PKEY = 'm37:ed2:progress';
   var PARTS = ['read', 'quiz', 'extra'];
   function loadP(){ try{ return JSON.parse(localStorage.getItem(PKEY)) || {}; }catch(e){ return {}; } }
-  function saveP(p){ try{ localStorage.setItem(PKEY, JSON.stringify(p)); }catch(e){} }
+  function saveP(p){ try{ localStorage.setItem(PKEY, JSON.stringify(p)); return true; }catch(e){ return false; } }
   function hasContent(m){ return !!(window.M37_ED2_CONTENT && window.M37_ED2_CONTENT[m.id]); }
   function isDone(p, m, i, part){ return !!p[m.id + '-' + i + '-' + part]; }
   var FQ_MIN = 60, FQ_N = 50, AKEY = 'm37:ed2:attempt';
@@ -82,7 +82,8 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     });
   }
   /* one plain explanation paragraph per question (no labels) */
-  function expl(q){ return '<div class="ar" dir="rtl" lang="ar" style="margin-top:6px">' + q.w + '</div>'; }
+  function designExplanation(text){return esc(text).replace(/14 ÷ 7 = 2/g, '<bdi dir="ltr">14 ÷ 7 = 2</bdi>');}
+  function expl(q){ return '<div class="ar" dir="rtl" lang="ar" style="margin-top:6px">' + designExplanation(q.w) + '</div>'; }
   function revItem(q, yours, pos){
     var ok = yours === q.a;
     var opts = q.o.map(function(o, j){
@@ -123,112 +124,36 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   }
   var runs = new WeakMap();
   /* ----- full timed module quiz ----- */
-  var fqTimer = null;
   function getAttempts(){ try{ return JSON.parse(localStorage.getItem(AKEY)) || {}; }catch(e){ return {}; } }
-  function putAttempt(mid, a){ var all = getAttempts(); if (a) all[mid] = a; else delete all[mid]; try{ localStorage.setItem(AKEY, JSON.stringify(all)); }catch(e){} }
+  function putAttempt(mid, a){ var all = getAttempts(); if (a) all[mid] = a; else delete all[mid]; try{ localStorage.setItem(AKEY, JSON.stringify(all)); return true; }catch(e){ return false; } }
   function newAttempt(m){
     var bank = pool(m);
     var order = shuf(bank.map(function(_, i){ return i; })).slice(0, FQ_N), optOrder = {};
     order.forEach(function(qi){ optOrder[qi] = bank[qi].tf ? [0, 1] : shuf(bank[qi].o.map(function(_, j){ return j; })); });
     return {order: order, optOrder: optOrder, answers: {}, flags: {}, bank: bank.length, endsAt: Date.now() + FQ_MIN * 60000};
   }
-  function fqView(m){
-    var back = '<nav class="back"><a href="#/engineering-design-2/module/' + m.id + '">← Module ' + m.id + '</a></nav>';
-    if (!hasContent(m) || pool(m).length < FQ_N){
-      return back + '<section><h2>Full Module Quiz</h2><div class="q-banner">This quiz opens when the module content is in.</div></section>';
-    }
-    return back + '<section class="fq-sec"><h2>Full Module Quiz: Module ' + m.id + '</h2>' +
-      '<div class="q-banner">' + FQ_N + ' questions drawn at random from the module (' + pool(m).length + ' in the bank), ' + FQ_MIN + ' minutes, shuffled every attempt. Your answers and the timer are saved as you go, so if you leave you come back to the same attempt. No feedback until you submit: then you get the score and a full review with the meaning, the correct answer and why.</div>' +
-      '<div class="qstrip" id="qstrip" aria-label="Question navigator"></div><div id="fq-body"></div>' +
-      '<div class="fq-bar"><span class="timer" id="timer"></span><span id="answered-count" style="color:var(--muted);font-size:.9rem"></span>' +
-      '<button class="btn" id="fq-submit" type="button" style="margin-inline-start:auto">Submit quiz</button></div></section>';
+  function designTimedSettings(m, bank){
+    return {
+      key:'ed2:'+m.id, size:FQ_N, minutes:FQ_MIN,
+      title:'اختبار الوحدة '+M37TimedExam.ar(m.id)+' · التصميم الهندسي ٢',
+      back:'#/engineering-design-2/module/'+m.id, backLabel:'صفحة الوحدة '+M37TimedExam.ar(m.id),
+      load:function(){return getAttempts()[m.id];},
+      valid:function(a){return M37TimedExam.validDraw(a,bank.length,FQ_N,function(i){return bank[i].o.length;});},
+      create:function(){return newAttempt(m);},
+      save:function(a){return putAttempt(m.id,a);},
+      finish:function(pct){var p=loadP();if(p['E'+m.id]==null||pct>p['E'+m.id])p['E'+m.id]=pct;return saveP(p)&&putAttempt(m.id,null);},
+      item:function(i){var q=bank[i];return {q:q.q,options:q.o,answer:q.a,explanation:q.w,note:q.f,lesson:q.lesson};},
+      correct:function(q,a){return a===q.answer;},text:esc,explain:designExplanation,
+      category:function(q){return q.lesson;},reportTitle:'النتيجة حسب الدرس',
+      categoryName:function(k){return 'Lesson '+(Number(k)+1)+': '+m.lessons[k].en;},
+      categoryOrder:function(keys){return keys.sort(function(a,b){return Number(a)-Number(b);});}
+    };
   }
-  function fqInit(m){
-    if (fqTimer){ clearInterval(fqTimer); fqTimer = null; }
-    var body = document.getElementById('fq-body'); if (!body) return;
-    var bank = pool(m), attempt = getAttempts()[m.id];
-    if (!attempt || !attempt.order || attempt.order.length !== FQ_N || attempt.bank !== bank.length) attempt = null;
-    var expiredOnLoad = attempt && Date.now() >= attempt.endsAt;
-    if (!attempt) attempt = newAttempt(m);
-    var submitted = false, strip = document.getElementById('qstrip');
-    function save(){ putAttempt(m.id, attempt); }
-    function count(){ return Object.keys(attempt.answers).length; }
-    body.innerHTML = attempt.order.map(function(qi, pos){
-      var q = bank[qi];
-      return '<div class="fq-q" id="eq' + pos + '" style="border-top:1px solid var(--line);padding:12px 0"><fieldset><legend>' + (pos + 1) + '. ' + esc(q.q) +
-        '<button class="flag-btn" type="button" data-pos="' + pos + '">⚑ review later</button></legend>' +
-        attempt.optOrder[qi].map(function(j){ return '<label style="display:block;margin-bottom:4px;cursor:pointer"><input type="radio" name="eq' + pos + '" value="' + j + '"> ' + esc(q.o[j]) + '</label>'; }).join('') +
-        '</fieldset></div>';
-    }).join('');
-    Object.keys(attempt.answers).forEach(function(pos){
-      var inp = body.querySelector('input[name="eq' + pos + '"][value="' + attempt.answers[pos] + '"]'); if (inp) inp.checked = true;
-    });
-    Object.keys(attempt.flags).forEach(function(pos){
-      var fb = body.querySelector('.flag-btn[data-pos="' + pos + '"]'); if (fb && attempt.flags[pos]) fb.classList.add('on');
-    });
-    function hdr(){ var hd = document.getElementById('site-head'); if (hd) document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); }
-    hdr();
-    function renderStrip(){
-      strip.innerHTML = attempt.order.map(function(qi, pos){
-        var cls = (attempt.answers[pos] != null ? 'ans' : '') + (attempt.flags[pos] ? ' flag' : '');
-        return '<button type="button" class="' + cls.trim() + '" data-pos="' + pos + '">' + (pos + 1) + '</button>';
-      }).join('');
-      strip.querySelectorAll('button').forEach(function(b){
-        b.addEventListener('click', function(){
-          var el = document.getElementById('eq' + b.getAttribute('data-pos')); if (!el) return;
-          var hd = document.getElementById('site-head');
-          window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - (hd ? hd.offsetHeight : 0) - strip.offsetHeight - 12), behavior: 'smooth'});
-        });
-      });
-      document.getElementById('answered-count').textContent = 'Answered ' + count() + ' of ' + FQ_N;
-    }
-    renderStrip();
-    body.addEventListener('change', function(e){
-      var nm = e.target.name;
-      if (nm && nm.indexOf('eq') === 0){ attempt.answers[parseInt(nm.slice(2), 10)] = parseInt(e.target.value, 10); save(); renderStrip(); }
-    });
-    body.addEventListener('click', function(e){
-      var fb = e.target.closest('.flag-btn'); if (!fb) return;
-      var pos = fb.getAttribute('data-pos');
-      attempt.flags[pos] = !attempt.flags[pos]; if (!attempt.flags[pos]) delete attempt.flags[pos];
-      fb.classList.toggle('on'); save(); renderStrip();
-    });
-    var tEl = document.getElementById('timer');
-    function tick(){
-      if (!document.getElementById('timer')){ clearInterval(fqTimer); fqTimer = null; return; }
-      var r = Math.max(0, Math.round((attempt.endsAt - Date.now()) / 1000)), mm = Math.floor(r / 60), ss = r % 60;
-      tEl.textContent = '⏱ ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
-      if (r <= 0){ clearInterval(fqTimer); fqTimer = null; submit(true); }
-    }
-    fqTimer = setInterval(tick, 1000); tick();
-    function submit(auto){
-      if (submitted) return;
-      var n = count();
-      if (!auto && n < FQ_N && !window.confirm('You answered ' + n + ' of ' + FQ_N + '. Submit anyway?')) return;
-      submitted = true; if (fqTimer){ clearInterval(fqTimer); fqTimer = null; }
-      var score = 0, per = {};
-      attempt.order.forEach(function(qi, pos){
-        var q = bank[qi], ok = attempt.answers[pos] === q.a;
-        if (ok) score++;
-        per[q.lesson] = per[q.lesson] || {n: 0, ok: 0}; per[q.lesson].n++; if (ok) per[q.lesson].ok++;
-      });
-      var pct = Math.round(score / FQ_N * 100), p = loadP();
-      if (p['E' + m.id] == null || pct > p['E' + m.id]) p['E' + m.id] = pct;
-      saveP(p); putAttempt(m.id, null);
-      var rows = Object.keys(per).sort().map(function(i){
-        return '<div class="progress-row"><span class="lbl">Lesson ' + (parseInt(i, 10) + 1) + ': ' + esc(m.lessons[i].en) + '</span><span class="p-bar"><div style="width:' + Math.round(per[i].ok / per[i].n * 100) + '%"></div></span><span class="pct">' + per[i].ok + '/' + per[i].n + '</span></div>';
-      }).join('');
-      var review = attempt.order.map(function(qi, pos){ return revItem(bank[qi], attempt.answers[pos], pos); }).join('');
-      document.querySelector('.fq-bar').style.display = 'none'; strip.style.display = 'none';
-      body.innerHTML = '<div class="q-result"><div class="q-score">' + score + ' / ' + FQ_N + '</div><p>' + pct + '%</p><p>' + (pct >= 80 ? 'Excellent.' : pct >= 50 ? 'Good, review below.' : 'Go back through the lessons, then retake.') + '</p></div>' +
-        '<h3 style="text-align:left">Report by lesson</h3>' + rows +
-        '<h3 style="text-align:left;margin-top:14px">Full review (all ' + FQ_N + ')</h3><div class="q-review">' + review + '</div>' +
-        '<div style="margin-top:14px"><button class="btn" id="ed2-retake" type="button">Retake (shuffled)</button> <a class="btn ghost" href="#/engineering-design-2/module/' + m.id + '">Module page</a></div>';
-      document.getElementById('ed2-retake').addEventListener('click', function(){ location.reload(); });
-      window.scrollTo(0, 0);
-    }
-    document.getElementById('fq-submit').addEventListener('click', function(){ submit(false); });
-    if (expiredOnLoad) submit(true); else save();
+  function fqView(m){
+    var bank=hasContent(m)?pool(m):[];
+    if(bank.length<FQ_N)return {html:'<nav class="back"><a href="#/engineering-design-2/module/'+m.id+'">← Module '+m.id+'</a></nav><section dir="rtl" lang="ar"><h2>اختبار الوحدة</h2><div class="q-banner">الاختبار بيفتح لمن محتوى الوحدة يكون جاهز.</div></section>',title:'اختبار الوحدة '+m.id};
+    var config=designTimedSettings(m,bank);
+    return {html:M37TimedExam.shell(config),title:config.title,mount:function(){M37TimedExam.mount(config);}};
   }
   document.addEventListener('click', function(e){
     var t = e.target; if (!t || !t.closest) return;
@@ -300,7 +225,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       var ans = x.tf ? (x.a ? 'True' : 'False') : 'ABCD'.charAt(x.a) + '. ' + esc(x.o[x.a]);
       return h + '<div class="qq"><div class="qt"><b>' + n + '.</b> ' + esc(x.q) + '</div>' + opts +
         '<details class="ans"><summary>Show answer</summary><div class="ans-body"><div class="ans-key">' + (x.tf ? ans : ans) + '</div>' +
-        '<div class="ar-sub2" dir="rtl" lang="ar">' + esc(x.w) + '</div>' +
+        '<div class="ar-sub2" dir="rtl" lang="ar">' + designExplanation(x.w) + '</div>' +
         (x.f ? '<div class="qflag" dir="rtl" lang="ar">⚠ ' + esc(x.f) + '</div>' : '') + '</div></details></div>';
     }).join('');
   }
@@ -317,7 +242,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     var c = cont(m, i), l = m.lessons[i];
     if (!c || !l || (part !== 'quiz' && part !== 'extra')) return null;
     var label = part === 'quiz' ? 'Quiz questions' : 'Additional questions';
-    return '<nav class="back"><a href="#/engineering-design-2/module/' + m.id + '">← Lesson ' + (i + 1) + ': ' + esc(l.en) + '</a></nav>' +
+    return '<nav class="back"><a href="#/engineering-design-2/module/' + m.id + '/lesson/' + (i + 1) + '">← Lesson ' + (i + 1) + ': ' + esc(l.en) + '</a></nav>' +
       '<section><h2>' + label + '</h2>' + ARL(l.ar) +
       '<p class="note">Lesson ' + (i + 1) + ' · Module ' + m.id + ': ' + esc(m.title) + '</p>' + runIntro(m, i, part) + '</section>';
   }
@@ -332,7 +257,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       }).join('');
       var pp = loadP(), nd = PARTS.filter(function(k){ return isDone(pp, m, i, k); }).length;
       var tick = c ? ' <span data-lb="' + i + '" class="badge ' + (nd === 3 ? 'ready' : 'wait') + '" style="vertical-align:middle">' + (nd === 3 ? '✓ ' : '') + nd + '/3</span>' : '';
-      return '<section><h3>Lesson ' + (i + 1) + ': ' + esc(l.en) + tick + '</h3>' + ARL(l.ar) + rows + '</section>';
+      return '<section class="ed2-lesson-anchor" id="ed2-lesson-' + (i+1) + '"><h3 tabindex="-1">Lesson ' + (i + 1) + ': ' + esc(l.en) + tick + '</h3>' + ARL(l.ar) + rows + '</section>';
     }).join('');
     return '<nav class="back"><a href="#/engineering-design-2">← Modules</a></nav>' +
       '<section><h2>Module ' + m.id + ': ' + esc(m.title) + '</h2>' + ARL(m.arTitle) +
@@ -358,7 +283,13 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       if (!parts.length) return {html: dashboard(), title: 'Mechanical Design II'};
       if (parts[0] === 'module' && parts[1]){
         var m = byId(parseInt(parts[1], 10));
-        if (m) return {html: moduleView(m), title: 'Module ' + m.id + ': ' + m.title};
+        if (m){
+          var lesson=parts[2]==='lesson'&&/^\d+$/.test(parts[3]||'')?Number(parts[3]):0;
+          return {html:moduleView(m),title:'Module '+m.id+': '+m.title,mount:lesson?function(){
+            var anchor=document.getElementById('ed2-lesson-'+lesson);
+            if(anchor)requestAnimationFrame(function(){if(anchor.isConnected){anchor.scrollIntoView({block:'start',behavior:'instant'});anchor.querySelector('h3').focus({preventScroll:true});}});
+          }:null};
+        }
       }
       if (parts[0] === 'practice' && parts[3]){
         var pm = byId(parseInt(parts[1], 10)), pl = parseInt(parts[2], 10), pv = pm ? practiceView(pm, pl, parts[3]) : null;
@@ -366,7 +297,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       }
       if (parts[0] === 'fullquiz' && parts[1]){
         var fm = byId(parseInt(parts[1], 10));
-        if (fm){ setTimeout(function(){ if (hasContent(fm) && pool(fm).length >= FQ_N) fqInit(fm); }, 0); return {html: fqView(fm), title: 'Full Module Quiz: Module ' + fm.id}; }
+        if (fm) return fqView(fm);
       }
       return null;
     }
