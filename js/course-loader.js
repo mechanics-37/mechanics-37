@@ -7,7 +7,7 @@ var MATLAB_RELEASES = {
 function matlabLectureLock(id){var r=MATLAB_RELEASES[id];return r&&Date.now()<r.at?r:null;}
 var M37CourseMeta=(function(){
   var matlab=[100,100,100,100,100,100,100];
-  var design=[5,5,5,3,7], designReady=[2];
+  var design=[5,5,5,3,7], designReady=[1,2,3,4,5];
   var heat=[7,6,3,5], heatKey='m37:hmt2:mcq:v1';
   function read(key){try{var p=JSON.parse(localStorage.getItem(key));return p&&typeof p==='object'?p:{};}catch(_){return {};}}
   var designParts=['quiz','extra'];
@@ -43,11 +43,12 @@ var M37CourseMeta=(function(){
     }
     return [];
   }
-  return {progress:progress,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
+  return {progress:progress,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,designReady:function(n){return designReady.indexOf(n)>=0;},matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
 })();
 var M37CourseLoader=(function(){
   var scripts=new Map(), complete=new Set();
   var prefix='data/subjects/';
+  function designReadyModule(mid){return Number.isInteger(mid)&&mid>=1&&mid<=5;}
   function plan(id,parts){
     var mode=parts[0]||'dashboard', mid=Number(parts[1]), paths=[];
     if(id==='matlab'){
@@ -60,7 +61,8 @@ var M37CourseLoader=(function(){
       if(mode==='cheatsheet')paths.push('js/renderers/cheatsheet.js');
       if(mode==='trainer')paths.push('js/renderers/custom-tool.js',prefix+'matlab/trainer-data.js','js/renderers/trainer.js');
     }else if(id==='engineering-design-2'){
-      paths.push(prefix+'engineering-design-2.js',prefix+'engineering-design-2/module2.js');
+      paths.push(prefix+'engineering-design-2/reviewed.js',prefix+'engineering-design-2.js');
+      if(/^(module|practice|fullquiz|bank|references)$/.test(mode)&&designReadyModule(mid))paths.push(prefix+'engineering-design-2/module'+mid+'.js');
       if(mode==='fullquiz')paths.push('js/renderers/timed-exam.js');
     }else if(id==='heat-mass-transfer'){
       paths.push(prefix+'heat-mass-transfer/mcq-bank.js',prefix+'heat-mass-transfer/mcq-view.js');
