@@ -1,17 +1,4 @@
 /* Batch home renderer: finals countdown badge, subject sections (from registry). */
-/* Saved-progress % for one open subject, supplied by the subject's own data file
-   (M37_SUBJECT_*.progress hook). Subjects without the hook render no bar;
-   nothing here is hardcoded per subject. */
-function subjectProgressPct(id){
-  var d = window['M37_SUBJECT_' + String(id).toUpperCase().replace(/[^A-Z0-9]/g, '_')];
-  if (d && typeof d.progress === 'function'){
-    try{
-      var v = d.progress();
-      if (typeof v === 'number' && isFinite(v)) return Math.max(0, Math.min(100, Math.round(v)));
-    }catch(e){}
-  }
-  return null;
-}
 function trackTag(s){
   var t = window.M37_REGISTRY.tracks.filter(function(x){ return x.id === s.track; })[0];
   if (!t) return '';
@@ -19,8 +6,7 @@ function trackTag(s){
   return '<span class="track-tag">' + label + '</span>';
 }
 function subjectProgressBars(s){
-  var d = window['M37_SUBJECT_' + String(s.id).toUpperCase().replace(/[^A-Z0-9]/g, '_')];
-  var rows = d && typeof d.progressRows === 'function' ? d.progressRows() : [{label:'التقدّم',pct:subjectProgressPct(s.id)}];
+  var rows = M37CourseMeta.progress(s.id);
   return rows.map(function(row){
     if (row.pct == null) return '';
     var label = String(row.label).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});

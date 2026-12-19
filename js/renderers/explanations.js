@@ -10,8 +10,8 @@ function markScrollable(){
 window.addEventListener('resize', markScrollable);
 function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 function modById(id){ return MODULES.find(function(m){ return m.id === id; }); }
-function qCount(m){ return m.questions.length; }
-function lessonReady(m){ return (m.lesson && m.lesson.length > 0) || !!m.lessonHtml; }
+function qCount(m){ return m.loaded || m.mock ? m.questions.length : M37CourseMeta.matlabQuestions(m.id); }
+function lessonReady(m){ return (m.lesson && m.lesson.length > 0) || !!m.lessonHtml || (!m.loaded && M37CourseMeta.matlabQuestions(m.id)>0); }
 function moduleHasContent(m){ return lessonReady(m) || qCount(m) > 0; }
 function modulePct(m, p){
   var parts = 0, done = 0;

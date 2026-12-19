@@ -19,15 +19,6 @@ window.M37_SUBJECT_MATLAB = {
     try{ return overallPct(prog()); }catch(e){ return null; }
   }
 };
-/* Khartoum midnight = 22:00 UTC the preceding day for both 2026 releases. */
-var MATLAB_RELEASES = {
-  6: {at: Date.parse("2026-12-19T22:00:00Z"), note:"بتتفتح يوم الأحد ٢٠ ديسمبر ٢٠٢٦"},
-  7: {at: Date.parse("2026-12-26T22:00:00Z"), note:"بتتفتح يوم الأحد ٢٧ ديسمبر ٢٠٢٦"}
-};
-function matlabLectureLock(id){
-  var release = MATLAB_RELEASES[id];
-  return release && Date.now()<release.at ? release : null;
-}
 function matlabLockView(id, title, message){
   return '<nav class="back"><a href="#/matlab">لوحة المقرر</a></nav>' +
     '<section class="matlab-locked-page" dir="rtl" lang="ar"><h2>' + title + '</h2>' +
@@ -156,10 +147,13 @@ var CHEATSHEET = [
 
 ];
 
-['HUB_MODULE_1', 'HUB_MODULE_2', 'HUB_MODULE_3', 'HUB_MODULE_4', 'HUB_MODULE_5', 'HUB_MODULE_6', 'HUB_MODULE_7'].forEach(function(name, i){
-  var d = window[name];
-  if (d){ MODULES[i].lessonHtml = d.lessonHtml; MODULES[i].questions = d.questions || []; MODULES[i].flashcards = d.flashcards || []; if (d.setTitles) MODULES[i].setTitles = d.setTitles; if (d.blueprint) MODULES[i].blueprint = d.blueprint; }
-});
+function hydrateMatlabContent(){
+  MODULES.forEach(function(m){
+    var d=window['HUB_MODULE_'+m.id];if(!d||m.loaded)return;
+    m.loaded=true;m.lessonHtml=d.lessonHtml;m.questions=d.questions||[];m.flashcards=d.flashcards||[];
+    if(d.setTitles)m.setTitles=d.setTitles;if(d.blueprint)m.blueprint=d.blueprint;
+  });
+}
 /* cheat sheet rows stay grouped by module no matter the order rows are added */
 var CS_SORTED = CHEATSHEET.slice().sort(function(a, b){ return a.m - b.m; });
 var CATS = {tf:"True or False", syntax:"Syntax & Operators", output:"Code Output Prediction", debug:"Error Debugging", concept:"Conceptual & Modeling"};
