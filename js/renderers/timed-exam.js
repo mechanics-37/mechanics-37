@@ -6,7 +6,7 @@ var M37TimedExam = (function(){
   function stop(){ if(closeActive)closeActive();closeActive=null; }
   function shell(settings){
     return '<div class="hmc m37-timed" dir="rtl" lang="ar"><nav class="hmc-back" aria-label="الرجوع"><a href="'+settings.back+'">→ '+esc(settings.backLabel)+'</a></nav>'+
-      '<header class="hmc-hero compact"><p class="hmc-kicker">اختبار موقّت</p><h1>'+esc(settings.title)+'</h1><p class="hmc-note">'+ar(settings.size)+' سؤال · '+ar(settings.minutes)+' دقيقة</p></header><div class="hmc-run" data-timed-run></div></div>';
+      '<header class="hmc-hero compact"><p class="hmc-kicker">اختبار موقّت</p><h1>'+esc(settings.title)+'</h1><p class="hmc-note">'+M37UI.questions(settings.size)+' · '+ar(settings.minutes)+' دقيقة</p></header><div class="hmc-run" data-timed-run></div></div>';
   }
   function mount(settings){
     var box=document.querySelector('[data-timed-run]');if(!box)return;
@@ -34,7 +34,7 @@ var M37TimedExam = (function(){
     var control=function(action,text,cls){return '<button class="btn '+(cls||'')+'" type="button" data-timed-action="'+action+'">'+text+'</button>';};
     function intro(focused){
       ready=false;completed=false;
-      box.innerHTML='<section class="hmc-practice timed-intro"><h2 class="hmc-heading" tabindex="-1">قبل ما تبدأ</h2><ul><li>'+ar(n)+' سؤال في '+ar(settings.minutes)+' دقيقة.</li><li>المؤقّت بيبدأ لما تضغط «ابدأ الاختبار»، وما بيقف لو طلعت من الصفحة.</li><li>بتقدر ترجع لأي سؤال أو تعلّمو بعلامة «راجع لاحقاً» قبل التسليم.</li><li>بتشوف النتيجة والإجابات والشرح بعد التسليم.</li>'+ (settings.extra?'<li>'+esc(settings.extra)+'</li>':'') +'</ul>'+
+      box.innerHTML='<section class="hmc-practice timed-intro"><h2 class="hmc-heading" tabindex="-1">قبل ما تبدأ</h2><ul><li>'+M37UI.questions(n)+' في '+ar(settings.minutes)+' دقيقة.</li><li>المؤقّت بيبدأ لما تضغط «ابدأ الاختبار»، وما بيقف لو طلعت من الصفحة.</li><li>بتقدر ترجع لأي سؤال أو تعلّمو بعلامة «راجع لاحقاً» قبل التسليم.</li><li>بتشوف النتيجة والإجابات والشرح بعد التسليم.</li>'+ (settings.extra?'<li>'+esc(settings.extra)+'</li>':'') +'</ul>'+
         (changedBank?'<p class="hmc-note">بنك الأسئلة اتحدّث. ابدأ محاولة جديدة؛ نتائجك السابقة زي ما هي.</p>':'')+
         (attempt?'<p class="hmc-note">عندك محاولة جارية، والمُؤقّت شغّال. الوقت المتبقي: <bdi dir="ltr" class="timed-left" role="timer"></bdi>.</p>':'')+
         control(attempt?'resume':'start',attempt?'واصل الاختبار':'ابدأ الاختبار')+'</section>';
@@ -62,7 +62,7 @@ var M37TimedExam = (function(){
         (q.typed?'<label class="matlab-type-label">Block name<input class="matlab-type-input timed-answer" type="text" dir="ltr" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"></label>':
           '<div class="hmc-options">'+opt.map(function(j,i){return '<label class="hmc-option"><input class="timed-answer" type="radio" name="timed-answer" value="'+j+'"'+(val===j?' checked':'')+'><span class="hmc-letter" aria-hidden="true">'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]+'</span><span>'+settings.text(q.options[j])+'</span></label>';}).join('')+'</div>')+'</fieldset>'+
         '<div class="hmc-actions"><button class="btn ghost" type="button" data-timed-action="prev"'+(!p?' disabled':'')+'>السابق</button><button class="btn" type="button" data-timed-action="next"'+(p===n-1?' disabled':'')+'>التالي</button>'+control('submit','سلّم الاختبار','ghost hmc-submit')+'</div>'+
-        '<div class="hmc-confirm" hidden><p>في <bdi></bdi> سؤال بدون إجابة. تسلّم كدا؟</p>'+control('confirm','سلّم')+' '+control('cancel','ارجع للأسئلة','ghost')+'</div><p class="hmc-note timed-save">'+
+        '<div class="hmc-confirm" hidden><p>في <bdi></bdi> بدون إجابة. تسلّم كدا؟</p>'+control('confirm','سلّم')+' '+control('cancel','ارجع للأسئلة','ghost')+'</div><p class="hmc-note timed-save">'+
         (canSave?'إجاباتك والوقت بيتحفظوا على الجهاز دا.':'الحفظ على الجهاز غير متاح. المحاولة بتستمر في الصفحة المفتوحة.')+'</p></div>';
       if(q.typed&&typeof val==='string')one('.timed-answer').value=val;
       enhanceCodeBlocks();tick();
@@ -91,7 +91,7 @@ var M37TimedExam = (function(){
       if(!attempt||completed||!box.isConnected)return;
       var ms=attempt.endsAt-Date.now();
       if(ms<=0){ready=true;submit(true);return;}
-      var s=Math.ceil(ms/1000), val=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+      var s=Math.ceil(ms/1000), val=ar(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
       var time=one('.timed-left');if(time.textContent!==val)time.textContent=val;
     }
     function submit(automatic){
@@ -103,14 +103,14 @@ var M37TimedExam = (function(){
         if(ok)correct++;
         var key=settings.category(q);per[key]=per[key]||{ok:0,n:0};per[key].n++;if(ok)per[key].ok++;
         var verdict=ok?'صح':yours==null?'ما جاوبت':'خطأ';
-        return '<details class="hmc-review-item"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+verdict+'</span></span><span lang="en" dir="ltr">'+(p+1)+'. '+settings.text(q.q)+'</span></summary>'+
+        return '<details class="hmc-review-item"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+verdict+'</span></span><span lang="en" dir="ltr">'+ar(p+1)+'. '+settings.text(q.q)+'</span></summary>'+
           '<div class="hmc-review-body">'+media(q)+'<p class="hmc-review-answer"><strong>الإجابة الصحيحة: </strong>'+(q.typed?'<bdi>'+esc(q.model)+'</bdi>':label(q,q.answer,opts))+'</p>'+
           (yours!=null&&!ok?'<p class="hmc-your-answer"><strong>إجابتك: </strong>'+(q.typed?'<bdi>'+esc(yours)+'</bdi>':label(q,yours,opts))+'</p>':'')+
           (q.explanation?'<p class="hmc-explain" dir="rtl" lang="ar">'+(settings.explain||esc)(q.explanation)+'</p>':'')+(q.note?'<p class="qflag" dir="rtl">'+esc(q.note)+'</p>':'')+'</div></details>';
       }).join('');
       var pct=Math.round(correct/n*100), stored=settings.finish(pct);if(stored)fallback.delete(settings.key);else fallback.set(settings.key,null);
-      var rows=settings.categoryOrder(Object.keys(per)).map(function(k){var v=per[k];return '<div class="progress-row"><span class="lbl">'+esc(settings.categoryName(k))+'</span><span class="p-bar"><span style="display:block;height:100%;width:'+Math.round(v.ok/v.n*100)+'%"></span></span><bdi class="pct">'+v.ok+'/'+v.n+'</bdi></div>';}).join('');
-      box.innerHTML='<header class="hmc-result"><div><p class="hmc-kicker">النتيجة'+(automatic?' · الوقت انتهى':'')+'</p><h2 class="hmc-heading" tabindex="-1"><bdi dir="ltr">'+correct+' / '+n+'</bdi></h2><p><bdi dir="ltr">'+pct+'%</bdi></p></div>'+control('retry','أعد الاختبار','ghost')+'</header>'+
+      var rows=settings.categoryOrder(Object.keys(per)).map(function(k){var v=per[k];return '<div class="progress-row"><span class="lbl">'+esc(settings.categoryName(k))+'</span><span class="p-bar"><span style="display:block;height:100%;width:'+Math.round(v.ok/v.n*100)+'%"></span></span><bdi class="pct">'+ar(v.ok)+' / '+ar(v.n)+'</bdi></div>';}).join('');
+      box.innerHTML='<header class="hmc-result"><div><p class="hmc-kicker">النتيجة'+(automatic?' · الوقت انتهى':'')+'</p><h2 class="hmc-heading" tabindex="-1">'+M37UI.ratio(correct,n)+'</h2><p><bdi dir="ltr">'+M37UI.pct(pct)+'</bdi></p></div>'+control('retry','أعد الاختبار','ghost')+'</header>'+
         '<ul class="hmc-exam-summary" aria-label="تفاصيل النتيجة"><li>صح: '+ar(correct)+'</li><li>خطأ: '+ar(answered-correct)+'</li><li>بدون إجابة: '+ar(n-answered)+'</li></ul>'+
         (!stored?'<p class="hmc-note">الحفظ على الجهاز غير متاح، النتيجة ما اتحفظت.</p>':'')+
         '<details class="timed-breakdown"><summary>'+esc(settings.reportTitle)+'</summary>'+rows+'</details><h3 class="hmc-section-title">مراجعة الإجابات</h3><div class="hmc-review">'+review+'</div>';
@@ -129,7 +129,7 @@ var M37TimedExam = (function(){
         if(Number.isInteger(pos)&&pos>=0&&pos<n){attempt.at=pos;persist();showQuestion(true);}return;
       }
       if(a==='cancel'){one('.hmc-confirm').hidden=true;focus('[data-timed-action=submit]',false);return;}
-      if(a==='submit'&&count()<n){one('.hmc-confirm bdi').textContent=ar(n-count());one('.hmc-confirm').hidden=false;focus('[data-timed-action=confirm]',false);return;}
+      if(a==='submit'&&count()<n){one('.hmc-confirm bdi').textContent=M37UI.questions(n-count());one('.hmc-confirm').hidden=false;focus('[data-timed-action=confirm]',false);return;}
       if(a==='submit'||a==='confirm')submit(false);
     });
     function answer(e){
