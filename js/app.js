@@ -64,7 +64,7 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
@@ -81,8 +81,8 @@ function subjectHeaderHtml(subj){
   }).join('');
   var nav='<nav class="topnav"'+(isMatlab ? ' lang="ar" aria-label="التنقل في مقرر MATLAB"' : ' aria-label="Subject navigation"')+'>'+tabs+'<a href="#/">اللوحة الرئيسية</a></nav>'+ddMenu+THEME_BTN;
   return '<div class="wrap topbar-in">' +
-    brandHtml(esc(subj.title),heat || isMatlab) +
-    ((heat || isMatlab) ? headerPanel(nav) : nav) +
+    brandHtml(esc(subj.title),compact) +
+    (compact ? headerPanel(nav) : nav) +
   '</div>';
 }
 
@@ -187,7 +187,7 @@ function routeSubject(subj, parts){
   if (typeof subj.render === 'function'){
     /* a subject may draw its own views (parts = route segments after the subject id) */
     var out = subj.render(parts);
-    if (out){ go(out.html, out.title); return; }
+    if (out){ go(out.html, out.title); if(out.mount)out.mount(); return; }
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
@@ -234,8 +234,10 @@ function routeSubject(subj, parts){
 }
 
 /* ---------- router ---------- */
+var routeVersion=0;
 function route(){
-  if (window.examTimer){ clearInterval(examTimer); examTimer = null; }
+  var token=++routeVersion;
+  window.M37TimedExam?.stop();
   var h = location.hash.replace(/^#\/?/, '');
   /* legacy hub hashes from the pre-SPA site */
   var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
@@ -249,10 +251,24 @@ function route(){
   if (!parts.length){ goHome(); return; }
   var entry = window.M37_REGISTRY.byId(parts[0]);
   if (!entry || !entry.open){ location.replace('#/'); return; }
-  var data = window['M37_SUBJECT_' + entry.id.toUpperCase().replace(/-/g, '_')];
-  if (!data || !data.sections){ location.replace('#/'); return; }
-  var subj = Object.assign({}, entry, data);
-  routeSubject(subj, parts.slice(1));
+  function showSubject(){
+    if(token!==routeVersion)return;
+    var data=window['M37_SUBJECT_'+entry.id.toUpperCase().replace(/-/g,'_')];
+    if(!data||!data.sections){showLoadError();return;}
+    if(entry.id==='matlab')hydrateMatlabContent();
+    routeSubject(Object.assign({},entry,data),parts.slice(1));
+  }
+  function showLoadError(){
+    if(token!==routeVersion)return;
+    go('<section dir="rtl" lang="ar"><p role="alert">ما قدرنا نحمّل المقرر. اتأكد من الاتصال وجرّب تاني.</p><button class="btn" type="button" id="retry-course-load">أعد المحاولة</button> <a href="#/">اللوحة الرئيسية</a></section>',entry.title);
+    document.getElementById('retry-course-load').addEventListener('click',route,{once:true});
+  }
+  var sections=parts.slice(1);
+  if(M37CourseLoader.ready(entry.id,sections)){showSubject();return;}
+  document.documentElement.lang='ar';document.documentElement.dir='rtl';
+  setChrome('m37home');
+  go('<section dir="rtl" lang="ar"><h1>'+esc(entry.title)+'</h1><p role="status">المقرر بيتحمّل…</p></section>',entry.title);
+  M37CourseLoader.load(entry.id,sections).then(showSubject,showLoadError);
 }
 
 /* same-page in-app links (href equals current hash) fire no hashchange - re-run the router so they still work (e.g. exam-result Retake) */
@@ -266,6 +282,7 @@ function checkMatlabReleases(){
   clearTimeout(releaseTimer);
   var pending = [6,7].map(matlabLectureLock).filter(Boolean);
   var marker = pending.length;
+  if(releaseMark!==undefined && marker!==releaseMark && /^#?\/?$/.test(location.hash)){goHome();}
   if(releaseMark!==undefined && marker!==releaseMark && app.dataset.subject==='matlab'){
     var section = location.hash.split('/')[2] || 'dashboard';
     var trainerHome = section==='trainer' && app.querySelector('#trHome:not(.tr-hidden)');

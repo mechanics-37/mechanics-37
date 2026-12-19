@@ -7,7 +7,7 @@ var M37Store = (function(){
   var THEME_KEY = 'm37:ui:theme';
   var TRACK_KEY = 'm37:ui:track';
   function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
-  function set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
   (function migrate(){
     try{
       if (localStorage.getItem(HUB_KEY) == null && localStorage.getItem(LEGACY_HUB_KEY) != null){
@@ -17,7 +17,7 @@ var M37Store = (function(){
   })();
   return {
     loadProg: function(){ return get(HUB_KEY) || {}; },
-    saveProg: function(p){ set(HUB_KEY, p); },
+    saveProg: function(p){ return set(HUB_KEY, p); },
     getTheme: function(){ try{ return localStorage.getItem(THEME_KEY); }catch(e){ return null; } },
     setTheme: function(t){ try{ localStorage.setItem(THEME_KEY, t); }catch(e){} },
     getTrack: function(){ try{ var t = localStorage.getItem(TRACK_KEY); return (t === 'power' || t === 'production') ? t : null; }catch(e){ return null; } },
@@ -25,7 +25,7 @@ var M37Store = (function(){
   };
 })();
 function loadProg(){ return M37Store.loadProg(); }
-function saveProg(p){ M37Store.saveProg(p); }
+function saveProg(p){ return M37Store.saveProg(p); }
 function prog(){ var p = loadProg(); p.read = p.read || {}; p.practice = p.practice || {}; p.examBest = p.examBest || {}; p.examAttempt = p.examAttempt || {}; return p; }
 function practiceDone(p, key){ var v = p.practice[key]; return v === true || (v && v.done); }
 function practiceScore(p, key){ var v = p.practice[key]; return (v && v.score != null) ? v : null; }
