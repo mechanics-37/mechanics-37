@@ -2,11 +2,9 @@
    Closed subjects render on the home grid with the "لسه ما اترفع ليها محتوى" note and are not enterable. */
 window.M37_REGISTRY = (function(){
   function matlabDescription(){
-    var modules = window.M37_SUBJECT_MATLAB && window.M37_SUBJECT_MATLAB.modules;
     var schedule = "محاضرة مباشرة كل جمعة";
-    if (!Array.isArray(modules) || typeof moduleHasContent !== "function") return schedule;
     var digits = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
-    return digits(modules.filter(moduleHasContent).length) + " وحدات جاهزة من " + digits(modules.length) + " · " + schedule;
+    return digits(M37CourseMeta.matlabAvailable()) + " وحدات جاهزة من " + digits(M37CourseMeta.matlabTotal) + " · " + schedule;
   }
   var subjects = [
     {"id": "matlab", "track": "general", "title": "تطبيقات الحاسوب (ماتلاب)", "en": "COMPUTER APPLICATIONS — MATLAB", "dataName": "تطبيقات الحاسوب ماتلاب computer applications matlab", "open": true, get desc(){ return matlabDescription(); }},
