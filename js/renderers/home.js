@@ -18,9 +18,18 @@ function trackTag(s){
   var label = (t.id === 'general') ? 'عامة' : t.title;
   return '<span class="track-tag">' + label + '</span>';
 }
+function subjectProgressBars(s){
+  var d = window['M37_SUBJECT_' + String(s.id).toUpperCase().replace(/[^A-Z0-9]/g, '_')];
+  var rows = d && typeof d.progressRows === 'function' ? d.progressRows() : [{label:'التقدّم',pct:subjectProgressPct(s.id)}];
+  return rows.map(function(row){
+    if (row.pct == null) return '';
+    var label = String(row.label).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});
+    var pct = Math.max(0, Math.min(100, Math.round(row.pct)));
+    return '<span class="feat-prog"><span class="prog-lbl">' + label + '</span><span class="p-bar" aria-hidden="true"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct" dir="ltr">' + pct + '%</span></span>';
+  }).join('');
+}
 function openCardHtml(s){
-  var pct = subjectProgressPct(s.id);
-  var bar = (pct == null) ? '' : '<span class="feat-prog"><span class="prog-lbl">التقدّم</span><span class="p-bar"><span class="p-fill" style="width:' + pct + '%"></span></span><span class="pct">' + pct + '%</span></span>';
+  var bar = subjectProgressBars(s);
   return '<a class="open-card" href="#/' + s.id + '">' +
     trackTag(s) +
     '<h3>' + s.title + '</h3>' +
