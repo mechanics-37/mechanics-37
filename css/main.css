@@ -820,3 +820,41 @@ footer[dir=rtl] .latin{text-align:right;unicode-bidi:isolate}
   #site-head.m37home .brand-sub{font-size:11px}
   #site-head.m37home .count-badge{margin-block-start:1px}
 }
+
+/* Design II reviewed banks: same course palette and controls, responsive lists. */
+.m37hub .ed2-bank-actions,.m37hub .ed2-filter{display:flex;flex-wrap:wrap;gap:8px}
+.m37hub .ed2-bank-actions .btn,.m37hub .ed2-filter .btn{margin:0;min-height:44px}
+.m37hub .ed2-browse-link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.m37hub .ed2-bank-controls{display:grid;gap:12px}
+.m37hub .ed2-filter .btn{display:inline-flex;align-items:center;gap:8px}
+.m37hub .ed2-filter .btn[aria-pressed=true]{background:var(--gold-bright);border-color:var(--gold-bright);color:#221a04}
+.m37hub .ed2-filter .btn[aria-pressed=false]{background:transparent;color:var(--gold)}
+.m37hub .ed2-filter .btn[aria-pressed=false]:hover{text-decoration:underline;text-underline-offset:3px}
+.m37hub .ed2-filter .btn span{font-variant-numeric:tabular-nums}
+.m37hub .ed2-lesson-select{display:grid;justify-items:start;gap:4px;font-weight:600}
+.m37hub .ed2-lesson-select select{min-height:44px;max-width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit}
+.m37hub .ed2-bank-lesson{margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.m37hub .ed2-bank-lesson>summary{cursor:pointer;display:grid;grid-template-columns:1ch minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;padding:8px 12px;font-weight:700;overflow-wrap:anywhere}
+.m37hub .ed2-bank-lesson>summary::-webkit-details-marker{display:none}
+.m37hub .ed2-bank-lesson>summary::before{content:'+';color:var(--gold);font-size:1.2em;width:1ch;flex-shrink:0}
+.m37hub .ed2-bank-lesson[open]>summary::before{content:'−'}
+.m37hub .ed2-bank-lesson>summary .badge{margin-inline-start:auto;white-space:nowrap}
+.m37hub .ed2-bank-items{padding:0 12px}
+.m37hub .ed2-bank-card{overflow-wrap:anywhere}
+.m37hub .ed2-bank-card .ans>summary{min-height:44px;align-content:center}
+.m37hub .ed2-bank-label,.m37hub .ed2-source{font-size:.83rem;margin:0 0 6px;color:var(--muted)}
+.m37hub .ed2-bank-label strong{color:var(--warn)}
+.m37hub .ed2-feedback{margin:8px 0;white-space:pre-line}
+.m37hub .ed2-bank-card :is(.qt,.qo,.ans-key){white-space:pre-line}
+@media(max-width:530px){
+  .m37hub .ed2-filter{display:grid;grid-template-columns:minmax(0,1fr)}
+  .m37hub .ed2-filter .btn{justify-content:space-between}
+  .m37hub .ed2-lesson-select,.m37hub .ed2-lesson-select select{width:100%;min-width:0}
+}
+@media(max-width:430px){
+  .m37hub .ed2-bank-lesson>summary{grid-template-columns:1ch minmax(0,1fr);column-gap:8px;row-gap:3px;font-size:.94rem}
+  .m37hub .ed2-bank-lesson>summary .badge{grid-column:2;justify-self:start;margin-inline-start:0}
+}
+.m37hub .ed2-run :is(.q-question,.q-score)[tabindex="-1"],.m37hub .ed2-run .ed2-next{scroll-margin-top:85px}
+.m37hub .ed2-practice-feedback{margin:4px 0 0}
+.m37hub .ed2-practice-feedback:empty{margin:0}
