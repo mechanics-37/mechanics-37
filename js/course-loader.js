@@ -10,6 +10,13 @@ var M37CourseMeta=(function(){
   var design=[5,5,5,3,7], designReady=[2];
   var heat=[7,6,3,5], heatKey='m37:hmt2:mcq:v1';
   function read(key){try{var p=JSON.parse(localStorage.getItem(key));return p&&typeof p==='object'?p:{};}catch(_){return {};}}
+  var designParts=['quiz','extra'];
+  function designModuleProgress(n,p){
+    var lessons=design[n-1], done=0;
+    for(var i=0;i<lessons;i++)designParts.forEach(function(part){if(p[n+'-'+i+'-'+part])done++;});
+    if(p['E'+n]!=null)done+=Math.max(0,Math.min(100,p['E'+n]))/100;
+    return Math.round(100*done/(lessons*designParts.length+1));
+  }
   function progress(id){
     if(id==='matlab'){
       var p=prog(), total=0, available=0;
@@ -23,11 +30,7 @@ var M37CourseMeta=(function(){
     }
     if(id==='engineering-design-2'){
       var dp=read('m37:ed2:progress'), sum=0;
-      designReady.forEach(function(n){var lessons=design[n-1], done=0;
-        for(var i=0;i<lessons;i++)['read','quiz','extra'].forEach(function(part){if(dp[n+'-'+i+'-'+part])done++;});
-        if(dp['E'+n]!=null)done+=Math.max(0,Math.min(100,dp['E'+n]))/100;
-        sum+=Math.round(100*done/(lessons*3+1));
-      });return [{label:'تقدّم الوحدات الخمس',pct:Math.round(sum/design.length)}];
+      designReady.forEach(function(n){sum+=designModuleProgress(n,dp);});return [{label:'تقدّم الوحدات الخمس',pct:Math.round(sum/design.length)}];
     }
     if(id==='heat-mass-transfer'){
       var legacy=read(heatKey), count=0, groups=0;
@@ -40,7 +43,7 @@ var M37CourseMeta=(function(){
     }
     return [];
   }
-  return {progress:progress,matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
+  return {progress:progress,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
 })();
 var M37CourseLoader=(function(){
   var scripts=new Map(), complete=new Set();

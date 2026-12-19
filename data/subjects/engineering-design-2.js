@@ -28,24 +28,20 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
      arTitle:"أجزاء المحرك",
      lessons:[{en:"Cylinder and Liner",ar:"الاسطوانة البتحصل فيها الاحتراق وبطانتها",cv:"تصميم الاسطوانة وكتلتها وبطاناتها."},{en:"Cylinder Head and Manifolds",ar:"غطاء الاسطوانة ومجاري الهواء والعادم",cv:"الرأس والأوتاد والحشوات ومجمعا السحب والعادم."},{en:"Piston and Rings",ar:"المكبس وحلقاته",cv:"تصميم المكبس وحلقاته ومسماره."},{en:"Connecting Rod",ar:"ذراع التوصيل",cv:"تصميم ذراع التوصيل وغطائه ومساميره."},{en:"Crankshaft and Flywheel",ar:"عمود المرفق (الكرنك) والحدافة",cv:"أنواع عمود المرفق والحدافة."},{en:"Valve Gear",ar:"الصمامات وحركتها",cv:"الصمامات ونابضها وعمود الكامات وتروس التوقيت."},{en:"Engine Bearings and Testing",ar:"محامل المحرك وفحصه",cv:"محامل المحرك، وضبط الصمامات، واختبارات الأداء."}]}
   ];
-  var SLOTS = ["الشرح المفصّل","أسئلة التدريب","أسئلة إضافية"];
+  var LABELS = {quiz:'أسئلة التدريب', extra:'أسئلة إضافية'};
   function ar(n){return M37UI.digits(n);}
   function en(t){return '<bdi lang="en" dir="ltr">'+esc(t)+'</bdi>';}
   var SOON = '<span class="soon-note" dir="rtl" lang="ar">قريباً</span>';
   var NOTE = '<p class="note" dir="rtl" lang="ar">خارج الفاينل حسب المنهج</p>';
   var PKEY = 'm37:ed2:progress';
-  var PARTS = ['read', 'quiz', 'extra'];
+  var PARTS = M37CourseMeta.designParts;
   function loadP(){ try{ return JSON.parse(localStorage.getItem(PKEY)) || {}; }catch(e){ return {}; } }
   function saveP(p){ try{ localStorage.setItem(PKEY, JSON.stringify(p)); return true; }catch(e){ return false; } }
   function hasContent(m){ return !!(window.M37_ED2_CONTENT && window.M37_ED2_CONTENT[m.id]); }
   function isDone(p, m, i, part){ return !!p[m.id + '-' + i + '-' + part]; }
   var FQ_MIN = 60, FQ_N = 50, AKEY = 'm37:ed2:attempt';
   function modulePct(m, p){
-    var total = m.lessons.length * PARTS.length + 1, done = 0;
-    if (!hasContent(m)) return 0;
-    m.lessons.forEach(function(l, i){ PARTS.forEach(function(k){ if (isDone(p, m, i, k)) done++; }); });
-    if (p['E' + m.id] != null) done += Math.max(0, Math.min(100, p['E' + m.id])) / 100;
-    return Math.round(done / total * 100);
+    return hasContent(m) ? M37CourseMeta.designModuleProgress(m.id,p) : 0;
   }
   /* every module counts: a module with no content is 0%, so the course reaches 100% only when all are done */
   function overallPct(p){
@@ -66,22 +62,6 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       L.quiz.concat(L.extra).forEach(function(x){ var n = norm(x); n.lesson = i; out.push(n); });
     });
     return out;
-  }
-  function doneBtn(m, i, part, label){
-    var p = loadP();
-    if (isDone(p, m, i, part)) return '<p class="note done-note" style="margin-top:10px">✓ اكتمل</p>';
-    return '<button class="btn ghost ed2-done" type="button" data-k="' + m.id + '-' + i + '-' + part + '" style="margin-top:10px">' + label + '</button>';
-  }
-  function refreshUI(mid){
-    var m = byId(mid), p = loadP(), bar = document.getElementById('ed2-modbar');
-    if (!m) return;
-    if (bar){ var pc = modulePct(m, p); bar.firstChild.style.width = pc + '%'; document.getElementById('ed2-modpct').textContent = M37UI.pct(pc); }
-    document.querySelectorAll('[data-lb]').forEach(function(el){
-      var i = parseInt(el.getAttribute('data-lb'), 10);
-      var nd = PARTS.filter(function(k){ return isDone(p, m, i, k); }).length;
-      el.textContent = (nd === 3 ? '✓ ' : '') + ar(nd) + ' / ٣';
-      el.className = 'badge ' + (nd === 3 ? 'ready' : 'wait');
-    });
   }
   /* one plain explanation paragraph per question (no labels) */
   function designExplanation(text){return esc(text).replace(/14 ÷ 7 = 2/g, '<bdi dir="ltr">14 ÷ 7 = 2</bdi>');}
@@ -122,7 +102,6 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       (st.wrong.length ? '<button class="btn ed2-redo" type="button">راجع الأخطاء (' + ar(st.wrong.length) + ')</button> ' : '') +
       '<button class="btn ghost ed2-start" type="button">أعد التدريب</button></div></div>' +
       '<h3 style="text-align:right;margin-top:14px">مراجعة الإجابات</h3><div class="q-review">' + (st.log || []).map(function(e, n){ return revItem(e.q, e.pick, n); }).join('') + '</div>';
-    refreshUI(st.m);
   }
   var runs = new WeakMap();
   /* ----- full timed module quiz ----- */
@@ -159,12 +138,6 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   }
   document.addEventListener('click', function(e){
     var t = e.target; if (!t || !t.closest) return;
-    var b = t.closest('.ed2-done');
-    if (b){
-      var p = loadP(); p[b.getAttribute('data-k')] = true; saveP(p);
-      var note = document.createElement('p'); note.className = 'note done-note'; note.style.marginTop = '10px'; note.textContent = '✓ اكتمل';
-      b.replaceWith(note); refreshUI(parseInt(b.getAttribute('data-k'), 10)); return;
-    }
     var box = t.closest('.ed2-run'); if (!box) return;
     var st = runs.get(box);
     if (t.closest('.ed2-start')){
@@ -210,7 +183,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     var ov=overallPct(p);
     return M37UI.hero('التصميم الهندسي ٢','Mechanical Design II','المقرر','')+
       '<section><h2>تقدّم الوحدات الخمس</h2><div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:'+ov+'%"></div></span><span class="pct">'+M37UI.pct(ov)+'</span></div>'+rows+
-      '<p class="note">بيحسب قراءة الشرح، إكمال مجموعتَي الأسئلة في كل درس، ونتيجة اختبار كل وحدة. كل الوحدات بتدخل في النسبة، والوحدة اللسه ما اتفتحت بتتحسب صفر. التقدّم بيتحفظ في الجهاز دا.</p></section><div class="grid">'+cards+'</div>';
+      '<p class="note">بيحسب إكمال مجموعتَي الأسئلة في كل درس، ونتيجة اختبار كل وحدة. كل الوحدات بتدخل في النسبة، والوحدة اللسه ما اتفتحت بتتحسب صفر. التقدّم بيتحفظ في الجهاز دا.</p></section><div class="grid">'+cards+'</div>';
   }
   function cont(m, i){ var c = window.M37_ED2_CONTENT && window.M37_ED2_CONTENT[m.id]; return c ? c[i] : null; }
   function qHtml(list){
@@ -227,9 +200,6 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
         (x.f ? '<div class="qflag" dir="rtl" lang="ar">⚠ ' + esc(x.f) + '</div>' : '') + '</div></details></div>';
     }).join('');
   }
-  function slot(label, count, body){
-    return '<details class="slot"><summary><span class="lbl">' + label + '</span>' + (count ? '<span class="badge ready">' + count + '</span>' : '') + '</summary><div class="slot-body">' + body + '</div></details>';
-  }
   /* a lesson's practice sets open on their own page */
   function pLink(m, i, part, label, n){
     var p = loadP(), sc = p['S' + m.id + '-' + i + '-' + part], done = isDone(p, m, i, part);
@@ -239,7 +209,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   function practiceView(m, i, part){
     var c = cont(m, i), l = m.lessons[i];
     if (!c || !l || (part !== 'quiz' && part !== 'extra')) return null;
-    var label = part === 'quiz' ? SLOTS[1] : SLOTS[2];
+    var label = LABELS[part];
     return '<nav class="back"><a href="#/engineering-design-2/module/' + m.id + '/lesson/' + (i + 1) + '">→ الدرس ' + ar(i+1) + ' · ' + en(l.en) + '</a></nav>' +
       '<section><h2>' + label + '</h2>' + ARL(l.ar) +
       '<p class="note">الدرس ' + ar(i+1) + ' · الوحدة ' + ar(m.id) + ': ' + en(m.title) + '</p>' + runIntro(m, i, part) + '</section>';
@@ -247,14 +217,14 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   function moduleView(m){
     var lessons = m.lessons.map(function(l, i){
       var c = cont(m, i);
-      var rows = SLOTS.map(function(s, k){
-        if (c && k === 0) return slot(s, '', '<ul class="exp" dir="rtl" lang="ar">' + c.exp.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' + doneBtn(m, i, 'read', 'علّم الشرح كمقروء'));
-        if (c && k === 1) return pLink(m, i, 'quiz', s, c.quiz.length);
-        if (c && k === 2) return pLink(m, i, 'extra', s, c.extra.length);
-        return '<div class="progress-row"><span class="lbl">' + s + '</span>' + SOON + '</div>';
+      var rows = PARTS.map(function(part){
+        var label = LABELS[part];
+        if (c) return pLink(m, i, part, label, c[part].length);
+        return '<div class="progress-row"><span class="lbl">' + label + '</span>' + SOON + '</div>';
       }).join('');
       var pp = loadP(), nd = PARTS.filter(function(k){ return isDone(pp, m, i, k); }).length;
-      var tick = c ? ' <span data-lb="' + i + '" class="badge ' + (nd === 3 ? 'ready' : 'wait') + '" style="vertical-align:middle">' + (nd === 3 ? '✓ ' : '') + M37UI.ratio(nd,3) + '</span>' : '';
+      var complete = nd === PARTS.length;
+      var tick = c ? ' <span class="badge ' + (complete ? 'ready' : 'wait') + '" style="vertical-align:middle">' + (complete ? '✓ ' : '') + M37UI.ratio(nd,PARTS.length) + '</span>' : '';
       return '<section class="ed2-lesson-anchor" id="ed2-lesson-' + (i+1) + '"><h3 tabindex="-1">' + en(l.en) + tick + '</h3>' + ARL(l.ar) + rows + '</section>';
     }).join('');
     return '<nav class="back"><a href="#/engineering-design-2">→ الوحدات</a></nav>' +
