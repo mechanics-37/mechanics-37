@@ -187,7 +187,14 @@ function initHome(){
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var days = Math.round((finalDay - today) / 86400000);
     if (days < 0) days = 0;
-    b.textContent = "الفاينل بعد " + toAr(days) + " يوماً";
+    if (b.getAttribute("data-days") === String(days)) return;
+    b.setAttribute("data-days", String(days));
+    b.setAttribute("aria-label", "الفاينل بعد " + toAr(days) + " يوماً");
+    /* The number sits in a small reel: every few seconds the number glitches, jumps to a much later day count (two weeks, then a month) and glitches back (CSS only). */
+    b.innerHTML = '<span aria-hidden="true">الفاينل بعد </span>' +
+      '<span class="cd-num" aria-hidden="true"><span class="cd-reel">' +
+      '<i>' + toAr(days) + '</i><i>' + toAr(days + 14) + '</i><i>' + toAr(days + 30) + '</i>' +
+      '</span></span><span aria-hidden="true"> يوماً</span>';
   }
   updateBadge();
   if (window.__countTimer) clearInterval(window.__countTimer);
