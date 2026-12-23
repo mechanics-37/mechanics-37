@@ -217,43 +217,35 @@
 .m37home .count-badge .cd-num{
     display:inline-block;position:relative;height:1.4em;min-width:1.7em;overflow:hidden;
     text-align:center;vertical-align:middle;margin:0 2px;
-    animation:cdGlitch 8s steps(1,end) 2s infinite;
+    animation:cdGlitch 4s steps(1,end) 2s infinite;
   }
 .m37home .count-badge .cd-reel{
     display:flex;flex-direction:column;
-    animation:cdJump 8s steps(1,end) 2s infinite;
+    animation:cdJump 4s steps(1,end) 2s infinite;
   }
 .m37home .count-badge .cd-reel i{font-style:normal;height:1.4em;line-height:1.4em;display:block}
 @keyframes cdJump{
-  0%,43%{transform:translateY(0)}
-  44%,59%{transform:translateY(-1.4em)}
-  60%,73%{transform:translateY(-2.8em)}
-  74%,100%{transform:translateY(0)}
+  0%,31%{transform:translateY(0)}
+  32%,61%{transform:translateY(-1.4em)}
+  62%,100%{transform:translateY(0)}
 }
 @keyframes cdGlitch{
-  0%,39%{transform:none;text-shadow:none}
-  40%{transform:translate(-3px,0px) skewX(-12deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  41%{transform:translate(3px,1px) skewX(10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  42%{transform:translate(-2px,-1px) skewX(-6deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  43%{transform:translate(4px,0px) skewX(14deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  44%{transform:translate(-1px,1px) skewX(0deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  45%{transform:translate(2px,-1px) skewX(-10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  46%{transform:translate(0px,0px) skewX(0deg);text-shadow:none}
-  47%,57%{transform:none;text-shadow:none}
-  58%{transform:translate(-3px,0px) skewX(-12deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  59%{transform:translate(3px,1px) skewX(10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  60%{transform:translate(-2px,-1px) skewX(-6deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  61%{transform:translate(4px,0px) skewX(14deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  62%{transform:translate(-1px,1px) skewX(0deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  63%,71%{transform:none;text-shadow:none}
-  72%{transform:translate(-3px,0px) skewX(-12deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  73%{transform:translate(3px,1px) skewX(10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  74%{transform:translate(-2px,-1px) skewX(-6deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  75%{transform:translate(4px,0px) skewX(14deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  76%{transform:translate(-1px,1px) skewX(0deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
-  77%{transform:translate(2px,-1px) skewX(-10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
-  78%{transform:translate(0px,0px) skewX(0deg);text-shadow:none}
-  79%,100%{transform:none;text-shadow:none}
+  0%,27%{transform:none;text-shadow:none}
+  28%{transform:translate(-3px,0px) skewX(-12deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
+  29%{transform:translate(3px,1px) skewX(10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
+  30%{transform:translate(-2px,-1px) skewX(-6deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
+  31%{transform:translate(4px,0px) skewX(14deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
+  32%{transform:translate(-1px,1px) skewX(0deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
+  33%{transform:translate(2px,-1px) skewX(-10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
+  34%,54%{transform:none;text-shadow:none}
+  55%{transform:translate(-3px,0px) skewX(-12deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
+  56%{transform:translate(3px,1px) skewX(10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
+  57%{transform:translate(-2px,-1px) skewX(-6deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
+  58%{transform:translate(4px,0px) skewX(14deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
+  59%{transform:translate(-1px,1px) skewX(0deg);text-shadow:2px 0 #ff3b6b,-2px 0 #3bf0ff}
+  60%{transform:translate(2px,-1px) skewX(-10deg);text-shadow:-2px 0 #ff3b6b,2px 0 #3bf0ff}
+  61%{transform:translate(0px,0px) skewX(0deg);text-shadow:none}
+  62%,100%{transform:none;text-shadow:none}
 }
 @media (prefers-reduced-motion: reduce){
   .m37home .count-badge .cd-reel,.m37home .count-badge .cd-num{animation:none}
