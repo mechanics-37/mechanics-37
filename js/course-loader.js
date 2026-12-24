@@ -8,6 +8,7 @@ function matlabLectureLock(id){var r=MATLAB_RELEASES[id];return r&&Date.now()<r.
 var M37CourseMeta=(function(){
   var matlab=[100,100,100,100,100,100,100];
   var design=[5,5,5,3,7], designReady=[1,2,3,4,5];
+  var economicsTotal=8;
   var heat=[7,6,3,5], heatKey='m37:hmt2:mcq:v1';
   function read(key){try{var p=JSON.parse(localStorage.getItem(key));return p&&typeof p==='object'?p:{};}catch(_){return {};}}
   var designParts=['quiz','extra'];
@@ -43,7 +44,7 @@ var M37CourseMeta=(function(){
     }
     return [];
   }
-  return {progress:progress,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,designReady:function(n){return designReady.indexOf(n)>=0;},designAvailable:function(){return designReady.length;},designTotal:design.length,matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
+  return {progress:progress,economicsTotal:economicsTotal,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,designReady:function(n){return designReady.indexOf(n)>=0;},designAvailable:function(){return designReady.length;},designTotal:design.length,matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
 })();
 var M37CourseLoader=(function(){
   var scripts=new Map(), complete=new Set();
@@ -64,6 +65,8 @@ var M37CourseLoader=(function(){
       paths.push(prefix+'engineering-design-2/reviewed.js',prefix+'engineering-design-2.js');
       if(/^(module|practice|fullquiz|bank|references)$/.test(mode)&&designReadyModule(mid))paths.push(prefix+'engineering-design-2/module'+mid+'.js');
       if(mode==='fullquiz')paths.push('js/renderers/timed-exam.js');
+    }else if(id==='engineering-economics'){
+      paths.push(prefix+'engineering-economics/lectures.js',prefix+'engineering-economics.js');
     }else if(id==='heat-mass-transfer'){
       paths.push(prefix+'heat-mass-transfer/mcq-bank.js',prefix+'heat-mass-transfer/mcq-view.js');
     }

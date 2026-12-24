@@ -17,7 +17,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
      ar:"أنواع المحامل واختيارها، سعة التحميل، الحمل المكافئ، علاقة الحمل بالعمر، الاختيار من الكتالوج، الأعطال والتزييت والتركيب.",
      arTitle:"المحامل اللي فيها كرات أو رولات",
      lessons:[{en:"Types of Rolling Bearings",ar:"الأنواع وكل نوع بيُستخدم وين",cv:"وظيفة المحمل، وأنواعه الكروية والأسطوانية، واختيار المناسب."},{en:"Bearing Life",ar:"عمر المحمل",cv:"العلاقة بين الحمل والعمر، وسعة التحميل."},{en:"Equivalent and Static Load",ar:"الحمل المكافئ (حمل واحد بيمثل كل الأحمال)",cv:"كيف نحسب الحمل المؤثر فعلياً على المحمل."},{en:"Bearing Selection",ar:"اختيار المحمل من الكتالوج",cv:"الاختيار من الكتالوج مع الأحمال المتغيرة."},{en:"Mounting and Lubrication",ar:"التركيب والتزييت",cv:"ترتيب المحامل وتركيبها وتزييتها وأسباب تلفها."}]},
-    {id:4, title:"Sliding Contact Bearings", lecture:"Lecture 4", notFinal:true,
+    {id:4, title:"Sliding Contact Bearings", lecture:"Lecture 4",
      desc:"Lubrication modes and viscosity, hydrostatic and hydrodynamic bearing theory, bearing design, materials, lubricants and failure.",
      ar:"أنماط التزييت واللزوجة، نظرية المحامل الهيدروستاتيكية والهيدروديناميكية، التصميم والمواد والزيوت والأعطال.",
      arTitle:"المحامل الانزلاقية",
@@ -32,7 +32,6 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   function ar(n){return M37UI.digits(n);}
   function en(t){return '<bdi lang="en" dir="ltr">'+esc(t)+'</bdi>';}
   var SOON = '<span class="soon-note" dir="rtl" lang="ar">قريباً</span>';
-  var NOTE = '<p class="note" dir="rtl" lang="ar">خارج الفاينل حسب المنهج</p>';
   var PKEY = 'm37:ed2:progress';
   var PARTS = M37CourseMeta.designParts;
   function loadP(){ try{ return JSON.parse(localStorage.getItem(PKEY)) || {}; }catch(e){ return {}; } }
@@ -134,7 +133,6 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     var review=reviewed(m.id);
     return {
       key:'ed2:'+m.id, size:FQ_N, minutes:FQ_MIN,
-      extra:m.notFinal?'الوحدة دي خارج الفاينل. الاختبار للتدريب بس.':undefined,
       title:'اختبار الوحدة '+M37TimedExam.ar(m.id)+' · التصميم الهندسي ٢',
       back:'#/engineering-design-2/module/'+m.id, backLabel:'صفحة الوحدة '+M37TimedExam.ar(m.id),
       load:function(){return getAttempts()[m.id];},
@@ -200,7 +198,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       var open=hasContent(m);
       return '<a class="card'+(open?'':' soon site-lock')+'" href="#/engineering-design-2/module/'+m.id+'"><h3>'+en(m.title)+'</h3>'+ARL(m.arTitle)+
         '<span class="badge '+(open?'ready':'wait')+'">'+(open?'المحتوى متاح':'قريباً')+'</span> <span class="badge wait">'+M37UI.lessons(m.lessons.length)+'</span>'+
-        (m.notFinal?'<span class="badge wait">خارج الفاينل</span>':'')+(open?'<div class="desc">'+esc(m.ar)+'</div>':'')+'</a>';
+        (open?'<div class="desc">'+esc(m.ar)+'</div>':'')+'</a>';
     }).join('');
     var rows=MODS.map(function(m){
       var name='الوحدة '+ar(m.id)+' · '+en(m.title), pc=modulePct(m,p);
@@ -240,7 +238,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     if(lesson)rows=rows.filter(function(q){return q.lesson===lesson;});
     var total=rows.length, graded=rows.filter(M37ED2Reviewed.key).length;
     var summary=total?M37UI.questions(total)+(graded!==total?' · '+ar(total-graded)+' للمراجعة بدون درجات':''):
-      (m.notFinal?'ما في كويز أصلي منفصل للوحدة دي. اختار «كل الأسئلة» عشان تشوف أسئلة التدريب.':'ما في أسئلة من الكويز الأصلي للدرس دا. اختار «كل الأسئلة» أو جرّب درس تاني.');
+      'ما في أسئلة من الكويز الأصلي في الاختيار دا. اختار «كل الأسئلة» أو جرّب درس تاني.';
     var first=true;
     var html=m.lessons.map(function(z,i){
       var list=rows.filter(function(q){return q.lesson===i+1;});if(!list.length)return '';
@@ -259,7 +257,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     if(!bank)return null;
     var original=bank.items.filter(function(q){return q.kind==='original';}).length, initial=bankResults(m,bank,'all',lesson);
     var html='<nav class="back"><a href="#/engineering-design-2/module/'+m.id+(lesson?'/lesson/'+lesson:'')+'">→ صفحة الوحدة '+ar(m.id)+'</a></nav>'+
-      M37UI.hero('بنك الأسئلة',m.title,'الوحدة '+ar(m.id),'')+'<section class="ed2-bank">'+(m.notFinal?NOTE:'')+
+      M37UI.hero('بنك الأسئلة',m.title,'الوحدة '+ar(m.id),'')+'<section class="ed2-bank">'+
       '<div class="ed2-bank-controls"><div class="ed2-filter" role="group" aria-label="نوع الأسئلة">'+
       '<button class="btn" data-ed2-filter="all" type="button" aria-pressed="true">كل الأسئلة <span>'+ar(bank.items.length)+'</span></button>'+
       '<button class="btn ghost" data-ed2-filter="originals" type="button" aria-pressed="false">أسئلة الكويز الأصلية بس <span>'+ar(original)+'</span></button></div>'+
@@ -298,7 +296,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       if(verified.protocol!=='https:'||!label||verified.username||verified.password)return '';
       return '<p><a class="btn ghost" href="'+esc(verified.href).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">'+en(label)+'</a></p>';
     }).join('');
-    return {html:rtl('<nav class="back"><a href="#/engineering-design-2/module/'+m.id+'">→ صفحة الوحدة '+ar(m.id)+'</a></nav>'+M37UI.hero('مراجع للمذاكرة',m.title,'الوحدة '+ar(m.id),'')+'<section class="ed2-reference">'+(m.notFinal?NOTE:'')+'<p class="note">المراجع دي منفصلة عن بنك الأسئلة. ما بتتحسب درجات وما بتظهر في الاختبار.</p>'+refs+supplement+'</section>'),title:'مراجع الوحدة '+ar(m.id),mount:function(){focusStudyHeading(document.querySelector('.ed2-reference'));}};
+    return {html:rtl('<nav class="back"><a href="#/engineering-design-2/module/'+m.id+'">→ صفحة الوحدة '+ar(m.id)+'</a></nav>'+M37UI.hero('مراجع للمذاكرة',m.title,'الوحدة '+ar(m.id),'')+'<section class="ed2-reference">'+'<p class="note">المراجع دي منفصلة عن بنك الأسئلة. ما بتتحسب درجات وما بتظهر في الاختبار.</p>'+refs+supplement+'</section>'),title:'مراجع الوحدة '+ar(m.id),mount:function(){focusStudyHeading(document.querySelector('.ed2-reference'));}};
   }
   /* a lesson's practice sets open on their own page */
   function pLink(m, i, part, label, n){
@@ -312,7 +310,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     var label = LABELS[part];
     return '<nav class="back"><a href="#/engineering-design-2/module/' + m.id + '/lesson/' + (i + 1) + '">→ الدرس ' + ar(i+1) + ' · ' + en(l.en) + '</a></nav>' +
       '<section><h2>' + label + '</h2>' + ARL(l.ar) +
-      '<p class="note">الدرس ' + ar(i+1) + ' · الوحدة ' + ar(m.id) + ': ' + en(m.title) + '</p>' + (m.notFinal?NOTE:'') + runIntro(m, i, part) + '</section>';
+      '<p class="note">الدرس ' + ar(i+1) + ' · الوحدة ' + ar(m.id) + ': ' + en(m.title) + '</p>' + runIntro(m, i, part) + '</section>';
   }
   function moduleView(m){
     var bank=reviewed(m.id);
@@ -334,7 +332,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       (hasContent(m) ? (function(){ var p = loadP(), at = getAttempts()[m.id], eb = p['E' + m.id] != null ? '<span class="badge ready">أفضل نتيجة: ' + M37UI.pct(p['E' + m.id]) + '</span>' : '';
         return '<p><a class="btn" href="#/engineering-design-2/fullquiz/' + m.id + '">اختبار الوحدة (' + M37UI.questions(FQ_N) + ' · ' + ar(FQ_MIN) + ' دقيقة)</a> ' + eb + '</p>' + ((at && at.order && Date.now() < at.endsAt) ? '<p><a href="#/engineering-design-2/fullquiz/' + m.id + '">واصل الاختبار الجاري</a></p>' : ''); })() : '') +
       '<div class="ar ar-box" dir="rtl" lang="ar">' + esc(m.ar) + '</div>' +
-      (m.notFinal ? NOTE : '') + (bank?'<div class="ed2-bank-actions"><a class="btn ghost" href="'+bankPath(m)+'">تصفّح بنك الأسئلة</a>'+(bank.references?.length||bank.supplement?.length?'<a class="btn ghost" href="'+refPath(m)+'">مراجع للمذاكرة</a>':'')+'</div>':'')+'</section>' + lessons;
+      (bank?'<div class="ed2-bank-actions"><a class="btn ghost" href="'+bankPath(m)+'">تصفّح بنك الأسئلة</a>'+(bank.references?.length||bank.supplement?.length?'<a class="btn ghost" href="'+refPath(m)+'">مراجع للمذاكرة</a>':'')+'</div>':'')+'</section>' + lessons;
   }
   function rtl(body){return '<div class="site-route" dir="rtl" lang="ar">'+body+'</div>';}
   return {

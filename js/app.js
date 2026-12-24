@@ -64,7 +64,7 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2'||subj.id==='engineering-economics';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){

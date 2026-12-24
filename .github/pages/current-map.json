@@ -227,6 +227,16 @@
       "source": "data/subjects/engineering-design-2/reviewed.js"
     },
     {
+      "path": "data/subjects/engineering-economics.js",
+      "mime": "text/javascript; charset=utf-8",
+      "source": "data/subjects/engineering-economics.js"
+    },
+    {
+      "path": "data/subjects/engineering-economics/lectures.js",
+      "mime": "text/javascript; charset=utf-8",
+      "source": "data/subjects/engineering-economics/lectures.js"
+    },
+    {
       "path": "data/subjects/heat-mass-transfer/mcq-bank.js",
       "mime": "application/javascript; charset=utf-8",
       "source": "data/subjects/heat-mass-transfer/mcq-bank.js"

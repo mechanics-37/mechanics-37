@@ -901,3 +901,33 @@ footer[dir=rtl] .latin{text-align:right;unicode-bidi:isolate}
 .m37hub .ed2-run :is(.q-question,.q-score)[tabindex="-1"],.m37hub .ed2-run .ed2-next{scroll-margin-top:85px}
 .m37hub .ed2-practice-feedback{margin:4px 0 0}
 .m37hub .ed2-practice-feedback:empty{margin:0}
+
+/* Engineering Economics reuses the site's cards, lesson bank and quiz controls. */
+.m37hub .ec-route .ec-heading{direction:ltr;text-align:start;overflow-wrap:break-word;margin-block-end:.25rem}
+.m37hub .ec-route .ec-sub{font-size:.88rem;line-height:1.6;color:var(--muted);margin:.1rem 0 .65rem}
+.m37hub .ec-route .ec-course-card .ec-heading{margin-block:.5rem .15rem}
+.m37hub .ec-note{padding:clamp(12px,2.3vw,24px);border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-block:14px}
+.m37hub .ec-note p,.m37hub .ec-note li{line-height:1.75}
+.m37hub .ec-note ol{padding-inline-start:1.45rem}
+.m37hub .ec-note li+li{margin-block-start:.45rem}
+.m37hub .ec-example{margin-block:1rem;padding:12px;border-inline-start:3px solid var(--gold-bright);border-radius:6px;background:var(--gold-tint)}
+.m37hub .ec-answer{margin-block-end:0}
+.m37hub .ec-formula{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
+.m37hub .ec-sets{list-style:none;padding:0;margin:0}
+.m37hub .ec-sets>li{border-top:1px solid var(--line);padding-block:12px}
+.m37hub .ec-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:10px}
+.m37hub .ec-route .ed2-filter button{min-height:44px}
+.m37hub .ec-route .ed2-bank-items p{overflow-wrap:break-word}
+.m37hub .ec-jump{font:inherit;min-height:44px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;color:var(--gold-deep);background:var(--surface);text-align:start;cursor:pointer}
+.m37hub .ec-jump .ec-sub{display:block;margin-inline-start:0}
+.m37hub .ec-factor>summary{cursor:pointer;font-weight:700;color:var(--gold-deep);padding-block:4px}
+.m37hub .ec-factor dl{margin-block-end:0}
+.m37hub .ec-factor dl>div{display:grid;grid-template-columns:minmax(5.75rem,auto) 1fr;gap:12px;border-top:1px solid var(--line);padding-block:7px}
+.m37hub .ec-factor dt{font-weight:700}
+.m37hub .ec-factor dd{margin:0}
+.m37hub .ec-route [id^=ec-topic-]{scroll-margin-block-start:5rem}
+.m37hub .ec-choices{display:grid;gap:8px;margin-block:10px}
+.m37hub .ec-choices .q-opt{width:100%;min-height:44px}
+.m37hub .ec-choices .q-opt.ok{border-color:#18834c;background:var(--gold-tint);opacity:1}
+.m37hub .ec-choices .q-opt.bad{border-color:#b23e36;opacity:1}
+.m37hub .ec-note .q-result{text-align:start}
