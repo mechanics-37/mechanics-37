@@ -13,7 +13,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "404.html",
+      "source": "src/site/404.html",
       "original": "404.html",
       "served": true,
       "git_mode": "100644",
@@ -485,7 +485,7 @@
       "mime": "application/javascript; charset=utf-8"
     },
     {
-      "source": "heat-exam-worked.html",
+      "source": "src/shared/redirects/heat-exam-worked.html",
       "original": "heat-exam-worked.html",
       "served": true,
       "git_mode": "100644",
@@ -501,7 +501,7 @@
       "mime": "text/css; charset=utf-8"
     },
     {
-      "source": "heat-exam.html",
+      "source": "src/shared/redirects/heat-exam.html",
       "original": "heat-exam.html",
       "served": true,
       "git_mode": "100644",
@@ -733,7 +733,7 @@
       "mime": "application/javascript; charset=utf-8"
     },
     {
-      "source": "index.html",
+      "source": "src/site/index.html",
       "original": "index.html",
       "served": true,
       "git_mode": "100644",
@@ -853,7 +853,7 @@
       "mime": "application/javascript; charset=utf-8"
     },
     {
-      "source": "lecture-1-lesson-1.html",
+      "source": "src/shared/redirects/lecture-1-lesson-1.html",
       "original": "lecture-1-lesson-1.html",
       "served": true,
       "git_mode": "100644",
@@ -861,7 +861,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-1-lesson-2.html",
+      "source": "src/shared/redirects/lecture-1-lesson-2.html",
       "original": "lecture-1-lesson-2.html",
       "served": true,
       "git_mode": "100644",
@@ -869,7 +869,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-1-lesson-3.html",
+      "source": "src/shared/redirects/lecture-1-lesson-3.html",
       "original": "lecture-1-lesson-3.html",
       "served": true,
       "git_mode": "100644",
@@ -877,7 +877,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-1-lesson-4.html",
+      "source": "src/shared/redirects/lecture-1-lesson-4.html",
       "original": "lecture-1-lesson-4.html",
       "served": true,
       "git_mode": "100644",
@@ -885,7 +885,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-1-lesson-5.html",
+      "source": "src/shared/redirects/lecture-1-lesson-5.html",
       "original": "lecture-1-lesson-5.html",
       "served": true,
       "git_mode": "100644",
@@ -893,7 +893,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-1-questions.html",
+      "source": "src/shared/redirects/lecture-1-questions.html",
       "original": "lecture-1-questions.html",
       "served": true,
       "git_mode": "100644",
@@ -901,7 +901,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-1.html",
+      "source": "src/shared/redirects/lecture-1.html",
       "original": "lecture-1.html",
       "served": true,
       "git_mode": "100644",
@@ -909,7 +909,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-2-lesson-1.html",
+      "source": "src/shared/redirects/lecture-2-lesson-1.html",
       "original": "lecture-2-lesson-1.html",
       "served": true,
       "git_mode": "100644",
@@ -917,7 +917,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-2-lesson-2.html",
+      "source": "src/shared/redirects/lecture-2-lesson-2.html",
       "original": "lecture-2-lesson-2.html",
       "served": true,
       "git_mode": "100644",
@@ -925,7 +925,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-2-lesson-3.html",
+      "source": "src/shared/redirects/lecture-2-lesson-3.html",
       "original": "lecture-2-lesson-3.html",
       "served": true,
       "git_mode": "100644",
@@ -933,7 +933,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-2-lesson-4.html",
+      "source": "src/shared/redirects/lecture-2-lesson-4.html",
       "original": "lecture-2-lesson-4.html",
       "served": true,
       "git_mode": "100644",
@@ -941,7 +941,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-2-lesson-5.html",
+      "source": "src/shared/redirects/lecture-2-lesson-5.html",
       "original": "lecture-2-lesson-5.html",
       "served": true,
       "git_mode": "100644",
@@ -957,7 +957,7 @@
       "mime": "text/css; charset=utf-8"
     },
     {
-      "source": "lecture-2-questions.html",
+      "source": "src/shared/redirects/lecture-2-questions.html",
       "original": "lecture-2-questions.html",
       "served": true,
       "git_mode": "100644",
@@ -965,7 +965,7 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "source": "lecture-2.html",
+      "source": "src/shared/redirects/lecture-2.html",
       "original": "lecture-2.html",
       "served": true,
       "git_mode": "100644",
@@ -989,7 +989,7 @@
       "mime": "application/json; charset=utf-8"
     },
     {
-      "source": "matlab.html",
+      "source": "src/shared/redirects/matlab.html",
       "original": "matlab.html",
       "served": true,
       "git_mode": "100644",

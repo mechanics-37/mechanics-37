@@ -18,7 +18,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "045c3c633b659cd7ef30a30744097f78043600ac64f1bf450517b5a60bb1023b",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/site/404.html"
     },
     {
       "source": "README.md",
@@ -490,7 +491,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "29ac3a1a0c150001dd0e67da152bbed629a4a9e55bd5e89797973c576d96da94",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/heat-exam-worked.html"
     },
     {
       "source": "src/subjects/heat-mass-transfer/legacy/heat-exam.css",
@@ -506,7 +508,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "29ac3a1a0c150001dd0e67da152bbed629a4a9e55bd5e89797973c576d96da94",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/heat-exam.html"
     },
     {
       "source": "src/subjects/heat-mass-transfer/legacy/heat-exam.js",
@@ -738,7 +741,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "f15ad3d0d56f3a01cf1a5bd1f29f9aca76a785bb4cd94eefc1b6673a74bc55e0",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/site/index.html"
     },
     {
       "source": "js/app.js",
@@ -858,7 +862,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1-lesson-1.html"
     },
     {
       "source": "lecture-1-lesson-2.html",
@@ -866,7 +871,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1-lesson-2.html"
     },
     {
       "source": "lecture-1-lesson-3.html",
@@ -874,7 +880,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1-lesson-3.html"
     },
     {
       "source": "lecture-1-lesson-4.html",
@@ -882,7 +889,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1-lesson-4.html"
     },
     {
       "source": "lecture-1-lesson-5.html",
@@ -890,7 +898,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1-lesson-5.html"
     },
     {
       "source": "lecture-1-questions.html",
@@ -898,7 +907,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1-questions.html"
     },
     {
       "source": "lecture-1.html",
@@ -906,7 +916,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "bc3441e067d8a015e2f2298ec8046f517116565d7a4069a91e40d8b154c6ffa6",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-1.html"
     },
     {
       "source": "lecture-2-lesson-1.html",
@@ -914,7 +925,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2-lesson-1.html"
     },
     {
       "source": "lecture-2-lesson-2.html",
@@ -922,7 +934,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2-lesson-2.html"
     },
     {
       "source": "lecture-2-lesson-3.html",
@@ -930,7 +943,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2-lesson-3.html"
     },
     {
       "source": "lecture-2-lesson-4.html",
@@ -938,7 +952,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2-lesson-4.html"
     },
     {
       "source": "lecture-2-lesson-5.html",
@@ -946,7 +961,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2-lesson-5.html"
     },
     {
       "source": "src/subjects/heat-mass-transfer/legacy/lecture-2-lesson.css",
@@ -962,7 +978,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2-questions.html"
     },
     {
       "source": "lecture-2.html",
@@ -970,7 +987,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/lecture-2.html"
     },
     {
       "source": "src/subjects/heat-mass-transfer/legacy/lecture-2.js",
@@ -994,7 +1012,8 @@
       "served": true,
       "git_mode": "100644",
       "sha256": "a98d1ba39be48c89c9de6d9930778a93c935758ebe44167871ebdae21758a284",
-      "mime": "text/html; charset=utf-8"
+      "mime": "text/html; charset=utf-8",
+      "tidy_source": "src/shared/redirects/matlab.html"
     },
     {
       "source": "version.json",

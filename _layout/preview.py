@@ -7,7 +7,11 @@ import subprocess
 
 SOURCE = Path(__file__).resolve().parents[1]
 MAP = json.loads((SOURCE / '_layout/path-map.json').read_text())
-STAMP_INPUTS = {'index.html', '404.html', 'manifest.json', 'version.json'}
+PUBLISHER_CONTROLS = {
+    '.github/pages/assemble.py', '.github/pages/current-map.json', '.github/pages/current-receipt.json',
+    '.github/pages/default-pages.css', '.github/pages/verify_tar.py', '.github/workflows/project-pages.yml',
+}
+LEGACY_CSS = 'assets/css/style.css'
 
 def git(*args):
     return subprocess.check_output(['git', '-C', str(SOURCE), *args])
@@ -31,7 +35,7 @@ def main():
     modes = {row.split(b'\t')[1].decode(): row.split()[0].decode() for row in git('ls-files', '-sz').split(b'\0') if row}
     files = MAP['files']
     assert len(files) == 125 and len(set(f['source'] for f in files)) == len(set(f['original'] for f in files)) == 125
-    assert {name for name in modes if not name.startswith('_layout/')} == {f['source'] for f in files}, 'unreviewed source paths'
+    assert {name for name in modes if not name.startswith('_layout/')} == {f['source'] for f in files} | PUBLISHER_CONTROLS, 'unreviewed source paths'
     payload = {}
     for f in files:
         src = SOURCE / f['source']
@@ -44,6 +48,7 @@ def main():
         else:
             assert f['original'] == f['source'] == '.github/workflows/stamp.yml'
     assert len(payload) == 124
+    payload[safe(LEGACY_CSS)] = (SOURCE / '.github/pages/default-pages.css').read_bytes()
     out.mkdir(parents=True)
     for name, data in payload.items():
         dest = out / name
@@ -51,7 +56,7 @@ def main():
         with dest.open('xb') as handle:
             handle.write(data)
         dest.chmod(0o644)
-    print(f'Source {git("rev-parse", "HEAD").decode().strip()}: 124 exact URLs; private stamp workflow excluded')
+    print(f'Source {git("rev-parse", "HEAD").decode().strip()}: 125 exact URLs; private stamp workflow excluded')
 
 if __name__ == '__main__':
     main()
