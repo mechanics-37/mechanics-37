@@ -6,7 +6,7 @@ on:
         description: Exact approved site tree to publish
         required: true
         type: choice
-        options: [seed, organized, recovery]
+        options: [seed, organized, recovery, tidy]
       expected_main:
         description: Exact main commit running this publisher
         required: true
@@ -45,9 +45,10 @@ jobs:
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
           [[ "$PRIOR_DEPLOYMENT" =~ ^[1-9][0-9]+$ ]]
-          [[ "$PHASE" == seed || "$PHASE" == organized || "$PHASE" == recovery ]]
+          [[ "$PHASE" == seed || "$PHASE" == organized || "$PHASE" == recovery || "$PHASE" == tidy ]]
           printf 'artifact=mechanics-pages-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Read the exact pinned source from its operational ref
+        if: inputs.phase != 'tidy'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.phase == 'organized' && 'refs/heads/review/layout-organized-30247040' || 'refs/heads/rollback-before-layout-4463f6c' }}
@@ -61,8 +62,10 @@ jobs:
           set -euo pipefail
           expected=4463f6c64e847589726fe73288e38fab506284f0
           if [[ "$PHASE" == organized ]]; then expected=3024704087b442cb11c4a57d58b8dfde08c94d1e; fi
-          [[ "$(git -C pinned-input rev-parse HEAD)" == "$expected" ]]
-          python3 -I .github/pages/assemble.py --source-repo pinned-input --revision "$expected" --phase "$PHASE" --output "$RUNNER_TEMP/site"
+          source=pinned-input
+          if [[ "$PHASE" == tidy ]]; then expected="$GITHUB_SHA"; source=.; fi
+          [[ "$(git -C "$source" rev-parse HEAD)" == "$expected" ]]
+          python3 -I .github/pages/assemble.py --source-repo "$source" --revision "$expected" --phase "$PHASE" --output "$RUNNER_TEMP/site"
       - name: Upload the checked publication tree
         id: uploaded
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
