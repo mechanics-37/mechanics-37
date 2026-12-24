@@ -227,11 +227,6 @@
       "source": "data/subjects/engineering-design-2/reviewed.js"
     },
     {
-      "path": "data/subjects/heat-mass-transfer.js",
-      "mime": "application/javascript; charset=utf-8",
-      "source": "data/subjects/heat-mass-transfer.js"
-    },
-    {
       "path": "data/subjects/heat-mass-transfer/mcq-bank.js",
       "mime": "application/javascript; charset=utf-8",
       "source": "data/subjects/heat-mass-transfer/mcq-bank.js"
@@ -245,11 +240,6 @@
       "path": "data/subjects/heat-mass-transfer/mcq-view.js",
       "mime": "application/javascript; charset=utf-8",
       "source": "data/subjects/heat-mass-transfer/mcq-view.js"
-    },
-    {
-      "path": "data/subjects/heat-mass-transfer/module1.js",
-      "mime": "application/javascript; charset=utf-8",
-      "source": "data/subjects/heat-mass-transfer/module1.js"
     },
     {
       "path": "data/subjects/matlab.js",
@@ -297,29 +287,14 @@
       "source": "data/subjects/matlab/trainer-data.js"
     },
     {
-      "path": "heat-exam-data.js",
-      "mime": "application/javascript; charset=utf-8",
-      "source": "src/subjects/heat-mass-transfer/legacy/heat-exam-data.js"
-    },
-    {
       "path": "heat-exam-worked.html",
       "mime": "text/html; charset=utf-8",
       "heat_redirect": ""
     },
     {
-      "path": "heat-exam.css",
-      "mime": "text/css; charset=utf-8",
-      "source": "src/subjects/heat-mass-transfer/legacy/heat-exam.css"
-    },
-    {
       "path": "heat-exam.html",
       "mime": "text/html; charset=utf-8",
       "heat_redirect": ""
-    },
-    {
-      "path": "heat-exam.js",
-      "mime": "application/javascript; charset=utf-8",
-      "source": "src/subjects/heat-mass-transfer/legacy/heat-exam.js"
     },
     {
       "path": "hx2-book-cross.webp",
@@ -450,11 +425,6 @@
       "path": "icon.svg",
       "mime": "image/svg+xml",
       "source": "icon.svg"
-    },
-    {
-      "path": "identity.js",
-      "mime": "application/javascript; charset=utf-8",
-      "source": "src/shared/legacy/identity.js"
     },
     {
       "path": "index.html",
@@ -592,11 +562,6 @@
       "heat_redirect": "/module/2"
     },
     {
-      "path": "lecture-2-lesson.css",
-      "mime": "text/css; charset=utf-8",
-      "source": "src/subjects/heat-mass-transfer/legacy/lecture-2-lesson.css"
-    },
-    {
       "path": "lecture-2-questions.html",
       "mime": "text/html; charset=utf-8",
       "heat_redirect": "/module/2"
@@ -605,11 +570,6 @@
       "path": "lecture-2.html",
       "mime": "text/html; charset=utf-8",
       "heat_redirect": "/module/2"
-    },
-    {
-      "path": "lecture-2.js",
-      "mime": "application/javascript; charset=utf-8",
-      "source": "src/subjects/heat-mass-transfer/legacy/lecture-2.js"
     },
     {
       "path": "manifest.json",

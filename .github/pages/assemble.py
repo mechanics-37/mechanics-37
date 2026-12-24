@@ -28,7 +28,7 @@ def build(source):
     mapping = json.loads((CONTROL/'current-map.json').read_text())
     need(mapping['base_path']==PROJECT, 'wrong project scope')
     rows = mapping['files']
-    need(len(rows)==len({x['path'] for x in rows})==125, 'expected 125 unique public paths')
+    need(len(rows)==len({x['path'] for x in rows})==117, 'expected 117 unique public paths')
     modes = {}
     for row in subprocess.check_output(['git','-C',str(source),'ls-files','-sz']).split(b'\0'):
         if row:

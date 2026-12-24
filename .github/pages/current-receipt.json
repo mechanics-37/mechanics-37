@@ -272,12 +272,6 @@
       "mime": "application/javascript; charset=utf-8"
     },
     {
-      "path": "data/subjects/heat-mass-transfer.js",
-      "bytes": 60366,
-      "sha256": "31e27de07923dc8acdea0b5318809ea552d5e52f39b0ed3479d07e10398c71d2",
-      "mime": "application/javascript; charset=utf-8"
-    },
-    {
       "path": "data/subjects/heat-mass-transfer/mcq-bank.js",
       "bytes": 156031,
       "sha256": "89cf7d00491d0fd14075942c20aa0edf743876810864793cc3494ac62fa94847",
@@ -293,12 +287,6 @@
       "path": "data/subjects/heat-mass-transfer/mcq-view.js",
       "bytes": 18419,
       "sha256": "b6e8107186909974eb9eb7bb8d46fa2c18b28f6ce4f74c6e1ea3e35a662a57d1",
-      "mime": "application/javascript; charset=utf-8"
-    },
-    {
-      "path": "data/subjects/heat-mass-transfer/module1.js",
-      "bytes": 118461,
-      "sha256": "811e95e1982461be68df06e8c16b8018c21ded8d3ae17b7433fd0afcb44ea2e5",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -356,34 +344,16 @@
       "mime": "application/javascript; charset=utf-8"
     },
     {
-      "path": "heat-exam-data.js",
-      "bytes": 36504,
-      "sha256": "c6f3538931adb27ee2df0e5a9a622c26156f31c96d336913238fd395a914aa30",
-      "mime": "application/javascript; charset=utf-8"
-    },
-    {
       "path": "heat-exam-worked.html",
       "bytes": 502,
       "sha256": "29ac3a1a0c150001dd0e67da152bbed629a4a9e55bd5e89797973c576d96da94",
       "mime": "text/html; charset=utf-8"
     },
     {
-      "path": "heat-exam.css",
-      "bytes": 10479,
-      "sha256": "8fe27ad4f4d39b269eb96a79d5ce764047327192ab86eeda2073dd4b3aa8b085",
-      "mime": "text/css; charset=utf-8"
-    },
-    {
       "path": "heat-exam.html",
       "bytes": 502,
       "sha256": "29ac3a1a0c150001dd0e67da152bbed629a4a9e55bd5e89797973c576d96da94",
       "mime": "text/html; charset=utf-8"
-    },
-    {
-      "path": "heat-exam.js",
-      "bytes": 19850,
-      "sha256": "19744f5189ba06d3000c9c26436fcacff3cc4f7f17b1ad8c8378df21e1785058",
-      "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "hx2-book-cross.webp",
@@ -540,12 +510,6 @@
       "bytes": 41817,
       "sha256": "244f04b69f823a2af01fec222ee27c7eaa9c42499f1e5c884f6b3b9720531bb3",
       "mime": "image/svg+xml"
-    },
-    {
-      "path": "identity.js",
-      "bytes": 223,
-      "sha256": "cb985545974708688a73e7588f1ec49eead412e4ce810b5671175a392242c814",
-      "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "index.html",
@@ -710,12 +674,6 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "path": "lecture-2-lesson.css",
-      "bytes": 16456,
-      "sha256": "c6f6d8dfdc6e1dd3bd555f912d7c5dd5fc9bf8d4b875c35ff3067fc5d65c7be3",
-      "mime": "text/css; charset=utf-8"
-    },
-    {
       "path": "lecture-2-questions.html",
       "bytes": 520,
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
@@ -726,12 +684,6 @@
       "bytes": 520,
       "sha256": "0a646040eeaf2e16932fc4eb0a0c75adc71c8702e4bd8ccb3cee689071caf402",
       "mime": "text/html; charset=utf-8"
-    },
-    {
-      "path": "lecture-2.js",
-      "bytes": 22783,
-      "sha256": "a36bf1dad3f830861346c7e0543a82cb77e0faa21c0177e05ad36b31120ab8a5",
-      "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "manifest.json",
