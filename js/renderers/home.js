@@ -180,6 +180,7 @@ function initHome(){
 
   /* ---- Finals countdown badge (top bar): whole-day count, refreshed while the app stays open ---- */
   var finalDay = new Date(2027, 0, 23);
+  var alternateDay = new Date(2027, 2, 14);
   function updateBadge(){
     var b = document.getElementById("count-badge");
     if (!b) return;
@@ -187,13 +188,16 @@ function initHome(){
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var days = Math.round((finalDay - today) / 86400000);
     if (days < 0) days = 0;
-    if (b.getAttribute("data-days") === String(days)) return;
+    var alternateDays = Math.max(0, Math.round((alternateDay - today) / 86400000));
+    if (b.getAttribute("data-days") === String(days) &&
+        b.getAttribute("data-alternate-days") === String(alternateDays)) return;
     b.setAttribute("data-days", String(days));
+    b.setAttribute("data-alternate-days", String(alternateDays));
     b.setAttribute("aria-label", "الفاينل بعد " + toAr(days) + " يوماً");
-    /* The number sits in a small reel: briefly glitches from the live count to one month later, then back (CSS only). */
+    /* The number sits in a small reel: uses the existing glitch to show the alternate date count (visual only). */
     b.innerHTML = '<span aria-hidden="true">الفاينل بعد </span>' +
       '<span class="cd-num" aria-hidden="true"><span class="cd-reel">' +
-      '<i>' + toAr(days) + '</i><i>' + toAr(days + 30) + '</i>' +
+      '<i>' + toAr(days) + '</i><i>' + toAr(alternateDays) + '</i>' +
       '</span></span><span aria-hidden="true"> يوماً</span>';
   }
   updateBadge();
