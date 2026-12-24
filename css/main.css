@@ -930,4 +930,9 @@ footer[dir=rtl] .latin{text-align:right;unicode-bidi:isolate}
 .m37hub .ec-choices .q-opt{width:100%;min-height:44px}
 .m37hub .ec-choices .q-opt.ok{border-color:#18834c;background:var(--gold-tint);opacity:1}
 .m37hub .ec-choices .q-opt.bad{border-color:#b23e36;opacity:1}
+.m37hub .ec-bank .q-opt{margin-bottom:0;overflow-wrap:anywhere}
+.m37hub .ec-bank .ec-bank-feedback{background:var(--gold-tint);border:1px solid var(--line);border-radius:8px;margin-block-start:12px;padding:10px 12px;overflow-wrap:anywhere}
+.m37hub .ec-bank [data-ec-bank-result]{margin-block:0 6px;scroll-margin-block:90px}
+.m37hub .ec-bank [data-ec-bank-action]{min-height:44px;white-space:normal}
+
 .m37hub .ec-note .q-result{text-align:start}

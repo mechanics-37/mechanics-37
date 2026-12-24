@@ -1,10 +1,10 @@
 {
-  "version": "20261224231709-b66307a",
+  "version": "20261224234325-5230093",
   "files": [
     {
       "path": "404.html",
       "bytes": 1386,
-      "sha256": "f984c2b9920d62e3c6073eef78d78e7ecb0f041ee663aa2e0bb645f7d9c8c061",
+      "sha256": "8afcb97d6df820f1f131ad7a31af278a4bff710c53585b5edb447f605bacdd3e",
       "mime": "text/html; charset=utf-8"
     },
     {
@@ -219,8 +219,8 @@
     },
     {
       "path": "css/main.css",
-      "bytes": 67283,
-      "sha256": "b12ba5414a9f2d612140ae2647eb9529cb1ceb986d4013a1cc7665d79ffac0af",
+      "bytes": 67683,
+      "sha256": "23420693c80ffa793efd8b272e0748b1fd0ed5b893c7ac53271337bba1686b1f",
       "mime": "text/css; charset=utf-8"
     },
     {
@@ -273,8 +273,8 @@
     },
     {
       "path": "data/subjects/engineering-economics.js",
-      "bytes": 16973,
-      "sha256": "4a51c11b4be0e0945334a68f7a26b3e44f4680e288b2ad4b4fdfc4e3f021009d",
+      "bytes": 20137,
+      "sha256": "fb36222cbe65c11c05b5c586fdd002cef4ef089ddc2a4dba20392cbea9d23696",
       "mime": "text/javascript; charset=utf-8"
     },
     {
@@ -526,7 +526,7 @@
     {
       "path": "index.html",
       "bytes": 7335,
-      "sha256": "46877b90609911c3f8534174d6eb686d9c3b1df63d808213771719746877d430",
+      "sha256": "b1f73af11ed00a27f4c0335ee7093089d9ff06537ec913423e9c4e81e6674127",
       "mime": "text/html; charset=utf-8"
     },
     {
@@ -700,7 +700,7 @@
     {
       "path": "manifest.json",
       "bytes": 1039,
-      "sha256": "da37a50125fb59d8114f556fc0255fa1cfc0bc2eb2a7bfe00cc532c62d32dc1b",
+      "sha256": "6bd2f40b55055966a8f556e58dfa33445e66c87dda7bc8122b84b784eb32939b",
       "mime": "application/json; charset=utf-8"
     },
     {
@@ -712,7 +712,7 @@
     {
       "path": "version.json",
       "bytes": 37,
-      "sha256": "d33cddb067986f4b4feca36369f92fbfcc4eda8d189592f35a24a621e05ff915",
+      "sha256": "26972f724dd3504bc7713576c95c5fe13b52bc2382ccbcbe7c7255dce7b719b6",
       "mime": "application/json; charset=utf-8"
     }
   ]

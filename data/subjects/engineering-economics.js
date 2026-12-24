@@ -72,6 +72,21 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
       '<details class="ans"><summary>'+(q.reviewOnly?'أظهر سبب عدم التصحيح':'أظهر الإجابة والشرح')+'</summary><div class="ans-body">'+response+
       '<p class="ed2-feedback">'+prose(q.explanation)+'</p></div></details></article>';
   }
+  function bankQuestion(q,attempt){
+    var key=e(q.id), meta=label(q)+(q.sourceLabel?' · '+en(q.sourceLabel):'')+(q.reviewOnly?' · للمراجعة بدون درجات':'');
+    var start='<article class="qq ed2-bank-card" data-ec-origin="'+q.origin+'" data-ec-bank-item="'+key+'" aria-labelledby="ec-stem-'+key+'"><p class="ed2-bank-label">'+meta+'</p><div class="qt ed2-english" id="ec-stem-'+key+'" dir="ltr" lang="en">'+e(q.stem)+'</div>';
+    var answered=attempt!==undefined;
+    if(q.reviewOnly){
+      var options=q.choices.length?'<ol class="qo ed2-english" type="A" dir="ltr" lang="en">'+q.choices.map(function(text){return '<li>'+e(text)+'</li>';}).join('')+'</ol>':'';
+      return start+options+(answered?'<div class="ec-bank-feedback"><p data-ec-bank-result><strong>السؤال دا للمراجعة فقط.</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p></div>':'<button type="button" class="btn ghost" data-ec-bank-action="review">راجعت السؤال، ورّيني الملاحظة</button>')+'</article>';
+    }
+    var choices=q.choices.map(function(text,i){
+      var state=answered&&i===q.answer?' ok':answered&&i===attempt?' bad':'';
+      return '<button class="q-opt'+state+'" type="button" lang="en" dir="ltr" data-ec-bank-choice="'+i+'"'+(answered?' disabled':'')+'><strong>'+'ABCD'[i]+'.</strong> '+e(text)+'</button>';
+    }).join('');
+    var result=answered?'<div class="ec-bank-feedback"><p data-ec-bank-result><strong>'+(attempt===q.answer?'إجابتك صاح.':'إجابتك ما صاح. الإجابة الصحيحة: '+en('ABCD'[q.answer]))+'</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p><button type="button" class="btn ghost" data-ec-bank-action="reset">جرّب تاني</button></div>':'';
+    return start+'<div class="ec-choices" role="group" aria-label="خيارات الإجابة">'+choices+'</div>'+result+'</article>';
+  }
   function pool(mid){return mid?lectures.filter(function(m){return m.id===mid;}):lectures;}
   function rows(mid,setId,mode){
     return pool(mid).flatMap(function(m){return m.sets.filter(function(s){return !setId||s.id===setId;}).map(function(s){
@@ -91,11 +106,26 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
       '<button class="btn'+(mode==='generated'?'':' ghost')+'" type="button" data-ec-filter="generated" aria-pressed="'+(mode==='generated')+'">التدريب الإضافي <span></span></button></div>'+
       '<div class="ec-selects"><label class="ed2-lesson-select" for="ec-lecture-select">عرض حسب المحاضرة<select id="ec-lecture-select">'+lectureOptionsList+'</select></label>'+
       '<label class="ed2-lesson-select" for="ec-set-select">عرض حسب الكويز<select id="ec-set-select"'+(!mid?' disabled':'')+'>'+options(mid,sid)+'</select></label></div></div>'+
-      '<p class="note">دا عرض للمراجعة. لو داير تحل قبل ما تشوف الإجابات، افتح كويز المجموعة.</p><p class="note ec-bank-count" role="status"></p><button type="button" class="btn ghost" id="ec-alternate" hidden>شوف التدريب الإضافي</button><div class="ec-bank-list"></div></section>',
+      '<p class="note">اختار إجابتك في كل سؤال. النتيجة والشرح بظهروا بعد اختيارك.</p><p class="note ec-bank-count" role="status"></p><button type="button" class="btn ghost" id="ec-alternate" hidden>شوف التدريب الإضافي</button><div class="ec-bank-list"></div></section>',
       m?'بنك الأسئلة · '+m.title:'بنك أسئلة الاقتصاد الهندسي',function(){
         var root=document.querySelector('.ec-bank'), l=root.querySelector('#ec-lecture-select'), s=root.querySelector('#ec-set-select');
         var buttons=Array.from(root.querySelectorAll('[data-ec-filter]'));
         var status=root.querySelector('.ec-bank-count'), alternate=root.querySelector('#ec-alternate');
+        var list=root.querySelector('.ec-bank-list'), attempts=new Map(), shown=new Map();
+        list.addEventListener('click',function(event){
+          var b=event.target.closest('[data-ec-bank-choice],[data-ec-bank-action]');if(!b||b.disabled)return;
+          var card=b.closest('[data-ec-bank-item]'), key=card.dataset.ecBankItem, q=shown.get(key);if(!q)return;
+          var action=b.dataset.ecBankAction;
+          if(action==='reset'&&!q.reviewOnly){attempts.delete(key);}
+          else if(attempts.has(key)){return;}
+          else if(action==='review'&&q.reviewOnly){attempts.set(key,true);}
+          else if(!q.reviewOnly&&b.hasAttribute('data-ec-bank-choice')){attempts.set(key,Number(b.dataset.ecBankChoice));}
+          else{return;}
+          var template=document.createElement('template');template.innerHTML=bankQuestion(q,attempts.get(key));
+          var next=template.content.firstElementChild;card.replaceWith(next);
+          if(action==='reset')next.querySelector('[data-ec-bank-choice]').focus();
+          else{var result=next.querySelector('[data-ec-bank-result]');result.tabIndex=-1;result.focus();}
+        });
         function pick(next){
           if(next===mode)return;mode=next;
           buttons.forEach(function(x){var on=x.dataset.ecFilter===mode;x.classList.toggle('ghost',!on);x.setAttribute('aria-pressed',on?'true':'false');});render();
@@ -105,9 +135,10 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
           buttons.forEach(function(b,i){b.querySelector('span').textContent=ar(total(i?extra:fromSheets));});
           status.textContent=data.length?badge(total(data)):mode==='worksheet'?'ما في أسئلة من الشيتات في الاختيار دا.':'ما في تدريب إضافي في الاختيار دا. شوف أسئلة الشيتات لو متاحة.';
           alternate.hidden=mode!=='worksheet'||data.length>0||total(extra)===0;
-          root.querySelector('.ec-bank-list').innerHTML=data.map(function(row,i){
+          shown.clear();data.forEach(function(row){row.questions.forEach(function(q){shown.set(q.id,q);});});
+          list.innerHTML=data.map(function(row,i){
             return '<details class="ed2-bank-lesson" data-ec-group="'+row.lecture.id+'/'+row.set.id+'"'+(i?'':' open')+'><summary><span>'+ar(row.lecture.id)+' · '+en(row.set.title)+'</span><span class="badge wait">'+badge(row.questions.length)+'</span></summary>'+
-              '<div class="ed2-bank-items">'+subtitle(row.set.arTitle)+(row.questions.some(function(q){return !q.reviewOnly;})?'<p><a class="btn ghost" href="'+runPath(row.lecture,row.set,mode)+'">ابدأ كويز المجموعة</a></p>':'')+row.questions.map(question).join('')+'</div></details>';
+              '<div class="ed2-bank-items">'+subtitle(row.set.arTitle)+(row.questions.some(function(q){return !q.reviewOnly;})?'<p><a class="btn ghost" href="'+runPath(row.lecture,row.set,mode)+'">ابدأ كويز المجموعة</a></p>':'')+row.questions.map(function(q){return bankQuestion(q,attempts.get(q.id));}).join('')+'</div></details>';
           }).join('');
         }
         buttons.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.ecFilter);});});
