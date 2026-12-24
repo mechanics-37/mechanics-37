@@ -15,6 +15,10 @@ on:
         description: Exact previously verified live Pages deployment ID
         required: true
         type: string
+      verify_only:
+        description: Build and check the artifact without deploying it
+        type: boolean
+        default: true
 permissions: {}
 concurrency:
   group: mechanics-37-pages-publication
@@ -77,18 +81,6 @@ jobs:
           test -f "$RUNNER_TEMP/artifact-readback/artifact.tar"
           test "$(find "$RUNNER_TEMP/artifact-readback" -type f | wc -l)" -eq 1
           python3 -I .github/pages/verify_tar.py "$RUNNER_TEMP/artifact-readback/artifact.tar"
-  deploy:
-    needs: prepare
-    if: github.repository == 'mechanics-37/mechanics-37' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-      contents: read
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
-    steps:
       - name: Reject moved main or a changed live predecessor
         env:
           EXPECTED_MAIN: ${{ inputs.expected_main }}
@@ -102,6 +94,26 @@ jobs:
           test "$(api "$base/git/ref/heads/main" | jq -er .object.sha)" = "$EXPECTED_MAIN"
           test "$(api "$base/deployments?environment=github-pages&per_page=1" | jq -er '.[0].id')" = "$PRIOR_DEPLOYMENT"
           api "$base/deployments/$PRIOR_DEPLOYMENT/statuses?per_page=1" | jq -e '.[0].state=="success" and .[0].environment_url=="https://mechanics-37.github.io/mechanics-37/"'
+          curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e '.version=="20261224214109-6e92ddf"'
+  deploy:
+    needs: prepare
+    if: github.repository == 'mechanics-37/mechanics-37' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && inputs.verify_only == false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Recheck candidate identity at deploy
+        env:
+          EXPECTED_MAIN: ${{ inputs.expected_main }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
+          test "$(curl --fail --silent --show-error --max-time 12 https://api.github.com/repos/mechanics-37/mechanics-37/git/ref/heads/main | jq -er .object.sha)" = "$EXPECTED_MAIN"
           curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e '.version=="20261224214109-6e92ddf"'
       - name: Publish that one verified full artifact
         id: publish
