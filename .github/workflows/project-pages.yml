@@ -6,13 +6,17 @@ on:
         description: Exact approved site tree to publish
         required: true
         type: choice
-        options: [seed, organized, recovery, tidy]
+        options: [release, restore-audit-baseline]
       expected_main:
         description: Exact main commit running this publisher
         required: true
         type: string
       prior_deployment:
         description: Exact previously verified live Pages deployment ID
+        required: true
+        type: string
+      prior_version:
+        description: Public version of that live deployment
         required: true
         type: string
       verify_only:
@@ -45,27 +49,30 @@ jobs:
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
           [[ "$PRIOR_DEPLOYMENT" =~ ^[1-9][0-9]+$ ]]
-          [[ "$PHASE" == seed || "$PHASE" == organized || "$PHASE" == recovery || "$PHASE" == tidy ]]
+          [[ "$PHASE" == release || "$PHASE" == restore-audit-baseline ]]
           printf 'artifact=mechanics-pages-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
-      - name: Read the exact pinned source from its operational ref
-        if: inputs.phase != 'tidy'
+      - name: Check out the exact pre-fix source for recovery
+        if: inputs.phase == 'restore-audit-baseline'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ inputs.phase == 'organized' && 'refs/heads/review/layout-organized-30247040' || 'refs/heads/rollback-before-layout-4463f6c' }}
+          ref: e4e272800f9f08014a3a9f68ebcf8c407ef86d23
           path: pinned-input
-          fetch-depth: 2
           persist-credentials: false
-      - name: Assemble and compare all 125 files to the approved live receipt
+      - name: Assemble and compare all 125 files to the approved release receipt
         env:
           PHASE: ${{ inputs.phase }}
+          PRIOR_VERSION: ${{ inputs.prior_version }}
         run: |
           set -euo pipefail
-          expected=4463f6c64e847589726fe73288e38fab506284f0
-          if [[ "$PHASE" == organized ]]; then expected=3024704087b442cb11c4a57d58b8dfde08c94d1e; fi
-          source=pinned-input
-          if [[ "$PHASE" == tidy ]]; then expected="$GITHUB_SHA"; source=.; fi
-          [[ "$(git -C "$source" rev-parse HEAD)" == "$expected" ]]
-          python3 -I .github/pages/assemble.py --source-repo "$source" --revision "$expected" --phase "$PHASE" --output "$RUNNER_TEMP/site"
+          if [[ "$PHASE" == restore-audit-baseline ]]; then
+            actual=e4e272800f9f08014a3a9f68ebcf8c407ef86d23
+            test "$(git -C pinned-input rev-parse HEAD)" = "$actual"
+            python3 -I pinned-input/.github/pages/assemble.py --source-repo pinned-input --revision "$actual" --phase tidy --output "$RUNNER_TEMP/site"
+          else
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(jq -er .version version.json)" != "$PRIOR_VERSION"
+            python3 -I .github/pages/assemble.py --source-repo . --output "$RUNNER_TEMP/site"
+          fi
       - name: Upload the checked publication tree
         id: uploaded
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
@@ -79,16 +86,21 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/artifact-readback
       - name: Verify the provider-held tar
+        env:
+          PHASE: ${{ inputs.phase }}
         run: |
           set -euo pipefail
           find "$RUNNER_TEMP/artifact-readback" -mindepth 1 -type f -print
           test -f "$RUNNER_TEMP/artifact-readback/artifact.tar"
           test "$(find "$RUNNER_TEMP/artifact-readback" -type f | wc -l)" -eq 1
-          python3 -I .github/pages/verify_tar.py "$RUNNER_TEMP/artifact-readback/artifact.tar"
+          verifier=.github/pages/verify_tar.py
+          if [[ "$PHASE" == restore-audit-baseline ]]; then verifier=pinned-input/$verifier; fi
+          python3 -I "$verifier" "$RUNNER_TEMP/artifact-readback/artifact.tar"
       - name: Reject moved main or a changed live predecessor
         env:
           EXPECTED_MAIN: ${{ inputs.expected_main }}
           PRIOR_DEPLOYMENT: ${{ inputs.prior_deployment }}
+          PRIOR_VERSION: ${{ inputs.prior_version }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
@@ -98,7 +110,7 @@ jobs:
           test "$(api "$base/git/ref/heads/main" | jq -er .object.sha)" = "$EXPECTED_MAIN"
           test "$(api "$base/deployments?environment=github-pages&per_page=1" | jq -er '.[0].id')" = "$PRIOR_DEPLOYMENT"
           api "$base/deployments/$PRIOR_DEPLOYMENT/statuses?per_page=1" | jq -e '.[0].state=="success" and .[0].environment_url=="https://mechanics-37.github.io/mechanics-37/"'
-          curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e '.version=="20261224214109-6e92ddf"'
+          curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e --arg expected "$PRIOR_VERSION" '.version == $expected and ($expected | test("^[0-9]{14}-[0-9a-f]{7}$"))'
   deploy:
     needs: prepare
     if: github.repository == 'mechanics-37/mechanics-37' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && inputs.verify_only == false
@@ -111,14 +123,15 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - name: Recheck candidate identity at deploy
+      - name: Recheck candidate and predecessor version at deploy
         env:
           EXPECTED_MAIN: ${{ inputs.expected_main }}
+          PRIOR_VERSION: ${{ inputs.prior_version }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
           test "$(curl --fail --silent --show-error --max-time 12 https://api.github.com/repos/mechanics-37/mechanics-37/git/ref/heads/main | jq -er .object.sha)" = "$EXPECTED_MAIN"
-          curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e '.version=="20261224214109-6e92ddf"'
+          curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e --arg expected "$PRIOR_VERSION" '.version == $expected and ($expected | test("^[0-9]{14}-[0-9a-f]{7}$"))'
       - name: Publish that one verified full artifact
         id: publish
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
