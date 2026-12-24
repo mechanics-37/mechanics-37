@@ -6,7 +6,7 @@ on:
         description: Exact approved site tree to publish
         required: true
         type: choice
-        options: [release, restore-pre-economics, retire-heat-compatibility, restore-pre-heat-retirement, restore-audit-baseline]
+        options: [release, restore-pre-econ-bank, restore-pre-economics, retire-heat-compatibility, restore-pre-heat-retirement, restore-audit-baseline]
       expected_main:
         description: Exact main commit running this publisher
         required: true
@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
           [[ "$PRIOR_DEPLOYMENT" =~ ^[1-9][0-9]+$ ]]
-          [[ "$PHASE" == release || "$PHASE" == restore-pre-economics || "$PHASE" == retire-heat-compatibility || "$PHASE" == restore-pre-heat-retirement || "$PHASE" == restore-audit-baseline ]]
+          [[ "$PHASE" == release || "$PHASE" == restore-pre-econ-bank || "$PHASE" == restore-pre-economics || "$PHASE" == retire-heat-compatibility || "$PHASE" == restore-pre-heat-retirement || "$PHASE" == restore-audit-baseline ]]
           if [[ "$PHASE" == retire-heat-compatibility ]]; then test "$PRIOR_DEPLOYMENT" = 8831863050; fi
           printf 'artifact=mechanics-pages-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Check out the exact pre-fix source for recovery
@@ -73,6 +73,13 @@ jobs:
           ref: b66307a5dab60f13df48e3bf92539b1f7f834de0
           path: pre-econ-input
           persist-credentials: false
+      - name: Check out the exact release before interactive Economics bank
+        if: inputs.phase == 'restore-pre-econ-bank'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5230093c4b53b28aa929c36cce600b0e31dd7639
+          path: pre-bank-input
+          persist-credentials: false
       - name: Assemble and compare files to the approved release receipt
         env:
           PHASE: ${{ inputs.phase }}
@@ -83,6 +90,9 @@ jobs:
             actual=e4e272800f9f08014a3a9f68ebcf8c407ef86d23
             test "$(git -C pinned-input rev-parse HEAD)" = "$actual"
             python3 -I pinned-input/.github/pages/assemble.py --source-repo pinned-input --revision "$actual" --phase tidy --output "$RUNNER_TEMP/site"
+          elif [[ "$PHASE" == restore-pre-econ-bank ]]; then
+            test "$(git -C pre-bank-input rev-parse HEAD)" = 5230093c4b53b28aa929c36cce600b0e31dd7639
+            python3 -I pre-bank-input/.github/pages/assemble.py --source-repo pre-bank-input --output "$RUNNER_TEMP/site"
           elif [[ "$PHASE" == restore-pre-economics ]]; then
             test "$(git -C pre-econ-input rev-parse HEAD)" = b66307a5dab60f13df48e3bf92539b1f7f834de0
             python3 -I pre-econ-input/.github/pages/assemble.py --source-repo pre-econ-input --output "$RUNNER_TEMP/site"
@@ -126,6 +136,7 @@ jobs:
           if [[ "$PHASE" == restore-audit-baseline ]]; then verifier=pinned-input/$verifier; fi
           if [[ "$PHASE" == restore-pre-heat-retirement ]]; then verifier=pre-heat-input/$verifier; fi
           if [[ "$PHASE" == restore-pre-economics ]]; then verifier=pre-econ-input/$verifier; fi
+          if [[ "$PHASE" == restore-pre-econ-bank ]]; then verifier=pre-bank-input/$verifier; fi
           python3 -I "$verifier" "$RUNNER_TEMP/artifact-readback/artifact.tar"
       - name: Reject moved main or a changed live predecessor
         env:
