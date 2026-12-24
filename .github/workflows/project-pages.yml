@@ -6,7 +6,7 @@ on:
         description: Exact approved site tree to publish
         required: true
         type: choice
-        options: [release, restore-audit-baseline]
+        options: [release, retire-heat-compatibility, restore-pre-heat-retirement, restore-audit-baseline]
       expected_main:
         description: Exact main commit running this publisher
         required: true
@@ -49,7 +49,8 @@ jobs:
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
           [[ "$PRIOR_DEPLOYMENT" =~ ^[1-9][0-9]+$ ]]
-          [[ "$PHASE" == release || "$PHASE" == restore-audit-baseline ]]
+          [[ "$PHASE" == release || "$PHASE" == retire-heat-compatibility || "$PHASE" == restore-pre-heat-retirement || "$PHASE" == restore-audit-baseline ]]
+          if [[ "$PHASE" == retire-heat-compatibility ]]; then test "$PRIOR_DEPLOYMENT" = 8831863050; fi
           printf 'artifact=mechanics-pages-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Check out the exact pre-fix source for recovery
         if: inputs.phase == 'restore-audit-baseline'
@@ -58,7 +59,14 @@ jobs:
           ref: e4e272800f9f08014a3a9f68ebcf8c407ef86d23
           path: pinned-input
           persist-credentials: false
-      - name: Assemble and compare all 125 files to the approved release receipt
+      - name: Check out the exact release immediately before Heat retirement
+        if: inputs.phase == 'retire-heat-compatibility' || inputs.phase == 'restore-pre-heat-retirement'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d53716346405b89d295da1ab947ce3c04e3c04a4
+          path: pre-heat-input
+          persist-credentials: false
+      - name: Assemble and compare files to the approved release receipt
         env:
           PHASE: ${{ inputs.phase }}
           PRIOR_VERSION: ${{ inputs.prior_version }}
@@ -68,6 +76,17 @@ jobs:
             actual=e4e272800f9f08014a3a9f68ebcf8c407ef86d23
             test "$(git -C pinned-input rev-parse HEAD)" = "$actual"
             python3 -I pinned-input/.github/pages/assemble.py --source-repo pinned-input --revision "$actual" --phase tidy --output "$RUNNER_TEMP/site"
+          elif [[ "$PHASE" == restore-pre-heat-retirement || "$PHASE" == retire-heat-compatibility ]]; then
+            test "$(git -C pre-heat-input rev-parse HEAD)" = d53716346405b89d295da1ab947ce3c04e3c04a4
+            if [[ "$PHASE" == restore-pre-heat-retirement ]]; then
+              python3 -I pre-heat-input/.github/pages/assemble.py --source-repo pre-heat-input --output "$RUNNER_TEMP/site"
+            else
+              python3 -I .github/pages/verify-heat-retirement.py pre-heat-input/.github/pages/current-receipt.json .github/pages/current-receipt.json
+              test "$(jq -er .version version.json)" = "$PRIOR_VERSION"
+              # Ignore the independently pinned checkout, only inside this runner's local Git metadata.
+              printf '/pre-heat-input/\n' >> .git/info/exclude
+              python3 -I .github/pages/assemble.py --source-repo . --output "$RUNNER_TEMP/site"
+            fi
           else
             test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
             test "$(jq -er .version version.json)" != "$PRIOR_VERSION"
@@ -95,6 +114,7 @@ jobs:
           test "$(find "$RUNNER_TEMP/artifact-readback" -type f | wc -l)" -eq 1
           verifier=.github/pages/verify_tar.py
           if [[ "$PHASE" == restore-audit-baseline ]]; then verifier=pinned-input/$verifier; fi
+          if [[ "$PHASE" == restore-pre-heat-retirement ]]; then verifier=pre-heat-input/$verifier; fi
           python3 -I "$verifier" "$RUNNER_TEMP/artifact-readback/artifact.tar"
       - name: Reject moved main or a changed live predecessor
         env:
