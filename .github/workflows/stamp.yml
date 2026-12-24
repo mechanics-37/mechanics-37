@@ -1,56 +1,14 @@
-name: Stamp version on deploy
+name: Retired version stamp
 
+# No push trigger or write permission, even if the workflow is re-enabled.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
-permissions:
-  contents: write
-
-concurrency:
-  group: version-stamp
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  stamp:
-    if: "!contains(github.event.head_commit.message, 'chore: stamp version')"
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Stamp version into version.json, index.html, 404.html and manifest.json
-        run: |
-          set -e
-          V="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
-          printf '{"version":"%s"}\n' "$V" > version.json
-          sed -i -E "s/\?v=[A-Za-z0-9._-]+/?v=$V/g" index.html 404.html
-          sed -i -E "s/window\.M37_VERSION=\"[^\"]*\"/window.M37_VERSION=\"$V\"/" index.html
-          sed -i -E "s#\"(icon[-a-z0-9]*\.(svg|png))(\?v=[A-Za-z0-9._-]+)?\"#\"\1?v=$V\"#g" manifest.json
-          echo "stamped $V"
-      - name: Commit the stamp
-        run: |
-          set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3; do
-            git add version.json index.html 404.html manifest.json
-            if git diff --cached --quiet; then
-              echo "already stamped; nothing to do"
-              exit 0
-            fi
-            git commit -m "chore: stamp version $(jq -r .version version.json) [skip ci]"
-            if git push; then
-              echo "pushed stamp"
-              exit 0
-            fi
-            echo "push rejected on attempt $i; main moved, re-syncing and re-stamping"
-            git reset --hard HEAD~1
-            git fetch origin main
-            git reset --hard origin/main
-            V="$(date -u +%Y%m%d%H%M%S)-$(git rev-parse --short=7 HEAD)"
-            printf '{"version":"%s"}\n' "$V" > version.json
-            sed -i -E "s/\?v=[A-Za-z0-9._-]+/?v=$V/g" index.html 404.html
-            sed -i -E "s/window\.M37_VERSION=\"[^\"]*\"/window.M37_VERSION=\"$V\"/" index.html
-            sed -i -E "s#\"(icon[-a-z0-9]*\.(svg|png))(\?v=[A-Za-z0-9._-]+)?\"#\"\1?v=$V\"#g" manifest.json
-          done
-          echo "could not push stamp after 3 attempts"
-          exit 1
+      - name: Point maintainers to the manual publisher
+        run: echo "Retired. Publish through Publish verified Mechanics 37 site."
