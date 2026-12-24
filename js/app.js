@@ -259,8 +259,13 @@ function route(){
     if(token!==routeVersion)return;
     var data=window['M37_SUBJECT_'+entry.id.toUpperCase().replace(/-/g,'_')];
     if(!data||!data.sections){showLoadError();return;}
-    if(entry.id==='matlab')hydrateMatlabContent();
-    routeSubject(Object.assign({},entry,data),parts.slice(1));
+    try{
+      if(entry.id==='matlab')hydrateMatlabContent();
+      routeSubject(Object.assign({},entry,data),parts.slice(1));
+    }catch(err){
+      console.error('Course view could not start',err);
+      showLoadError();
+    }
   }
   function showLoadError(){
     if(token!==routeVersion)return;

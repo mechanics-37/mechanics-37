@@ -43,7 +43,7 @@ var M37CourseMeta=(function(){
     }
     return [];
   }
-  return {progress:progress,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,designReady:function(n){return designReady.indexOf(n)>=0;},matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
+  return {progress:progress,designParts:Object.freeze(designParts),designModuleProgress:designModuleProgress,designReady:function(n){return designReady.indexOf(n)>=0;},designAvailable:function(){return designReady.length;},designTotal:design.length,matlabQuestions:function(id){return matlab[id-1]||0;},matlabAvailable:function(){return matlab.filter(function(n,i){return n&&!matlabLectureLock(i+1);}).length;},matlabTotal:matlab.length};
 })();
 var M37CourseLoader=(function(){
   var scripts=new Map(), complete=new Set();
@@ -74,13 +74,26 @@ var M37CourseLoader=(function(){
     var promise=new Promise(function(resolve,reject){
       var el=document.createElement('script');
       el.async=false;el.src=path+'?v='+encodeURIComponent(window.M37_VERSION);
-      el.onload=function(){complete.add(path);resolve();};
-      el.onerror=function(){scripts.delete(path);el.remove();reject(new Error('Could not load '+path));};
+      var failure=null;
+      function evaluateError(e){
+        if(e.filename===el.src)failure=e.error||new Error(e.message||('Could not evaluate '+path));
+      }
+      function finish(err){
+        window.removeEventListener('error',evaluateError);
+        if(err){
+          complete.delete(path);scripts.delete(path);el.remove();reject(err);return;
+        }
+        complete.add(path);resolve();
+      }
+      // A same-origin script can throw even though its element later fires load.
+      window.addEventListener('error',evaluateError);
+      el.onload=function(){finish(failure);};
+      el.onerror=function(){finish(failure||new Error('Could not load '+path));};
       document.head.appendChild(el);
     });scripts.set(path,promise);return promise;
   }
   function ready(id,parts){return plan(id,parts).every(function(path){return complete.has(path);});}
-  function load(id,parts){return Promise.all(plan(id,parts).map(script));}
+  function load(id,parts){return plan(id,parts).reduce(function(queue,path){return queue.then(function(){return script(path);});},Promise.resolve());}
   function prefetchedRoute(){
     var parts=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
     if(/^(m|practice|exam|quiz|cheatsheet)$/.test(parts[0]||''))parts=['matlab',parts[0]==='m'?'module':parts[0]].concat(parts.slice(1));

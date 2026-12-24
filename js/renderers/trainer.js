@@ -226,7 +226,8 @@ function showCard(){
   flipped=false;
   var c = cardDeck[cardIx];
   stage('<div class="cat-tag">'+LEC_AR[c.m]+' — بطاقة '+uiNumber(cardIx+1)+' من '+uiNumber(cardDeck.length)+'</div>'+
-    '<section class="tr-flip" onclick="M37Trainer.flipCard()" id="trFlip">'+
+    '<section class="tr-flip" id="trFlip">'+
+      '<button type="button" class="tr-flip-button" onclick="M37Trainer.flipCard()" aria-label="اقلب البطاقة لقراءة الشرح"></button>'+
       kindTag(c)+
       '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
       example(c)+
@@ -265,6 +266,7 @@ function flipCard(){
     '<button class="btn" onclick="M37Trainer.cardKnow(true)">عارفو</button>'+
     '<button class="btn ghost" onclick="M37Trainer.cardKnow(false)">ما عارفو</button>'+
     '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطي</button>';
+  document.getElementById('trCardBtns').querySelector('button').focus();
 }
 function cardKnow(ok){
   if(!flipped || cardLocked()) return;

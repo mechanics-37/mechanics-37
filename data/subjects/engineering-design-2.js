@@ -294,7 +294,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     }).join('');
     var supplement=(bank.supplement||[]).map(function(url){
       var verified;try{verified=new URL(url);}catch(_){return '';}
-      var label={'www.skf.com':'SKF: Static load selection','help.autodesk.com':'Autodesk Inventor: Bearing calculation'}[verified.hostname];
+      var label={'www.skf.com':'SKF: Static load selection','www.jtekt.co.jp':'JTEKT / Koyo: Dynamic equivalent bearing load'}[verified.hostname];
       if(verified.protocol!=='https:'||!label||verified.username||verified.password)return '';
       return '<p><a class="btn ghost" href="'+esc(verified.href).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">'+en(label)+'</a></p>';
     }).join('');

@@ -1,5 +1,5 @@
-# Mechanics 37 source layout
+# Source layout
 
-The repository is organized for editing. GitHub Pages publishes a separate copy with the original paths. Heat and Mass Transfer figures and helpers live under `src/subjects/heat-mass-transfer/`. The home and custom error page live in `src/site/`. The 17 old HTML redirect sources live in `src/shared/redirects/`. The public still gets every page at its existing address. Do not serve the repository root directly.
+Do not serve this checkout directly. `src/site/` holds the app shell and custom error page; `src/shared/redirects/` holds the Heat redirect template and the MATLAB redirect; `src/subjects/` holds course assets. The only publication map is `.github/pages/current-map.json`. Every public path is explicit there.
 
-From a clean checkout, run `python3 -I _layout/preview.py --out /tmp/m37-preview` to build a local copy with all 125 reviewed files. The preview does not publish. The production workflow checks the exact public file list and bytes before it deploys. A future change to a public file needs a new reviewed release receipt.
+From a clean checkout, run `python3 -I _layout/preview.py --out /tmp/m37-preview` to run the same projection as the production workflow. See [Release and rollback](../README.md#release-and-rollback) for review and publication steps.

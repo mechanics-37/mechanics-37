@@ -7,7 +7,7 @@ import tarfile
 
 control=Path(__file__).resolve().parent
 receipt=json.loads((control/'current-receipt.json').read_text())
-expected={x['path']:(x['bytes'],x['sha256']) for x in receipt['liveChecks'] if x['path'] and x['status']==200}
+expected={x['path']:(x['bytes'],x['sha256']) for x in receipt['files']}
 allowed_directories={str(p) for f in expected for p in PurePosixPath(f).parents}
 assert len(expected)==125
 seen=set()

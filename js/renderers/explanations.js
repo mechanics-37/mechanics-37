@@ -80,12 +80,27 @@ function enhanceCodeBlocks(){
     el.innerHTML = highlightCode(rawCode);
     var btn = document.createElement('button');
     btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = isMatlab ? 'نسخ' : 'Copy';
+    var manual, field;
+    function showManual(){
+      if(!manual){
+        manual=document.createElement('div');manual.className='code-copy-manual';
+        var label=document.createElement('label');
+        label.textContent=isMatlab?'الكود محدد. انسخه بـ \u2066Ctrl+C\u2069 أو \u2066⌘C\u2069، أو استخدم خيار نسخ باللمس.':'The code is selected. Press Ctrl+C or ⌘C, or choose Copy on a touch screen.';
+        label.dir=isMatlab?'rtl':'ltr';label.lang=isMatlab?'ar':'en';
+        field=document.createElement('textarea');field.readOnly=true;field.dir='ltr';field.value=rawCode;
+        label.appendChild(field);manual.appendChild(label);el.insertAdjacentElement('afterend',manual);
+      }
+      manual.hidden=false;field.focus();field.select();
+    }
     btn.addEventListener('click', function(){
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(rawCode).then(function(){
-        btn.textContent = isMatlab ? 'تم النسخ ✓' : 'Copied ✓';
-        setTimeout(function(){ btn.textContent = isMatlab ? 'نسخ' : 'Copy'; }, 1500);
-      }).catch(function(){ btn.textContent = isMatlab ? 'تعذّر النسخ' : 'Copy failed'; });
+      if(!navigator.clipboard||!navigator.clipboard.writeText){showManual();return;}
+      try{
+        navigator.clipboard.writeText(rawCode).then(function(){
+          if(manual)manual.hidden=true;
+          btn.textContent=isMatlab?'تم النسخ ✓':'Copied ✓';
+          setTimeout(function(){btn.textContent=isMatlab?'نسخ':'Copy';},1500);
+        },showManual);
+      }catch(_){showManual();}
     });
     el.appendChild(btn);
   });

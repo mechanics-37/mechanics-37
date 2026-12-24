@@ -6,5 +6,7 @@ function customToolView(subj, sec){
 }
 function mountCustomTool(subj, sec){
   var fn = window.M37_CUSTOM_TOOLS[subj.id + ":" + sec.id];
-  if (fn) fn(document.getElementById('custom-tool-mount'));
+  var mount=document.getElementById('custom-tool-mount');
+  if(typeof fn!=='function'||!mount)throw new Error('Course tool not registered: '+subj.id+':'+sec.id);
+  fn(mount);
 }
