@@ -19,7 +19,7 @@ function quizCenterView(){
     M37UI.hero('مركز الاختبارات','MATLAB','','في كل وحدة مجموعات تدريب من ١٠ أسئلة مع شرح بعد كل إجابة، واختبار موقّت من ٥٠ سؤال مع المراجعة بعد التسليم.')+
     '<section class="matlab-quiz-actions"><h2>اختبارات وتدريبات المقرر</h2><div class="site-quiz-links"><a class="btn'+lockClass+'" href="#/matlab/mock">الاختبار الشامل (٥٠ سؤال)'+state+'</a> '+
     '<a class="btn ghost'+(l7?' m37-locked site-lock':'')+'" href="#/matlab/block-names">تدريب أسماء البلوكات'+state+'</a></div>'+
-    (l7?'<p class="note">الاختبار الشامل وتدريب البلوكات بيفتحوا مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦.</p>':'')+'</section><div class="grid">'+rows+'</div></div>';
+    (l7?'<p class="note">'+l7.note+'.</p>':'')+'</section><div class="grid">'+rows+'</div></div>';
 }
 
 /* ---------- practice ---------- */
