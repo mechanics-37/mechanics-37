@@ -201,7 +201,7 @@ function routeSubject(subj, parts){
     var lockedModule = matlabLectureLock(lockedId) && modById(lockedId);
     if(lockedModule){
       var lockTitle = sec === 'block-names' ? 'تدريب أسماء البلوكات · محاضرة ٧' : sec === 'mock' ? 'الاختبار الشامل' : matlabLectureTitle(lockedModule);
-      var lockMessage = sec === 'mock' ? 'يتاح الاختبار مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
+      var lockMessage = sec === 'mock' ? matlabLectureLock(7).note : '';
       go(matlabLockView(lockedId, lockTitle, lockMessage,sec==='mock'||sec==='block-names'), lockedModule.navLabel);
       afterRender(); return;
     }
@@ -312,5 +312,4 @@ document.addEventListener('visibilitychange', function(){ if(!document.hidden) c
 route();
 checkMatlabReleases();
 })();
-
 
