@@ -115,11 +115,11 @@ function homeHtml(){ return '<div class="tr" dir="rtl" lang="ar">' +
   '</section>' +
   '<section>' +
     '<h2>التدريب</h2>' +
-    '<div class="muted" style="margin-bottom:8px">اختار المحاضرات اللي عايز تشتغل عليها (أي تشكيلة):</div>' +
+    '<div class="muted" style="margin-bottom:8px">اختر المحاضرات التي تريد التدرب عليها:</div>' +
     '<div class="tr-chips" id="trLecChips">' +
       lectures.map(function(l){
         var lock = matlabLectureLock(l);
-        return '<button type="button" class="tr-chip" data-lec="'+l+'"'+ (lock ? ' disabled aria-describedby="trLock'+l+'"' : '') + '>'+LEC_AR[l]+(lock ? ' · مقفولة' : '')+'</button>';
+        return '<button type="button" class="tr-chip" data-lec="'+l+'"'+ (lock ? ' disabled aria-describedby="trLock'+l+'"' : '') + '>'+LEC_AR[l]+(lock ? ' · غير متاحة' : '')+'</button>';
       }).join('') +
       '<button type="button" class="tr-chip" data-lec="0">الكل</button>' +
     '</div>' +
@@ -127,12 +127,12 @@ function homeHtml(){ return '<div class="tr" dir="rtl" lang="ar">' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startCards()"><b>بطاقات</b><span>الأمر وشرحه، وقيّم نفسك</span></button>' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startQuiz()"><b>اختبار سريع</b><span>١٠ أسئلة اختيار من متعدد</span></button>' +
       '<button type="button" class="tr-mode" onclick="M37Trainer.startType()"><b>اكتب الأمر</b><span>اقرأ الشرح واكتب الأمر</span></button>' +
-      '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>راجع أخطاءك والأوامر المستحقة</b><span>الأوامر الغلطات فيها أكتر، أو الحان وقت مراجعتها</span></button>' +
-      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>شنو الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + M37UI.questions(OUTPUTS.filter(unlocked).length) + '</span></button>' +
+      '<button type="button" class="tr-mode" onclick="M37Trainer.startWeak()"><b>راجع أخطاءك والأوامر المستحقة</b><span>الأوامر التي تحتاج إلى مراجعة أو حان موعد مراجعتها</span></button>' +
+      '<button type="button" class="tr-mode wide" onclick="M37Trainer.startOut()"><b>ما الناتج؟</b><span>أسئلة النواتج بالإنجليزي · ' + M37UI.questions(OUTPUTS.filter(unlocked).length) + '</span></button>' +
     '</div>' +
   '</section>' +
   (matlabLectureLock(6) ? '' : '<section>' +
-    '<details><summary>أوامر قديمة في سلايدات المحاضرة ٦</summary>' +
+    '<details><summary>أوامر قديمة في شرائح المحاضرة ٦</summary>' +
     '<p><bdi dir="ltr">simple</bdi> اسم قديم للتبسيط. في MATLAB الحالي استخدم <bdi dir="ltr">simplify</bdi>.</p>' +
     '<p>السلايدات بتعرض <bdi dir="ltr">ezplot</bdi> للرسم الرمزي. للرسم الجديد استخدم <bdi dir="ltr">fplot</bdi>.</p></details>' +
   '</section>') + '<section>' +
@@ -160,7 +160,7 @@ function renderHome(){
   lectures.forEach(function(l){
     var lock = matlabLectureLock(l);
     if(lock){
-      bars += '<p class="note" id="trLock'+l+'"><strong>'+LEC_AR[l]+' مقفولة.</strong> '+lock.note+'.</p>';
+      bars += '<p class="note" id="trLock'+l+'"><strong>'+LEC_AR[l]+' غير متاحة.</strong> '+lock.note+'.</p>';
       return;
     }
     var set = COMMANDS.filter(function(c){return c.m===l;});
@@ -179,7 +179,7 @@ function renderHome(){
     uiNumber(mastered)+" من "+uiNumber(COMMANDS.filter(unlocked).length)+" متقنة"+(due?" · "+uiNumber(due)+" حان وقت مراجعتها":"")+
     ". الإجابة المكتوبة الصح بنقطتين، والاختيار الصح بنقطة. عشان تتقن أمر لازم تجمع ٣ نقاط على الأقل، ويكون عدد إجاباتك الصح أكتر من الغلط. أي إجابة غلط بتشيل علامة الإتقان، ولو عدى ٤٨ ساعة على الإتقان بيحين وقت المراجعة.";
   var wl = document.getElementById("trWeakList");
-  wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>ما في أوامر محتاجة مراجعة حالياً</li>";
+  wl.innerHTML = weak.length ? weak.map(function(c){return "<li>"+escT(c)+"</li>";}).join("") : "<li class='muted'>لا توجد أوامر تحتاج إلى المراجعة حاليًا</li>";
 }
 function syncChips(){
   var all = lectures.every(function(l){return matlabLectureLock(l) || lecSet[l];});
@@ -231,11 +231,11 @@ function showCard(){
       kindTag(c)+
       '<div class="tr-cmd">'+escT(c.cmd)+'</div>'+
       example(c)+
-      '<div class="muted" style="margin-top:10px">اضغط البطاقة عشان تشوف الشرح</div>'+
+      '<div class="muted" style="margin-top:10px">اضغط على البطاقة لعرض الشرح</div>'+
     '</section>'+
     '<div class="tr-row" id="trCardBtns">'+
-      (cardIx>0?'<button class="btn ghost" onclick="M37Trainer.prevCard()">السابق</button>':'')+
-      '<button class="btn" onclick="M37Trainer.nextCard()">'+(cardIx<cardDeck.length-1?'التالي':'خلصت')+'</button>'+
+      (cardIx>0?'<button class="btn ghost" onclick="M37Trainer.prevCard()">البطاقة السابقة</button>':'')+
+      '<button class="btn" onclick="M37Trainer.nextCard()">'+(cardIx<cardDeck.length-1?'البطاقة التالية':'إنهاء المراجعة')+'</button>'+
       backBtn()+
     '</div>');
   if(cardLocked()){
@@ -263,9 +263,9 @@ function flipCard(){
     '<div class="tr-ar">'+escT(c.ar)+'</div>'+
     example(c);
   document.getElementById("trCardBtns").innerHTML =
-    '<button class="btn" onclick="M37Trainer.cardKnow(true)">عارفو</button>'+
-    '<button class="btn ghost" onclick="M37Trainer.cardKnow(false)">ما عارفو</button>'+
-    '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطي</button>';
+    '<button class="btn" onclick="M37Trainer.cardKnow(true)">أعرفه</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.cardKnow(false)">لا أعرفه</button>'+
+    '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطَّ</button>';
   document.getElementById('trCardBtns').querySelector('button').focus();
 }
 function cardKnow(ok){
@@ -326,7 +326,7 @@ function answer(btn){
   why.innerHTML = '<code>'+escT(c.cmd)+'</code> — '+escT(c.ar)+example(c);
   var nxt = document.createElement("button");
   nxt.className="btn"; nxt.style.marginTop="12px";
-  nxt.textContent = quizIx<quiz.length-1 ? "السؤال الجاي" : "النتيجة";
+  nxt.textContent = quizIx<quiz.length-1 ? "السؤال التالي" : "النتيجة";
   nxt.onclick=function(){ quizIx++; showQuiz(); };
   btn.parentNode.appendChild(nxt);
 }
@@ -356,7 +356,7 @@ function showType(){
     (c.blank ? snippet(c.blank)+'<p class="muted">اكتب الجزء الناقص بس، ما السطر كامل.</p>' : '')+
     '<input type="text" id="trAns" class="cs-search" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..." onkeydown="if(event.key===\'Enter\')M37Trainer.checkType()">'+
     '<div class="tr-row" id="trTypeActions"><button class="btn" onclick="M37Trainer.checkType()">تحقق</button>'+
-    '<button class="btn ghost" onclick="M37Trainer.skipType()">ما عارف</button></div>'+
+    '<button class="btn ghost" onclick="M37Trainer.skipType()">لا أعرف الإجابة</button></div>'+
     '<div id="trFb" aria-live="polite" style="margin-top:12px"></div></section><div class="tr-row">'+backBtn()+'</div>');
   setTimeout(function(){ var i=document.getElementById("trAns"); if(i && !i.disabled) i.focus(); },50);
 }
@@ -383,7 +383,7 @@ function typeFb(ok, c){
     (c.reveal ? snippet(c.reveal) : example(c));
   var nxt=document.createElement("button");
   nxt.className="btn"; nxt.style.marginTop="10px";
-  nxt.textContent = typeIx<typeList.length-1 ? "الجاي" : "النتيجة";
+  nxt.textContent = typeIx<typeList.length-1 ? "السؤال التالي" : "النتيجة";
   nxt.onclick=function(){ typeIx++; showType(); };
   document.getElementById("trFb").appendChild(nxt);
 }
@@ -466,7 +466,7 @@ function resetProgress(){
   if(confirm("بتمسح تقدمك كلو. متأكد؟")){ store={}; save(); renderHome(); }
 }
 
-/* ---------- شنو الناتج؟ (أسئلة Output من بنك المحاضرات) ---------- */
+/* ---------- ما الناتج؟ (أسئلة Output من بنك المحاضرات) ---------- */
 var outList=[], outIx=0, outScore=0;
 function outPool(){ return OUTPUTS.filter(function(o){ return unlocked(o) && lecSet[o.m]; }); }
 function startOut(fromList){
@@ -509,7 +509,7 @@ function answerOut(btn){
   why.textContent = o.ar;
   var nxt = document.createElement("button");
   nxt.className="btn"; nxt.style.marginTop="12px";
-  nxt.textContent = outIx<outList.length-1 ? "السؤال الجاي" : "النتيجة";
+  nxt.textContent = outIx<outList.length-1 ? "السؤال التالي" : "النتيجة";
   nxt.onclick=function(){ outIx++; showOut(); };
   btn.parentNode.appendChild(nxt);
 }

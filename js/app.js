@@ -79,7 +79,7 @@ function subjectHeaderHtml(subj){
     var href = (sec.id === 'dashboard') ? '#/' + subj.id : '#/' + subj.id + '/' + sec.id;
     if(isMatlab&&sec.id==='block-names'){
       var lock=matlabLectureLock(7);
-      return '<a href="'+href+'" class="site-block-entry'+(lock?' is-locked':'')+'">أسماء البلوكات<span class="site-nav-lock"'+(lock?'':' hidden')+'>مقفول</span></a>';
+      return '<a href="'+href+'" class="site-block-entry'+(lock?' is-locked':'')+'">أسماء البلوكات<span class="site-nav-lock"'+(lock?'':' hidden')+'>غير متاح</span></a>';
     }
     return '<a href="' + href + '">' + esc(sec.title) + '</a>';
   }).join('');
@@ -168,7 +168,7 @@ function setChrome(mode, subj){
 function go(html, t){
   app.innerHTML = html;
   document.title = t ? t + ' | Mechanics 37' : HOME_TITLE;
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
   markScrollable();
 }
 
@@ -201,7 +201,7 @@ function routeSubject(subj, parts){
     var lockedModule = matlabLectureLock(lockedId) && modById(lockedId);
     if(lockedModule){
       var lockTitle = sec === 'block-names' ? 'تدريب أسماء البلوكات · محاضرة ٧' : sec === 'mock' ? 'الاختبار الشامل' : matlabLectureTitle(lockedModule);
-      var lockMessage = sec === 'mock' ? 'الاختبار بفتح مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
+      var lockMessage = sec === 'mock' ? 'يتاح الاختبار مع المحاضرة ٧ يوم الأحد ٢٧ ديسمبر ٢٠٢٦' : '';
       go(matlabLockView(lockedId, lockTitle, lockMessage,sec==='mock'||sec==='block-names'), lockedModule.navLabel);
       afterRender(); return;
     }
@@ -269,14 +269,14 @@ function route(){
   }
   function showLoadError(){
     if(token!==routeVersion)return;
-    go('<section dir="rtl" lang="ar"><p role="alert">ما قدرنا نحمّل المقرر. اتأكد من الاتصال وجرّب تاني.</p><button class="btn" type="button" id="retry-course-load">أعد المحاولة</button> <a href="#/">اللوحة الرئيسية</a></section>',entry.title);
+    go('<section dir="rtl" lang="ar"><p role="alert">تعذّر تحميل المقرر. تحقّق من الاتصال وأعد المحاولة.</p><button class="btn" type="button" id="retry-course-load">أعد المحاولة</button> <a href="#/">اللوحة الرئيسية</a></section>',entry.title);
     document.getElementById('retry-course-load').addEventListener('click',route,{once:true});
   }
   var sections=parts.slice(1);
   if(M37CourseLoader.ready(entry.id,sections)){showSubject();return;}
   document.documentElement.lang='ar';document.documentElement.dir='rtl';
   setChrome('m37home');
-  go('<section dir="rtl" lang="ar"><h1>'+esc(entry.title)+'</h1><p role="status">المقرر بيتحمّل…</p></section>',entry.title);
+  go('<section dir="rtl" lang="ar"><h1>'+esc(entry.title)+'</h1><p role="status">جارٍ تحميل المقرر…</p></section>',entry.title);
   M37CourseLoader.load(entry.id,sections).then(showSubject,showLoadError);
 }
 

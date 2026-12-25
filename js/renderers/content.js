@@ -18,7 +18,7 @@ function matlabTrainerGuide(){
     '<p>في <a href="#/matlab/trainer">مدرب الأوامر</a> اختار المحاضرات العايز تراجعها:</p>' +
     '<ul>' +
       '<li><strong>اكتب الأمر:</strong> اقرأ المطلوب واكتب الأمر أو كمّل الجزء الناقص.</li>' +
-      '<li><strong>شنو الناتج؟</strong> اقرأ الكود واختار الناتج المتوقع.</li>' +
+      '<li><strong>ما الناتج؟</strong> اقرأ الكود واختار الناتج المتوقع.</li>' +
       '<li><strong>بطاقات:</strong> حاول تتذكّر الشرح، بعدين اقلب البطاقة وقيّم نفسك.</li>' +
       '<li><strong>اختبار سريع:</strong> اختار الإجابة الصح. <strong>راجع أخطاءك:</strong> ارجع للأوامر الغلطات فيها أكتر من الإجابات الصح أو الحان وقت مراجعتها.</li>' +
       '<li><strong>تقدّمك:</strong> بيتحفظ في المتصفح ده. صدّر ملف نسخة احتياطية واستورده لو غيّرت الجهاز.</li>' +
@@ -29,10 +29,10 @@ function dashboardView(){
   var p = prog(), ov = overallPct(p);
   var rows = MODULES.map(function(m){
     var lock = matlabLectureLock(m.id);
-    if(lock) return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span><span class="soon-note" dir="rtl" lang="ar">مقفولة</span></div>';
+    if(lock) return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span><span class="soon-note" dir="rtl" lang="ar">غير متاحة</span></div>';
     if (!moduleHasContent(m)){
       return '<div class="progress-row"><span class="lbl" style="color:var(--muted)">' + matlabLectureTitle(m) + '</span>' +
-        '<span class="soon-note" dir="rtl" lang="ar">لسه ما اترفع ليها محتوى</span></div>';
+        '<span class="soon-note" dir="rtl" lang="ar">لم يُنشر محتوى هذه المحاضرة بعد</span></div>';
     }
     var pct = modulePct(m, p);
     return '<div class="progress-row"><span class="lbl">' + matlabLectureTitle(m) + '</span>' +
@@ -40,7 +40,7 @@ function dashboardView(){
   }).join('');
   var cards = MODULES.map(function(m){
     var lock = matlabLectureLock(m.id);
-    if(lock) return '<a class="card soon site-lock" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">مقفولة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
+    if(lock) return '<a class="card soon site-lock" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3><span class="badge wait" lang="ar">غير متاحة</span><div class="desc" dir="rtl" lang="ar">' + lock.note + '.</div></a>';
     var ready = lessonReady(m), qs = qCount(m);
     if (!ready && !qs){
       return '<a class="card soon site-lock" href="#/matlab/module/' + m.id + '"><h3 class="matlab-lecture-heading">' + matlabLectureTitle(m) + '</h3>' +
@@ -57,7 +57,7 @@ function dashboardView(){
     '<section dir="rtl"><h2>تقدّم الدراسة في الوحدات المتاحة</h2>' +
     '<div class="progress-row"><span class="lbl"><strong>التقدّم الكلي</strong></span><span class="p-bar"><div style="width:' + ov + '%"></div></span><span class="pct">' + M37UI.pct(ov) + '</span></div>' +
     rows +
-    '<p class="note">بيحسب قراءة الشرح، المجموعات المكتملة، وأفضل نتيجة في اختبار الوحدة. الوحدات المقفولة ما بتدخل في النسبة، والتقدّم بيتحفظ في الجهاز دا.</p></section>' +
+    '<p class="note">يُحسب التقدّم من قراءة الشرح وإكمال مجموعات التدريب وأفضل نتيجة في اختبار الوحدة. لا تدخل الوحدات غير المتاحة في النسبة. يُحفظ التقدّم على هذا الجهاز.</p></section>' +
     '<div class="grid">' + cards + '</div>';
 }
 
@@ -66,7 +66,7 @@ function moduleView(m){
   var readBadge = p.read[m.id] ? '<span class="badge ready">✓ الشرح مقروء</span>' : '';
   var examBest = (p.examBest[m.id] != null) ? '<span class="badge ready">أفضل نتيجة: ' + M37UI.pct(p.examBest[m.id]) + '</span>' : '';
   var attempt = p.examAttempt[m.id];
-  var resumeNote = (attempt && Date.now() < attempt.endsAt && attempt.revision === matlabExamRevision(m) && attempt.bank === qCount(m)) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">كمّل الاختبار الجاري ▶</a></p>' : '';
+  var resumeNote = (attempt && Date.now() < attempt.endsAt && attempt.revision === matlabExamRevision(m) && attempt.bank === qCount(m)) ? '<p style="margin-top:8px"><a href="#/matlab/exam/' + m.id + '">استأنف الاختبار الجاري ▶</a></p>' : '';
   var lessonHtml;
   if (m.lessonHtml){ lessonHtml = '<div class="ar lesson-body" dir="rtl" lang="ar">' + wrapTables(m.lessonHtml) + '</div>'; }
   else if (lessonReady(m)){
@@ -96,7 +96,7 @@ function moduleView(m){
 function markReadHtml(m){
   var p = prog();
   if (p.read[m.id]) return '<p class="note" style="margin-top:10px">✓ الشرح مقروء</p>';
-  return '<button class="btn ghost" id="mark-read" lang="ar" dir="rtl" type="button" style="margin-top:10px">علّم الشرح كمقروء</button>';
+  return '<button class="btn ghost" id="mark-read" lang="ar" dir="rtl" type="button" style="margin-top:10px">ضع علامة «مقروء» على الشرح</button>';
 }
 function bindMarkRead(m){
   var jump = document.getElementById('m5-open-lesson');

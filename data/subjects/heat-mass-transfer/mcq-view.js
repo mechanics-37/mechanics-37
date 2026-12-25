@@ -70,7 +70,7 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const m={id:scope}, g={exam:true}, s=readRaw(m,g);
     const heading=scope?'امتحان المحاضرة':'الامتحان العام';
     const caption=scope?count(LECTURE_COUNT)+' من المحاضرة دي':count(GENERAL_COUNT)+' من المحاضرات الأربع';
-    const action=s?.submitted?'شوف النتيجة':s?.draw?'واصل الامتحان':'ابدأ الامتحان';
+    const action=s?.submitted?'عرض النتيجة':s?.draw?'استأنف الامتحان':'ابدأ الامتحان';
     return '<a class="hmc-exam-link" href="'+(scope?LECTURE_EXAM(scope):EXAM)+'"><span><strong>'+heading+'</strong><small>'+caption+'</small></span><span class="hmc-exam-action">'+action+'</span></a>';
   }
   function scores(m){
@@ -87,10 +87,10 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
   function count(n){return M37UI.questions(n);}
   function en(tag,title,attrs=''){return '<'+tag+' lang="en" dir="ltr"'+attrs+'>'+esc(title)+'</'+tag+'>';}
   function course(){
-    return shell(M37UI.hero('انتقال الحرارة والكتلة ٢','Heat and Mass Transfer II','بنك الأسئلة','ضع دائرة: اختار إجابة واحدة. التصحيح والشرح بالعربي بعد التسليم.',
+    return shell(M37UI.hero('انتقال الحرارة والكتلة ٢','Heat and Mass Transfer II','بنك الأسئلة','اختر إجابة واحدة لكل سؤال. يظهر التصحيح والشرح بالعربية بعد التسليم.',
       '<div class="hmc-stats"><span>'+ar(BANK.length)+' محاضرات</span><span>'+count(TOTAL)+'</span></div>')+
       '<section class="hmc-course-progress" aria-label="تقدّم بنك الأسئلة"><p>مجموعات الأسئلة المكتملة: <b>'+ar(groupDone())+'</b> من <b>'+ar(GROUP_TOTAL)+'</b>. التقدّم دا للمجموعات، والامتحانات منفصلة.</p></section>'+examLink(0)+
-      '<h2 class="hmc-section-title">اختار المحاضرة</h2><ol class="hmc-grid">'+BANK.map(m=>{
+      '<h2 class="hmc-section-title">اختر المحاضرة</h2><ol class="hmc-grid">'+BANK.map(m=>{
         const s=scores(m);
         return '<li><a class="hmc-card" href="'+MODULE(m.id)+'"><div class="hmc-card-meta"><span>'+label(m)+'</span><span>'+count(s.total)+'</span></div>'+en('h3',m.title)+'<p>'+esc(m.ar)+'</p><div class="hmc-card-foot"><span>افتح الأسئلة</span><span>'+(s.seen?ar(s.seen)+' من '+ar(m.groups.length)+' مجموعات':'')+'</span></div></a></li>';
       }).join('')+'</ol>');
@@ -139,8 +139,8 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
     const q=g.items[s.at], count=Object.keys(s.answers).length;
     return '<div class="hmc-practice"><div class="hmc-tracker"><p>السؤال '+ar(s.at+1)+' من '+ar(n)+'</p><p role="status" class="hmc-answered">أجبت عن '+ar(count)+' من '+ar(n)+'</p></div><progress class="hmc-progress" value="'+count+'" max="'+n+'" aria-label="الأسئلة المجاب عنها"></progress>'+
       (g.exam?examTools(g,s):'')+'<fieldset class="hmc-question" lang="en" dir="ltr" data-qid="'+q[0]+'"><legend class="hmc-heading" tabindex="-1">'+esc(q[2])+'</legend><div class="hmc-options">'+q[3].map((o,j)=>'<label class="hmc-option"><input type="radio" name="hmc-choice" value="'+j+'"'+(s.answers[q[0]]===j?' checked':'')+'><span class="hmc-letter" aria-hidden="true">'+ABC[j]+'</span><span>'+esc(o)+'</span></label>').join('')+'</div></fieldset>'+
-      '<div class="hmc-actions"><button class="btn ghost" type="button" data-hmc-action="prev"'+(s.at===0?' disabled':'')+'>السابق</button><button class="btn" type="button" data-hmc-action="next"'+(s.at===n-1?' disabled':'')+'>التالي</button><button class="btn ghost hmc-submit" type="button" data-hmc-action="submit">سلّم الإجابات</button></div>'+
-      '<div class="hmc-confirm" hidden><p>في <bdi>'+M37UI.questions(n-count)+'</bdi> بدون إجابة. تسلّم كدا؟</p><button type="button" class="btn" data-hmc-action="confirm">سلّم</button> <button type="button" class="btn ghost" data-hmc-action="cancel">ارجع للأسئلة</button></div>'+
+      '<div class="hmc-actions"><button class="btn ghost" type="button" data-hmc-action="prev"'+(s.at===0?' disabled':'')+'>السؤال السابق</button><button class="btn" type="button" data-hmc-action="next"'+(s.at===n-1?' disabled':'')+'>السؤال التالي</button><button class="btn ghost hmc-submit" type="button" data-hmc-action="submit">تسليم الإجابات</button></div>'+
+      '<div class="hmc-confirm" hidden><p>لديك <bdi>'+M37UI.questions(n-count)+'</bdi> دون إجابة. هل تريد تسليم الإجابات؟</p><button type="button" class="btn" data-hmc-action="confirm">تأكيد التسليم</button> <button type="button" class="btn ghost" data-hmc-action="cancel">العودة إلى الأسئلة</button></div>'+
       '<p class="hmc-note hmc-save">'+(storageOk?'اختياراتك بتتحفظ على الجهاز دا.':'الحفظ على الجهاز غير متاح هنا.')+'</p></div>';
   }
   function practice(m,g){

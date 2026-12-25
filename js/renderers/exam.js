@@ -5,16 +5,16 @@ function quizCenterView(){
   var rows=MODULES.map(function(m){
     var lock=matlabLectureLock(m.id), qs=qCount(m), module='#/matlab/module/'+m.id;
     var heading='<h3 class="matlab-lecture-heading">'+matlabLectureTitle(m)+'</h3>';
-    if(lock||!qs)return '<a class="card soon site-lock" href="'+module+'">'+heading+'<span class="badge wait">'+(lock?'مقفولة':'قريباً')+'</span><div class="desc">'+(lock?lock.note+'.':'بنك الأسئلة بيتاح مع الشرح.')+'</div></a>';
+    if(lock||!qs)return '<a class="card soon site-lock" href="'+module+'">'+heading+'<span class="badge wait">'+(lock?'غير متاحة':'قريباً')+'</span><div class="desc">'+(lock?lock.note+'.':'بنك الأسئلة بيتاح مع الشرح.')+'</div></a>';
     var nSets=Math.ceil(qs/10), done=0, next=-1;
     for(var i=0;i<nSets;i++)if(practiceDone(p,m.id+'-'+i))done++;else if(next<0)next=i;
     var best=p.examBest[m.id]!=null?' · أفضل نتيجة '+M37UI.pct(p.examBest[m.id]):'';
     return '<article class="site-quiz-row"><a class="card" href="'+module+'">'+heading+'<div class="desc">'+M37UI.questions(qs)+' · أكملت '+ar(done)+' من '+M37UI.groups(nSets)+best+'</div></a>'+
       '<div class="site-quiz-links"><a class="btn ghost" href="#/matlab/practice/'+m.id+'">مجموعات التدريب</a>'+
-      (done&&next>=0?'<a class="btn ghost" href="#/matlab/practice/'+m.id+'/'+next+'">واصل المجموعة '+ar(next+1)+'</a>':'')+
+      (done&&next>=0?'<a class="btn ghost" href="#/matlab/practice/'+m.id+'/'+next+'">استأنف المجموعة '+ar(next+1)+'</a>':'')+
       (qs>=50?'<a class="btn ghost" href="#/matlab/exam/'+m.id+'">اختبار الوحدة</a>':'')+'</div></article>';
   }).join('');
-  var l7=matlabLectureLock(7), lockClass=l7?' ghost m37-locked site-lock':'', state=l7?' · مقفول':'';
+  var l7=matlabLectureLock(7), lockClass=l7?' ghost m37-locked site-lock':'', state=l7?' · غير متاح':'';
   return '<div class="site-quiz-entry" dir="rtl" lang="ar"><nav class="back matlab-quiz-back"><a href="#/matlab">لوحة المقرر</a></nav>'+
     M37UI.hero('مركز الاختبارات','MATLAB','','في كل وحدة مجموعات تدريب من ١٠ أسئلة مع شرح بعد كل إجابة، واختبار موقّت من ٥٠ سؤال مع المراجعة بعد التسليم.')+
     '<section class="matlab-quiz-actions"><h2>اختبارات وتدريبات المقرر</h2><div class="site-quiz-links"><a class="btn'+lockClass+'" href="#/matlab/mock">الاختبار الشامل (٥٠ سؤال)'+state+'</a> '+
@@ -123,7 +123,7 @@ function runQuestionList(origQs, onFinish, ctx){
     if (qs === firstRun) onFinish(score, wrong);
     var h = '<div class="q-result"><div class="q-score">' + M37UI.ratio(score,qs.length) + '</div>' +
       '<p>' + M37UI.pct(Math.round(score / qs.length * 100)) + '</p><div class="q-result-actions" style="margin-top:10px">';
-    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة الغلط (' + M37UI.digits(wrong.length) + ')</button> ';
+    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة التي أخطأت فيها (' + M37UI.digits(wrong.length) + ')</button> ';
     if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">راجع الإجابات</button> ';
     h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">صفحة الوحدة</a></div></div>';
     if (ctx.fullReview) {

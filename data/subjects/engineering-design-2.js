@@ -178,7 +178,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
         if (o === q.a) x.classList.add('correct'); else if (o === pick) x.classList.add('wrong');
       });
       var nb = document.createElement('button'); nb.className = 'btn ed2-next'; nb.type = 'button'; nb.style.marginTop = '10px';
-      nb.textContent = (st.i + 1 < st.qs.length) ? 'التالي' : 'شوف النتيجة';
+      nb.textContent = (st.i + 1 < st.qs.length) ? 'السؤال التالي' : 'عرض النتيجة';
       box.querySelector('.ed2-foot').appendChild(nb);
       if(st.a11y){
         box.querySelector('#ed2-practice-feedback').textContent=ok?'إجابتك صح':'إجابتك خطأ';
@@ -202,7 +202,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     }).join('');
     var rows=MODS.map(function(m){
       var name='الوحدة '+ar(m.id)+' · '+en(m.title), pc=modulePct(m,p);
-      if(!hasContent(m))return '<div class="progress-row"><span class="lbl">'+name+'</span><span class="soon-note">لسه ما اترفع ليها محتوى</span></div>';
+      if(!hasContent(m))return '<div class="progress-row"><span class="lbl">'+name+'</span><span class="soon-note">لم يُنشر محتوى هذه الوحدة بعد</span></div>';
       return '<div class="progress-row"><span class="lbl">'+name+'</span><span class="p-bar"><div style="width:'+pc+'%"></div></span><span class="pct">'+M37UI.pct(pc)+'</span></div>';
     }).join('');
     var ov=overallPct(p);
@@ -221,7 +221,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
   function studyItem(q){
     var ok=M37ED2Reviewed.key(q), choices=M37ED2Reviewed.options(q), original=q.kind==='original';
     var key=ok?(q.format==='TF'?(q.a?'True':'False'):'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[q.a]+'. '+choices[q.a]):'';
-    var label=original?'من الكويز الأصلي':q.kind==='adapted'?'صياغة منفصلة من سؤال أصلي':'سؤال إضافي';
+    var label=original?'من الاختبار الأصلي':q.kind==='adapted'?'صياغة منفصلة من سؤال أصلي':'سؤال إضافي';
     var page=q.source_pdf_page||q.source_quiz_page, end=q.source_quiz_end_page;
     var originalLocator=original&&page?(q.source_file?' · '+esc(q.source_file):'')+' · صفحة '+esc(ar(page))+(end&&end!==page?'–'+esc(ar(end)):''):'';
     return '<article class="qq ed2-bank-card" data-kind="'+(original?'original':q.kind==='adapted'?'adapted':'authored')+'" data-scored="'+ok+'"><p class="ed2-bank-label">'+label+originalLocator+(ok?'':' <strong>· للمراجعة بدون درجات</strong>')+'</p>'+
@@ -238,7 +238,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     if(lesson)rows=rows.filter(function(q){return q.lesson===lesson;});
     var total=rows.length, graded=rows.filter(M37ED2Reviewed.key).length;
     var summary=total?M37UI.questions(total)+(graded!==total?' · '+ar(total-graded)+' للمراجعة بدون درجات':''):
-      'ما في أسئلة من الكويز الأصلي في الاختيار دا. اختار «كل الأسئلة» أو جرّب درس تاني.';
+      'لا توجد أسئلة من الاختبار الأصلي ضمن هذا الاختيار. اعرض «كل الأسئلة» أو اختر درسًا آخر.';
     var first=true;
     var html=m.lessons.map(function(z,i){
       var list=rows.filter(function(q){return q.lesson===i+1;});if(!list.length)return '';
@@ -260,7 +260,7 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
       M37UI.hero('بنك الأسئلة',m.title,'الوحدة '+ar(m.id),'')+'<section class="ed2-bank">'+
       '<div class="ed2-bank-controls"><div class="ed2-filter" role="group" aria-label="نوع الأسئلة">'+
       '<button class="btn" data-ed2-filter="all" type="button" aria-pressed="true">كل الأسئلة <span>'+ar(bank.items.length)+'</span></button>'+
-      '<button class="btn ghost" data-ed2-filter="originals" type="button" aria-pressed="false">أسئلة الكويز الأصلية بس <span>'+ar(original)+'</span></button></div>'+
+      '<button class="btn ghost" data-ed2-filter="originals" type="button" aria-pressed="false">أسئلة الاختبار الأصلية فقط <span>'+ar(original)+'</span></button></div>'+
       '<label class="ed2-lesson-select" for="ed2-pick-lesson">عرض حسب الدرس<select id="ed2-pick-lesson">'+selectOptions(m,lesson)+'</select></label></div>'+
       '<p class="note">للمذاكرة. العرض دا ما بغيّر درجات التدريب أو أسئلة اختبار الوحدة.</p><div id="ed2-bank-results"><p class="note ed2-bank-count" role="status">'+initial.summary+'</p><div class="ed2-bank-list">'+initial.html+'</div></div></section>';
     return {html:rtl(html),title:'بنك الأسئلة · الوحدة '+ar(m.id),mount:function(){

@@ -34,7 +34,7 @@ var M37TimedExam = (function(){
     var control=function(action,text,cls){return '<button class="btn '+(cls||'')+'" type="button" data-timed-action="'+action+'">'+text+'</button>';};
     function intro(focused){
       ready=false;completed=false;
-      box.innerHTML='<section class="hmc-practice timed-intro"><h2 class="hmc-heading" tabindex="-1">قبل ما تبدأ</h2><ul><li>'+M37UI.questions(n)+' في '+ar(settings.minutes)+' دقيقة.</li><li>المؤقّت بيبدأ لما تضغط «ابدأ الاختبار»، وما بيقف لو طلعت من الصفحة.</li><li>بتقدر ترجع لأي سؤال أو تعلّمو بعلامة «راجع لاحقاً» قبل التسليم.</li><li>بتشوف النتيجة والإجابات والشرح بعد التسليم.</li>'+ (settings.extra?'<li>'+esc(settings.extra)+'</li>':'') +'</ul>'+
+      box.innerHTML='<section class="hmc-practice timed-intro"><h2 class="hmc-heading" tabindex="-1">قبل البدء</h2><ul><li>'+M37UI.questions(n)+' في '+ar(settings.minutes)+' دقيقة.</li><li>المؤقّت بيبدأ لما تضغط «ابدأ الاختبار»، وما بيقف لو طلعت من الصفحة.</li><li>بتقدر ترجع لأي سؤال أو تعلّمو بعلامة «راجع لاحقاً» قبل التسليم.</li><li>بتشوف النتيجة والإجابات والشرح بعد التسليم.</li>'+ (settings.extra?'<li>'+esc(settings.extra)+'</li>':'') +'</ul>'+
         (changedBank?'<p class="hmc-note">بنك الأسئلة اتحدّث. ابدأ محاولة جديدة؛ نتائجك السابقة زي ما هي.</p>':'')+
         (attempt?'<p class="hmc-note">عندك محاولة جارية، والمُؤقّت شغّال. الوقت المتبقي: <bdi dir="ltr" class="timed-left" role="timer"></bdi>.</p>':'')+
         control(attempt?'resume':'start',attempt?'واصل الاختبار':'ابدأ الاختبار')+'</section>';
@@ -61,8 +61,8 @@ var M37TimedExam = (function(){
         '<fieldset class="hmc-question" lang="en" dir="ltr"><legend class="hmc-heading" tabindex="-1">'+settings.text(q.q)+'</legend>'+media(q)+
         (q.typed?'<label class="matlab-type-label">Block name<input class="matlab-type-input timed-answer" type="text" dir="ltr" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false"></label>':
           '<div class="hmc-options">'+opt.map(function(j,i){return '<label class="hmc-option"><input class="timed-answer" type="radio" name="timed-answer" value="'+j+'"'+(val===j?' checked':'')+'><span class="hmc-letter" aria-hidden="true">'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i]+'</span><span>'+settings.text(q.options[j])+'</span></label>';}).join('')+'</div>')+'</fieldset>'+
-        '<div class="hmc-actions"><button class="btn ghost" type="button" data-timed-action="prev"'+(!p?' disabled':'')+'>السابق</button><button class="btn" type="button" data-timed-action="next"'+(p===n-1?' disabled':'')+'>التالي</button>'+control('submit','سلّم الاختبار','ghost hmc-submit')+'</div>'+
-        '<div class="hmc-confirm" hidden><p>في <bdi></bdi> بدون إجابة. تسلّم كدا؟</p>'+control('confirm','سلّم')+' '+control('cancel','ارجع للأسئلة','ghost')+'</div><p class="hmc-note timed-save">'+
+        '<div class="hmc-actions"><button class="btn ghost" type="button" data-timed-action="prev"'+(!p?' disabled':'')+'>السؤال السابق</button><button class="btn" type="button" data-timed-action="next"'+(p===n-1?' disabled':'')+'>السؤال التالي</button>'+control('submit','تسليم الاختبار','ghost hmc-submit')+'</div>'+
+        '<div class="hmc-confirm" hidden><p>عدد الأسئلة دون إجابة: <bdi></bdi>. هل تريد تسليم الاختبار؟</p>'+control('confirm','تأكيد التسليم')+' '+control('cancel','العودة إلى الأسئلة','ghost')+'</div><p class="hmc-note timed-save">'+
         (canSave?'إجاباتك والوقت بيتحفظوا على الجهاز دا.':'الحفظ على الجهاز غير متاح. المحاولة بتستمر في الصفحة المفتوحة.')+'</p></div>';
       if(q.typed&&typeof val==='string')one('.timed-answer').value=val;
       enhanceCodeBlocks();tick();

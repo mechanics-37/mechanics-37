@@ -24,7 +24,7 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
   function wrap(html,title,mount){return {html:'<div class="site-route ec-route" dir="rtl" lang="ar">'+html+'</div>',title:title,mount:mount};}
   function focus(el){if(el){el.tabIndex=-1;el.focus({preventScroll:true});}}
   function hero(x,kicker,note){return M37UI.hero(x.title,x.arTitle,kicker,note,null,true);}
-  function label(q){return q.origin==='worksheet'?'من الشيتات':'تدريب إضافي';}
+  function label(q){return q.origin==='worksheet'?'من أوراق العمل':'تدريب إضافي';}
   function factors(){return '<details class="ec-note ec-factor"><summary>مرجع سريع · جداول عوامل الفائدة 3.2</summary><p>في الجدول اختار أولاً معدل الفترة الفعلي <bdi dir="ltr">i</bdi>، وبعده صف عدد الفترات <bdi dir="ltr">N</bdi>، وبعد داك عمود العامل. الحرف الشمالي في اسم العامل هو المطلوب، والتاني هو المعطى. خلي المعدل وعدد الفترات على نفس الأساس.</p><dl>'+
     '<div><dt><bdi dir="ltr">F/P</bdi></dt><dd>مبلغ اليوم لقيمتو في آخر المدة.</dd></div><div><dt><bdi dir="ltr">P/F</bdi></dt><dd>مبلغ واحد في المستقبل لقيمتو اليوم.</dd></div>'+
     '<div><dt><bdi dir="ltr">F/A</bdi></dt><dd>دفعات ثابتة لقيمتها عند آخر دفعة.</dd></div><div><dt><bdi dir="ltr">A/F</bdi></dt><dd>الدفعة الثابتة المطلوبة للوصول لمبلغ مستقبلي.</dd></div>'+
@@ -44,7 +44,7 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
   function setLinks(m){return m.sets.map(function(s){
     var modes=['worksheet','generated'].filter(function(mode){return s.questions.some(function(q){return q.origin===mode&&!q.reviewOnly;});});
     return '<li><div>'+pair('h3',s)+'<span class="badge wait">'+badge(s.questions.length)+'</span></div>'+
-      '<div class="ed2-bank-actions">'+modes.map(function(mode){return '<a class="btn'+(mode==='generated'?' ghost':'')+'" href="'+runPath(m,s,mode)+'">'+(mode==='worksheet'?'كويز الشيتات':'كويز التدريب الإضافي')+'</a>';}).join('')+
+      '<div class="ed2-bank-actions">'+modes.map(function(mode){return '<a class="btn'+(mode==='generated'?' ghost':'')+'" href="'+runPath(m,s,mode)+'">'+(mode==='worksheet'?'اختبار أوراق العمل':'اختبار التدريب الإضافي')+'</a>';}).join('')+
       '<a class="btn ghost" href="'+bankPath(m,s)+'">عرض أسئلة المجموعة</a></div></li>';
   }).join('');}
   function moduleView(m){
@@ -54,9 +54,9 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
     var next=lectures.find(function(item){return item.id===m.id+1;});
     return wrap(back(base,'المحاضرات')+hero(m,titleFor(m),'')+
       '<div class="ed2-bank-actions"><a class="btn ghost" href="'+bankPath(m)+'">أسئلة المحاضرة</a></div>'+
-      '<section class="ec-note ec-toc"><h2>في الشرح دا</h2><ol>'+toc+'</ol></section>'+(m.id>=4?factors():'')+sections+
-      '<section class="ec-note"><h2>كويزات المحاضرة</h2><ul class="ec-sets">'+setLinks(m)+'</ul></section>'+
-      (next?'<p><a class="btn ghost" href="'+path(next)+'">المحاضرة الجاية · '+en(next.title)+'</a></p>':''),m.title,function(){
+      '<section class="ec-note ec-toc"><h2>محتويات الشرح</h2><ol>'+toc+'</ol></section>'+(m.id>=4?factors():'')+sections+
+      '<section class="ec-note"><h2>اختبارات المحاضرة</h2><ul class="ec-sets">'+setLinks(m)+'</ul></section>'+
+      (next?'<p><a class="btn ghost" href="'+path(next)+'">المحاضرة التالية · '+en(next.title)+'</a></p>':''),m.title,function(){
         var root=document.querySelector('.ec-route');focus(root.querySelector('h1'));
         root.querySelectorAll('[data-ec-topic]').forEach(function(b){b.addEventListener('click',function(){
           var dest=document.getElementById('ec-topic-'+b.dataset.ecTopic);dest.scrollIntoView({block:'start',behavior:'instant'});focus(dest.querySelector('h2'));
@@ -78,13 +78,13 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
     var answered=attempt!==undefined;
     if(q.reviewOnly){
       var options=q.choices.length?'<ol class="qo ed2-english" type="A" dir="ltr" lang="en">'+q.choices.map(function(text){return '<li>'+e(text)+'</li>';}).join('')+'</ol>':'';
-      return start+options+(answered?'<div class="ec-bank-feedback"><p data-ec-bank-result><strong>السؤال دا للمراجعة فقط.</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p></div>':'<button type="button" class="btn ghost" data-ec-bank-action="review">راجعت السؤال، ورّيني الملاحظة</button>')+'</article>';
+      return start+options+(answered?'<div class="ec-bank-feedback"><p data-ec-bank-result><strong>هذا السؤال للمراجعة فقط.</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p></div>':'<button type="button" class="btn ghost" data-ec-bank-action="review">عرض ملاحظة المراجعة</button>')+'</article>';
     }
     var choices=q.choices.map(function(text,i){
       var state=answered&&i===q.answer?' ok':answered&&i===attempt?' bad':'';
       return '<button class="q-opt'+state+'" type="button" lang="en" dir="ltr" data-ec-bank-choice="'+i+'"'+(answered?' disabled':'')+'><strong>'+'ABCD'[i]+'.</strong> '+e(text)+'</button>';
     }).join('');
-    var result=answered?'<div class="ec-bank-feedback"><p data-ec-bank-result><strong>'+(attempt===q.answer?'إجابتك صاح.':'إجابتك ما صاح. الإجابة الصحيحة: '+en('ABCD'[q.answer]))+'</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p><button type="button" class="btn ghost" data-ec-bank-action="reset">جرّب تاني</button></div>':'';
+    var result=answered?'<div class="ec-bank-feedback"><p data-ec-bank-result><strong>'+(attempt===q.answer?'إجابتك صحيحة.':'إجابتك غير صحيحة. الإجابة الصحيحة: '+en('ABCD'[q.answer]))+'</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p><button type="button" class="btn ghost" data-ec-bank-action="reset">أعد المحاولة</button></div>':'';
     return start+'<div class="ec-choices" role="group" aria-label="خيارات الإجابة">'+choices+'</div>'+result+'</article>';
   }
   function pool(mid){return mid?lectures.filter(function(m){return m.id===mid;}):lectures;}
@@ -94,7 +94,7 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
     });});
   }
   function total(r){return r.reduce(function(n,row){return n+row.questions.length;},0);}
-  function options(mid,setId){return '<option value="">كل الكويزات</option>'+(mid?lectureOptions(mid,setId):'');}
+  function options(mid,setId){return '<option value="">كل الاختبارات</option>'+(mid?lectureOptions(mid,setId):'');}
   function lectureOptions(mid,setId){return lesson(mid).sets.map(function(s){return '<option value="'+s.id+'"'+(s.id===setId?' selected':'')+'>'+e(s.title)+'</option>';}).join('');}
   function bankView(m,initialSet,initialMode){
     var lectureOptionsList='<option value="0">كل المحاضرات</option>'+lectures.map(function(item){return '<option value="'+item.id+'"'+(m&&m.id===item.id?' selected':'')+'>'+ar(item.id)+' · '+e(item.title)+'</option>';}).join('');
@@ -102,11 +102,11 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
     var h=m?hero(m,'بنك أسئلة المحاضرة',''):hero(course,'بنك الأسئلة العام','');
     return wrap(back(m?path(m):base,m?titleFor(m):'المحاضرات')+h+
       '<section class="ed2-bank ec-bank"><div class="ed2-bank-controls"><div class="ed2-filter" role="group" aria-label="نوع الأسئلة">'+
-      '<button class="btn'+(mode==='worksheet'?'':' ghost')+'" type="button" data-ec-filter="worksheet" aria-pressed="'+(mode==='worksheet')+'">أسئلة الشيتات <span></span></button>'+
+      '<button class="btn'+(mode==='worksheet'?'':' ghost')+'" type="button" data-ec-filter="worksheet" aria-pressed="'+(mode==='worksheet')+'">أسئلة أوراق العمل <span></span></button>'+
       '<button class="btn'+(mode==='generated'?'':' ghost')+'" type="button" data-ec-filter="generated" aria-pressed="'+(mode==='generated')+'">التدريب الإضافي <span></span></button></div>'+
       '<div class="ec-selects"><label class="ed2-lesson-select" for="ec-lecture-select">عرض حسب المحاضرة<select id="ec-lecture-select">'+lectureOptionsList+'</select></label>'+
-      '<label class="ed2-lesson-select" for="ec-set-select">عرض حسب الكويز<select id="ec-set-select"'+(!mid?' disabled':'')+'>'+options(mid,sid)+'</select></label></div></div>'+
-      '<p class="note">اختار إجابتك في كل سؤال. النتيجة والشرح بظهروا بعد اختيارك.</p><p class="note ec-bank-count" role="status"></p><button type="button" class="btn ghost" id="ec-alternate" hidden>شوف التدريب الإضافي</button><div class="ec-bank-list"></div></section>',
+      '<label class="ed2-lesson-select" for="ec-set-select">عرض حسب الاختبار<select id="ec-set-select"'+(!mid?' disabled':'')+'>'+options(mid,sid)+'</select></label></div></div>'+
+      '<p class="note">اختر إجابة لكل سؤال. تظهر النتيجة والشرح بعد اختيارك.</p><p class="note ec-bank-count" role="status"></p><button type="button" class="btn ghost" id="ec-alternate" hidden>عرض التدريب الإضافي</button><div class="ec-bank-list"></div></section>',
       m?'بنك الأسئلة · '+m.title:'بنك أسئلة الاقتصاد الهندسي',function(){
         var root=document.querySelector('.ec-bank'), l=root.querySelector('#ec-lecture-select'), s=root.querySelector('#ec-set-select');
         var buttons=Array.from(root.querySelectorAll('[data-ec-filter]'));
@@ -133,12 +133,12 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
         function render(){
           var fromSheets=rows(mid,sid,'worksheet'), extra=rows(mid,sid,'generated'), data=(mode==='worksheet'?fromSheets:extra).filter(function(row){return row.questions.length;});
           buttons.forEach(function(b,i){b.querySelector('span').textContent=ar(total(i?extra:fromSheets));});
-          status.textContent=data.length?badge(total(data)):mode==='worksheet'?'ما في أسئلة من الشيتات في الاختيار دا.':'ما في تدريب إضافي في الاختيار دا. شوف أسئلة الشيتات لو متاحة.';
+          status.textContent=data.length?badge(total(data)):mode==='worksheet'?'لا توجد أسئلة من أوراق العمل ضمن هذا الاختيار.':'لا يوجد تدريب إضافي ضمن هذا الاختيار. يمكنك عرض أسئلة أوراق العمل إن وجدت.';
           alternate.hidden=mode!=='worksheet'||data.length>0||total(extra)===0;
           shown.clear();data.forEach(function(row){row.questions.forEach(function(q){shown.set(q.id,q);});});
           list.innerHTML=data.map(function(row,i){
             return '<details class="ed2-bank-lesson" data-ec-group="'+row.lecture.id+'/'+row.set.id+'"'+(i?'':' open')+'><summary><span>'+ar(row.lecture.id)+' · '+en(row.set.title)+'</span><span class="badge wait">'+badge(row.questions.length)+'</span></summary>'+
-              '<div class="ed2-bank-items">'+subtitle(row.set.arTitle)+(row.questions.some(function(q){return !q.reviewOnly;})?'<p><a class="btn ghost" href="'+runPath(row.lecture,row.set,mode)+'">ابدأ كويز المجموعة</a></p>':'')+row.questions.map(function(q){return bankQuestion(q,attempts.get(q.id));}).join('')+'</div></details>';
+              '<div class="ed2-bank-items">'+subtitle(row.set.arTitle)+(row.questions.some(function(q){return !q.reviewOnly;})?'<p><a class="btn ghost" href="'+runPath(row.lecture,row.set,mode)+'">ابدأ اختبار المجموعة</a></p>':'')+row.questions.map(function(q){return bankQuestion(q,attempts.get(q.id));}).join('')+'</div></details>';
           }).join('');
         }
         buttons.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.ecFilter);});});
@@ -151,17 +151,17 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
   function practice(m,s,mode){
     var questions=s.questions.filter(function(q){return q.origin===mode&&!q.reviewOnly;});
     if(!questions.length)return bankView(m,s,mode);
-    return wrap(back(path(m),titleFor(m))+hero(s,'كويز · '+titleFor(m),'')+(m.id>=4?factors():'')+
+    return wrap(back(path(m),titleFor(m))+hero(s,'اختبار · '+titleFor(m),'')+(m.id>=4?factors():'')+
       '<section class="ec-note"><div id="ec-quiz"></div><p><a href="'+bankPath(m,s,mode)+'">راجع أسئلة المجموعة في البنك</a></p></section>',s.title,function(){
         var root=document.getElementById('ec-quiz'), index=0, right=0, total=questions.length, misses=[];
         function restart(){index=0;right=0;misses=[];draw();}
         function start(){
-          root.innerHTML='<p>'+badge(total)+' · بعد كل إجابة بتشوف الشرح.</p><button id="ec-start" type="button" class="btn">ابدأ الكويز</button>';
+          root.innerHTML='<p>'+badge(total)+' · يظهر الشرح بعد كل إجابة.</p><button id="ec-start" type="button" class="btn">ابدأ الاختبار</button>';
           root.querySelector('#ec-start').addEventListener('click',restart);
         }
         function done(){
-          root.innerHTML='<div class="q-result"><h2 class="q-score">النتيجة: '+M37UI.ratio(right,total)+'</h2><p>'+M37UI.pct(Math.round(100*right/total))+'</p><button id="ec-retry" type="button" class="btn">أعد الكويز</button></div>'+
-            (misses.length?'<details class="ed2-bank-lesson"><summary>راجع الأسئلة الغلط · '+badge(misses.length)+'</summary>'+misses.map(question).join('')+'</details>':'');
+          root.innerHTML='<div class="q-result"><h2 class="q-score">النتيجة: '+M37UI.ratio(right,total)+'</h2><p>'+M37UI.pct(Math.round(100*right/total))+'</p><button id="ec-retry" type="button" class="btn">أعد الاختبار</button></div>'+
+            (misses.length?'<details class="ed2-bank-lesson"><summary>راجع الأسئلة التي أخطأت فيها · '+badge(misses.length)+'</summary>'+misses.map(question).join('')+'</details>':'');
           focus(root.querySelector('h2'));root.querySelector('#ec-retry').addEventListener('click',restart);
         }
         function draw(){
@@ -174,7 +174,7 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
             if(locked)return;locked=true;var correct=i===q.answer;if(correct)right++;else misses.push(q);
             choices.forEach(function(x,n){x.disabled=true;if(n===q.answer)x.classList.add('ok');else if(n===i)x.classList.add('bad');});
             var f=root.querySelector('#ec-feedback');
-            f.innerHTML='<p><strong>'+(correct?'صاح.':'ما صاح. الإجابة '+en('ABCD'[q.answer])+'.')+'</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p><button type="button" class="btn">'+(index+1===total?'شوف النتيجة':'السؤال الجاي')+'</button>';
+            f.innerHTML='<p><strong>'+(correct?'إجابة صحيحة.':'إجابة غير صحيحة. الإجابة الصحيحة: '+en('ABCD'[q.answer])+'.')+'</strong></p><p class="ed2-feedback">'+prose(q.explanation)+'</p><button type="button" class="btn">'+(index+1===total?'عرض النتيجة':'السؤال التالي')+'</button>';
             f.querySelector('button').focus();f.querySelector('button').addEventListener('click',function(){index++;if(index===total)done();else draw();});
           });});
         }

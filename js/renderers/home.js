@@ -29,14 +29,14 @@ function soonCardHtml(s){
     '<span class="card-tags">' + trackTag(s) + '<span class="status soon">قريباً</span></span></div>' +
     '<h3>' + s.title + '</h3>' +
     '<div class="en latin" dir="ltr" style="text-align:right">' + s.en + '</div>' +
-    '<div class="soon-note">لسه ما اترفع ليها محتوى</div></article>';
+    '<div class="soon-note">لم يُنشر محتوى هذا المقرر بعد</div></article>';
 }
 function trackPickHtml(){
   var reg = window.M37_REGISTRY;
   var tr = M37Store.getTrack();
   if (!tr){
     return '<section class="track-pick" aria-labelledby="pick-title">' +
-      '<h2 id="pick-title">اختار تخصصك</h2>' +
+      '<h2 id="pick-title">اختر تخصصك</h2>' +
       '<div class="track-btns">' +
         reg.tracks.filter(function(t){ return t.id !== 'general'; }).map(function(t){
           return '<button type="button" class="track-btn" data-track="' + t.id + '"><span class="tb-ar">' + t.title + '</span><span class="tb-en latin" dir="ltr">' + t.en + '</span></button>';
