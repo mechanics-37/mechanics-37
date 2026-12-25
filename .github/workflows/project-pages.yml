@@ -32,6 +32,7 @@ jobs:
     if: github.repository == 'mechanics-37/mechanics-37' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
     permissions:
       contents: read
+      deployments: read
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.identity.outputs.artifact }}
@@ -154,12 +155,13 @@ jobs:
           EXPECTED_MAIN: ${{ inputs.expected_main }}
           PRIOR_DEPLOYMENT: ${{ inputs.prior_deployment }}
           PRIOR_VERSION: ${{ inputs.prior_version }}
+          API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
           [[ "$PRIOR_DEPLOYMENT" =~ ^[1-9][0-9]+$ ]]
           base=https://api.github.com/repos/mechanics-37/mechanics-37
-          api() { curl --fail --silent --show-error --max-time 12 "$@"; }
+          api() { curl --fail --silent --show-error --max-time 12 --header "Authorization: Bearer $API_TOKEN" "$@"; }
           # Environment jobs create deployment rows before their first step; only ignore later terminal failures.
           test "$(api "$base/git/ref/heads/main" | jq -er .object.sha)" = "$EXPECTED_MAIN"
           deployments=$(api "$base/deployments?environment=github-pages&per_page=100")
