@@ -1,16 +1,16 @@
 {
-  "version": "20261225044554-b709802",
+  "version": "20261225213212-1d5abb6",
   "files": [
     {
       "path": "404.html",
       "bytes": 1386,
-      "sha256": "9917647266b1a9e9809497390c632270399dbd040de20bc0d14e892df85a9b0c",
+      "sha256": "91ef72ba94e52e4baa550c29c3f37e09de6067c14b76bda40f353893632c42ee",
       "mime": "text/html; charset=utf-8"
     },
     {
       "path": "README.md",
-      "bytes": 4318,
-      "sha256": "5b2d679ea4a03ba1365e3a8c468a5a6296c80b3367b020e4037de43ce8cfb361",
+      "bytes": 4314,
+      "sha256": "a156bd2a903209d8f2b1cd80d7e760b6362de92fe8491de6671ffe298ac057fc",
       "mime": "text/markdown; charset=utf-8"
     },
     {
@@ -225,8 +225,8 @@
     },
     {
       "path": "data/registry.js",
-      "bytes": 6311,
-      "sha256": "72caa986f10cf211e4e8a5e9e024406edea456abeccf105930b56acfa8b0c57d",
+      "bytes": 6354,
+      "sha256": "2c051dd03d6be8e51a281adf41ebd60abc69453a7a0e5a81b937d2854738725b",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -354,6 +354,258 @@
       "bytes": 64124,
       "sha256": "68ff8e6cadb13d40e7499de88166fc0470ec948f79568f325fa2eef918edf67d",
       "mime": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-dampers.mp4",
+      "bytes": 11674935,
+      "sha256": "bfba2972068f97fcc4874c3b7e09924d350551abf39afbc7d2896643ea1ccfaf",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-equivalent-spring.mp4",
+      "bytes": 6965909,
+      "sha256": "355fb3ac3a5cec66a8b69e0070c8f55389e939a728c7a902bce3926cb9e11a55",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-forced-resonance.mp4",
+      "bytes": 13008480,
+      "sha256": "bddfcdfa5e2bd098d649a68e57e8500e43716c24d4677f45296ac114609cb3ea",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-motorcycle.mp4",
+      "bytes": 8794441,
+      "sha256": "873aed3e769a1d7b948e09632bdde46a2246402a37b2c74b007b42524b5facba",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-spring-pendulum.mp4",
+      "bytes": 8852206,
+      "sha256": "daf89db6fd5fb0ccecf90da05b852ae65e2878e8e5c4147c712932d91837b35c",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-tacoma.mp4",
+      "bytes": 13612949,
+      "sha256": "086385d68e3fafe61be3f8b776cc31078800b283742074b2f306cbcd06dfcd1f",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/catalog.js",
+      "bytes": 9695,
+      "sha256": "f3a5914d553de6587e1894c2e4a76e6e08d12f64be619629bf32c188930bb9e5",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/course.js",
+      "bytes": 7055,
+      "sha256": "00403ab1b32eba5a024da8b76e2a1f005f6b82ee705cbd9406b6cbe7393905b8",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lesson.css",
+      "bytes": 13833,
+      "sha256": "050e2a58ff423ba240262bbd678470fa7873c5a57505b0c215e3d7091d06e4a7",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-1.js",
+      "bytes": 35398,
+      "sha256": "5bdc5820fb797bbc6276181482cb2103922e6600c296ec917dd621d69d51c226",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-2.js",
+      "bytes": 42909,
+      "sha256": "11026378dcaddc6d1c41a68af0725ee39211a5dc234b1895f3d5d94917fef8dc",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-3.js",
+      "bytes": 69092,
+      "sha256": "98c78a2c76b71383c7ebfe12e48587392c8076bce71bc2688b50f2424de8c73f",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-4.js",
+      "bytes": 60146,
+      "sha256": "c125c0f79447eed7566d8f79cb56e4c24fa1924380384f918f1afa772c215198",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-5.js",
+      "bytes": 43443,
+      "sha256": "54eabe6dd0d264cccf1f7ce4e57ffdb63e4e1bfb7c2d234f4a5bb70172dc6a18",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-6.js",
+      "bytes": 113966,
+      "sha256": "52937b63efef5537ddf1c98e40b256565b6d1f8565bd048c80780c5c90b97653",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-1.js",
+      "bytes": 27855,
+      "sha256": "bedaa6c6bff65369c0d572f0a87577443867f2c6d273f13dee8819fc986fa9c4",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-2.js",
+      "bytes": 56646,
+      "sha256": "f0ded8664f0bc7c0e95541c91fcbc9e2b9084f2305d96a64ca8b7928cd2e7b71",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-3.js",
+      "bytes": 40171,
+      "sha256": "a32737a36850e18e30fb186b385aaccd7c7e5976ba42d9f03a73a81bc96e4bbd",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-4.js",
+      "bytes": 54495,
+      "sha256": "a52b3e6df8ad84babdb137f9efe2152c4cbf1f78678519d5cd1410f15d025260",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-5.js",
+      "bytes": 71307,
+      "sha256": "c7009b843115eb4afb498e9a3380f5710e988be38b3370ff14249aa534ccc10d",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-6.js",
+      "bytes": 63709,
+      "sha256": "79698d54ab6e9b7fae24428a6625ab2e3335ee578b6f6d9ac57c2c6179ece333",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-1.js",
+      "bytes": 50387,
+      "sha256": "d96296f5a3a2492e555279e8ea54f6031efa8ff9279b23169d5b55a831052cf5",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-2.js",
+      "bytes": 52980,
+      "sha256": "d091cf4a664d3c9ca516d957668e270cb0d5028d83afec2b2b465906423a2b31",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-3.js",
+      "bytes": 43691,
+      "sha256": "6d0002207bd061830c4d5dd30fbef37e7a8ea38c14adab60e0879439db380140",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-4.js",
+      "bytes": 47097,
+      "sha256": "294b082f2c3a88d6d511c5fd2112a1e1dc341eedfb48ebd77622530735093eed",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-5.js",
+      "bytes": 68126,
+      "sha256": "748b9b010c5fb17d8233ff11b84d54795f79fce239bc4cd8ddcc785f67fc8223",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-1.js",
+      "bytes": 56869,
+      "sha256": "e69ad9e7b9bb3aae0c88ac2bf5cb293cc6e5564ef0d91edaf473fe44b53b1aae",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-2.js",
+      "bytes": 103872,
+      "sha256": "0bc47839f9a169c12701b458c7d454267e8f0be9de54e81777596863eba738ed",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-3.js",
+      "bytes": 60546,
+      "sha256": "568b7ab487af820d2e11a36d255b7b4eecba8653d98623ea9f37ed3da8eb60c3",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-4.js",
+      "bytes": 140073,
+      "sha256": "1703d51ea4a3ac7a6bddaf393df5f9020cdb528d2a4b9ecc1fe9598a2e00ddca",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-5.js",
+      "bytes": 102298,
+      "sha256": "564bdd2186bd5eba01b3a31dbcb2204528d24f793627a99f9ae81b19b491ceaa",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-6.js",
+      "bytes": 175619,
+      "sha256": "c544b9fde105520d7458461926bf77cc7647806c54023a0065a1a02d9f215e50",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/5-1.js",
+      "bytes": 48210,
+      "sha256": "cd05b431b4afbdfd60e549223d69cc20a71aaa3c5616eb16188f0cff582a937f",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/5-2.js",
+      "bytes": 44532,
+      "sha256": "834d78377721ee7d3da746830a2f015c3226d70a489efc633e5de66a34185f0c",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-1.js",
+      "bytes": 44548,
+      "sha256": "de449a4ce638cd6a1b1469178ece524024ca5f7e28413abf780cda9323a8cd59",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-2.js",
+      "bytes": 45753,
+      "sha256": "d2bdc73cb1189dc78663ce2c336790253323f670dc029c039fbee790be293c60",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-3.js",
+      "bytes": 48468,
+      "sha256": "347afb0255a8b9491f3f6dd07ade912c00f392bc73f2473530788e186df16ee7",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-4.js",
+      "bytes": 60963,
+      "sha256": "59fb09fbb4508763d6c706cb5cc74b9c40fad4760c14f1e1033192f4758a7336",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-5.js",
+      "bytes": 62699,
+      "sha256": "61cb0653892615a9d8bbedef611e1f4931ed519375cc5dad32dc53bec9c0d06d",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-6.js",
+      "bytes": 60960,
+      "sha256": "960057afde90b8a6f696476e06ab6f2d5100d32e398ca5a460083f1fb809556e",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-7.js",
+      "bytes": 42707,
+      "sha256": "cee359d848b0abacaae30811eed2867c6327ee01a2fe6a1aa3545f9fbc55f439",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-8.js",
+      "bytes": 81123,
+      "sha256": "6e160340e454059b253dcc118e5e4480665a28f375511c1e1f2ec66b2225f859",
+      "mime": "text/javascript; charset=utf-8"
     },
     {
       "path": "heat-exam-worked.html",
@@ -526,13 +778,13 @@
     {
       "path": "index.html",
       "bytes": 7335,
-      "sha256": "a98adf8090198c56b136083a81b1b4f62480d6467b1c96e8f78522c24e6c3217",
+      "sha256": "37bc5dd13f0b842ae53321f9ed545f0f9a572270cc8deebcd0c337fcaaf6eb37",
       "mime": "text/html; charset=utf-8"
     },
     {
       "path": "js/app.js",
-      "bytes": 16388,
-      "sha256": "54f7456e90b9a4ce0f8d438f256fd716b0369702e7826bbfff0dc71fa3c16bf6",
+      "bytes": 16772,
+      "sha256": "b64f3745f7d245fd1ac784b296349528de33f1f5d5f6ac9a46e9411e64aba345",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -543,8 +795,8 @@
     },
     {
       "path": "js/course-loader.js",
-      "bytes": 6362,
-      "sha256": "778b2916ed1b20ea5eb23927da68028711851b570caba907936d016aafdab1a5",
+      "bytes": 6824,
+      "sha256": "14dc7d80d8ab29bebd2d0891eb4c908a3f1db712b9253d90a3755305e3f4a1e5",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -700,7 +952,7 @@
     {
       "path": "manifest.json",
       "bytes": 1039,
-      "sha256": "4f7db3b699e04557557aa89247d586beba2db78db25e362c9f291603139e7792",
+      "sha256": "55f7c3148fb055ed2e6d6b00ac9e9aeb2b3f5aabfc8739c9eebad575faf1a55b",
       "mime": "application/json; charset=utf-8"
     },
     {
@@ -712,7 +964,7 @@
     {
       "path": "version.json",
       "bytes": 37,
-      "sha256": "713f13a80d49b7356eb3b8cf9069a959e0dfa25cf16de95744fb5183e97076f9",
+      "sha256": "fa08dedbeb6d6a3ca48f02cf2d27ffe1afc2fddc330b8dfcf5eadc4cefecc3bc",
       "mime": "application/json; charset=utf-8"
     }
   ]

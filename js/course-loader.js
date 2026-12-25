@@ -67,6 +67,12 @@ var M37CourseLoader=(function(){
       if(mode==='fullquiz')paths.push('js/renderers/timed-exam.js');
     }else if(id==='engineering-economics'){
       paths.push(prefix+'engineering-economics/lectures.js',prefix+'engineering-economics.js');
+    }else if(id==='vibrations'){
+      var vib=prefix+'vibrations/';
+      paths.push(vib+'catalog.js',vib+'course.js',vib+'lesson.css');
+      if(mode==='lesson'&&/^[1-6]$/.test(parts[1])&&/^[1-9][0-9]?$/.test(parts[2])&&Number(parts[2])<=[6,6,5,6,2,8][mid-1]){
+        paths.push(vib+'lessons/'+parts[1]+'-'+parts[2]+'.js');
+      }
     }else if(id==='heat-mass-transfer'){
       paths.push(prefix+'heat-mass-transfer/mcq-bank.js',prefix+'heat-mass-transfer/mcq-view.js');
     }
@@ -75,8 +81,10 @@ var M37CourseLoader=(function(){
   function script(path){
     if(scripts.has(path))return scripts.get(path);
     var promise=new Promise(function(resolve,reject){
-      var el=document.createElement('script');
-      el.async=false;el.src=path+'?v='+encodeURIComponent(window.M37_VERSION);
+      var style=path.endsWith('.css'), el=document.createElement(style?'link':'script');
+      var url=path+'?v='+encodeURIComponent(window.M37_VERSION);
+      if(style){el.rel='stylesheet';el.href=url;}
+      else{el.async=false;el.src=url;}
       var failure=null;
       function evaluateError(e){
         if(e.filename===el.src)failure=e.error||new Error(e.message||('Could not evaluate '+path));
@@ -89,7 +97,7 @@ var M37CourseLoader=(function(){
         complete.add(path);resolve();
       }
       // A same-origin script can throw even though its element later fires load.
-      window.addEventListener('error',evaluateError);
+      if(!style)window.addEventListener('error',evaluateError);
       el.onload=function(){finish(failure);};
       el.onerror=function(){finish(failure||new Error('Could not load '+path));};
       document.head.appendChild(el);

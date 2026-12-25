@@ -64,7 +64,7 @@ function homeHeaderHtml(){
 
 /* ---------- subject header: tabs generated from subject.sections ---------- */
 function subjectHeaderHtml(subj){
-  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2'||subj.id==='engineering-economics';
+  var heat=subj.id==='heat-mass-transfer', isMatlab=subj.id==='matlab', compact=heat||isMatlab||subj.id==='engineering-design-2'||subj.id==='engineering-economics'||subj.id==='vibrations';
   var ddMenu = '';
   var tabs = subj.sections.map(function(sec){
     if (sec.type === 'modules'){
@@ -191,7 +191,7 @@ function routeSubject(subj, parts){
   if (typeof subj.render === 'function'){
     /* a subject may draw its own views (parts = route segments after the subject id) */
     var out = subj.render(parts);
-    if (out){ go(out.html, out.title); if(out.mount)out.mount(); return; }
+    if (out){ go(out.html, out.title); if(out.mount)out.mount(chromeListeners.signal); return; }
     location.replace('#/' + subj.id); return;
   }
   var sec = parts[0] || 'dashboard';
@@ -243,6 +243,12 @@ function route(){
   var token=++routeVersion;
   window.M37TimedExam?.stop();
   var h = location.hash.replace(/^#\/?/, '');
+  /* Preserve links from the original Vibrations lesson and unit indexes. */
+  var vibLegacy=h.match(/^lesson-([1-6])-([1-9]\d*)(\/.*)?$/) || h.match(/^unit-([1-6])$/);
+  if(vibLegacy){
+    location.replace('#/vibrations/'+(vibLegacy[2]?'lesson/'+vibLegacy[1]+'/'+vibLegacy[2]+(vibLegacy[3]||''):'module/'+vibLegacy[1]));
+    return;
+  }
   /* legacy hub hashes from the pre-SPA site */
   var legacy = h.match(/^(m|practice|exam|quiz|cheatsheet)(\/|$)(.*)$/);
   if (legacy){

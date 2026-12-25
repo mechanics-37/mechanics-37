@@ -297,6 +297,216 @@
       "source": "data/subjects/matlab/trainer-data.js"
     },
     {
+      "path": "data/subjects/vibrations/audio/ep-dampers.mp4",
+      "source": "data/subjects/vibrations/audio/ep-dampers.mp4",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-equivalent-spring.mp4",
+      "source": "data/subjects/vibrations/audio/ep-equivalent-spring.mp4",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-forced-resonance.mp4",
+      "source": "data/subjects/vibrations/audio/ep-forced-resonance.mp4",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-motorcycle.mp4",
+      "source": "data/subjects/vibrations/audio/ep-motorcycle.mp4",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-spring-pendulum.mp4",
+      "source": "data/subjects/vibrations/audio/ep-spring-pendulum.mp4",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/audio/ep-tacoma.mp4",
+      "source": "data/subjects/vibrations/audio/ep-tacoma.mp4",
+      "mime": "video/mp4"
+    },
+    {
+      "path": "data/subjects/vibrations/catalog.js",
+      "source": "data/subjects/vibrations/catalog.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/course.js",
+      "source": "data/subjects/vibrations/course.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lesson.css",
+      "source": "data/subjects/vibrations/lesson.css",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-1.js",
+      "source": "data/subjects/vibrations/lessons/1-1.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-2.js",
+      "source": "data/subjects/vibrations/lessons/1-2.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-3.js",
+      "source": "data/subjects/vibrations/lessons/1-3.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-4.js",
+      "source": "data/subjects/vibrations/lessons/1-4.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-5.js",
+      "source": "data/subjects/vibrations/lessons/1-5.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/1-6.js",
+      "source": "data/subjects/vibrations/lessons/1-6.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-1.js",
+      "source": "data/subjects/vibrations/lessons/2-1.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-2.js",
+      "source": "data/subjects/vibrations/lessons/2-2.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-3.js",
+      "source": "data/subjects/vibrations/lessons/2-3.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-4.js",
+      "source": "data/subjects/vibrations/lessons/2-4.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-5.js",
+      "source": "data/subjects/vibrations/lessons/2-5.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/2-6.js",
+      "source": "data/subjects/vibrations/lessons/2-6.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-1.js",
+      "source": "data/subjects/vibrations/lessons/3-1.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-2.js",
+      "source": "data/subjects/vibrations/lessons/3-2.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-3.js",
+      "source": "data/subjects/vibrations/lessons/3-3.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-4.js",
+      "source": "data/subjects/vibrations/lessons/3-4.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/3-5.js",
+      "source": "data/subjects/vibrations/lessons/3-5.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-1.js",
+      "source": "data/subjects/vibrations/lessons/4-1.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-2.js",
+      "source": "data/subjects/vibrations/lessons/4-2.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-3.js",
+      "source": "data/subjects/vibrations/lessons/4-3.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-4.js",
+      "source": "data/subjects/vibrations/lessons/4-4.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-5.js",
+      "source": "data/subjects/vibrations/lessons/4-5.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/4-6.js",
+      "source": "data/subjects/vibrations/lessons/4-6.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/5-1.js",
+      "source": "data/subjects/vibrations/lessons/5-1.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/5-2.js",
+      "source": "data/subjects/vibrations/lessons/5-2.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-1.js",
+      "source": "data/subjects/vibrations/lessons/6-1.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-2.js",
+      "source": "data/subjects/vibrations/lessons/6-2.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-3.js",
+      "source": "data/subjects/vibrations/lessons/6-3.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-4.js",
+      "source": "data/subjects/vibrations/lessons/6-4.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-5.js",
+      "source": "data/subjects/vibrations/lessons/6-5.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-6.js",
+      "source": "data/subjects/vibrations/lessons/6-6.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-7.js",
+      "source": "data/subjects/vibrations/lessons/6-7.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "data/subjects/vibrations/lessons/6-8.js",
+      "source": "data/subjects/vibrations/lessons/6-8.js",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "heat-exam-worked.html",
       "mime": "text/html; charset=utf-8",
       "heat_redirect": ""
