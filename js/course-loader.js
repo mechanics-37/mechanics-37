@@ -1,8 +1,8 @@
 /* Load only data and tools needed by the active route. Shared dashboard metadata
    mirrors the existing banks' sizes; change it with a course's bank/lesson structure. */
 var MATLAB_RELEASES = {
-  6: {at: Date.parse('2026-12-19T22:00:00Z'), note:'بتتفتح يوم الأحد ٢٠ ديسمبر ٢٠٢٦'},
-  7: {at: Date.parse('2026-12-26T22:00:00Z'), note:'بتتفتح يوم الأحد ٢٧ ديسمبر ٢٠٢٦'}
+  6: {at:Infinity, note:'لا يوجد تاريخ فتح معلن حالياً'},
+  7: {at:Infinity, note:'لا يوجد تاريخ فتح معلن حالياً'}
 };
 function matlabLectureLock(id){var r=MATLAB_RELEASES[id];return r&&Date.now()<r.at?r:null;}
 var M37CourseMeta=(function(){
