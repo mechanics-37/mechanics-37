@@ -200,10 +200,13 @@ jobs:
         env:
           EXPECTED_MAIN: ${{ inputs.expected_main }}
           PRIOR_VERSION: ${{ inputs.prior_version }}
+          API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_MAIN" =~ ^[0-9a-f]{40}$ && "$GITHUB_SHA" == "$EXPECTED_MAIN" ]]
-          test "$(curl --fail --silent --show-error --max-time 12 https://api.github.com/repos/mechanics-37/mechanics-37/git/ref/heads/main | jq -er .object.sha)" = "$EXPECTED_MAIN"
+          base=https://api.github.com/repos/mechanics-37/mechanics-37
+          api() { curl --fail --silent --show-error --max-time 12 --header "Authorization: Bearer $API_TOKEN" "$@"; }
+          test "$(api "$base/git/ref/heads/main" | jq -er .object.sha)" = "$EXPECTED_MAIN"
           curl --fail --silent --show-error --max-time 12 https://mechanics-37.github.io/mechanics-37/version.json | jq -e --arg expected "$PRIOR_VERSION" '.version == $expected and ($expected | test("^[0-9]{14}-[0-9a-f]{7}$"))'
       - name: Publish that one verified full artifact
         id: publish
