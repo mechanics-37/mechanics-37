@@ -9,7 +9,7 @@ control=Path(__file__).resolve().parent
 receipt=json.loads((control/'current-receipt.json').read_text())
 expected={x['path']:(x['bytes'],x['sha256']) for x in receipt['files']}
 allowed_directories={str(p) for f in expected for p in PurePosixPath(f).parents}
-assert len(expected)==len(receipt["files"])==161
+assert len(expected)==len(receipt["files"])==162
 seen=set()
 with tarfile.open(sys.argv[1],'r:') as tf:
     for t in tf:

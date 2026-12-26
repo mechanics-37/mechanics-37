@@ -3,7 +3,7 @@
    regains focus. If it names a different version than the one baked into this page
    (window.M37_VERSION), the page reloads ONCE through a cache-busting ?u= URL.
    Exam attempts and all progress live in localStorage (see js/state.js), so the
-   reload loses nothing. There is no service worker and no offline cache. */
+   reload loses nothing. Vibrations keeps a separate cache for its podcasts and the player shell. */
 (function(){
   "use strict";
   var KEY = "m37:update-reload";

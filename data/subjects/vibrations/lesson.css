@@ -74,6 +74,9 @@
 .vp-page .vp-podcast-heading h2{margin:0;font-size:17px;line-height:1.5;color:var(--ink)}
 .vp-podcast-heading time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .vp-podcast-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:7px;background:var(--gold-tint);color:var(--gold-deep);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.vp-podcast-actions{display:flex;flex-wrap:wrap;gap:8px}
+.vp-podcast-actions:has(button:not([hidden]))+audio{margin-block-start:6px}
+.vp-podcast-restart{background:var(--surface);color:var(--ink-2)}
 .vp-podcast-play span{font-size:12px}
 .vp-podcast audio{display:block;width:100%;height:54px;max-width:420px}
 .vp-podcast [hidden]{display:none}

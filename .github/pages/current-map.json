@@ -802,6 +802,11 @@
       "source": "src/shared/redirects/matlab.html"
     },
     {
+      "path": "vibrations-offline.js",
+      "mime": "text/javascript; charset=utf-8",
+      "source": "vibrations-offline.js"
+    },
+    {
       "path": "version.json",
       "mime": "application/json; charset=utf-8",
       "source": "version.json"
