@@ -14,7 +14,16 @@ var M37UI=(function(){
   }
   function ratio(a,b){return '<bdi class="site-ratio" dir="rtl">'+digits(Number(a))+' من '+digits(Number(b))+'</bdi>';}
   function pct(n){return digits(Number(n))+'٪';}
-  return {digits:digits,questions:questions,groups:groups,units:units,lessons:lessons,hero:hero,ratio:ratio,pct:pct};
+  /* One result action row for every course: the primary action is the next step,
+     the ghost actions repeat or open the review, and plain links step back. */
+  function resultActions(items){
+    return '<div class="result-actions">'+items.filter(Boolean).map(function(it){
+      var cls='btn'+(it.ghost?' ghost':'')+(it.cls?' '+it.cls:'')+(it.link?' result-link':'');
+      if(it.href)return '<a class="'+cls+'" href="'+it.href+'">'+it.label+'</a>';
+      return '<button class="'+cls+'" type="button"'+(it.attrs?' '+it.attrs:'')+'>'+it.label+'</button>';
+    }).join('')+'</div>';
+  }
+  return {digits:digits,questions:questions,groups:groups,units:units,lessons:lessons,hero:hero,ratio:ratio,pct:pct,resultActions:resultActions};
 })();
 /* Shared content utilities: escaping, tables, Arabic explanation toggles, code blocks. */
 

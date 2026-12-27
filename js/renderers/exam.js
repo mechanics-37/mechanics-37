@@ -14,12 +14,16 @@ function quizCenterView(){
       (done&&next>=0?'<a class="btn ghost" href="#/matlab/practice/'+m.id+'/'+next+'">استأنف المجموعة '+ar(next+1)+'</a>':'')+
       (qs>=50?'<a class="btn ghost" href="#/matlab/exam/'+m.id+'">اختبار الوحدة</a>':'')+'</div></article>';
   }).join('');
-  var l7=matlabLectureLock(7), lockClass=l7?' ghost m37-locked site-lock':'', state=l7?' · غير متاح':'';
+  var l7=matlabLectureLock(7);
+  function examEntry(href,label,ghost){
+    if(!l7)return '<a class="btn'+(ghost?' ghost':'')+'" href="'+href+'">'+label+'</a>';
+    return '<button class="btn m37-locked site-lock" type="button" disabled aria-disabled="true">'+label+' · غير متاح</button>';
+  }
   return '<div class="site-quiz-entry" dir="rtl" lang="ar"><nav class="back matlab-quiz-back"><a href="#/matlab">لوحة المقرر</a></nav>'+
     M37UI.hero('مركز الاختبارات','MATLAB','','في كل وحدة مجموعات تدريب من ١٠ أسئلة مع شرح بعد كل إجابة، واختبار موقّت من ٥٠ سؤال مع المراجعة بعد التسليم.')+
-    '<section class="matlab-quiz-actions"><h2>اختبارات وتدريبات المقرر</h2><div class="site-quiz-links"><a class="btn'+lockClass+'" href="#/matlab/mock">الاختبار الشامل (٥٠ سؤال)'+state+'</a> '+
-    '<a class="btn ghost'+(l7?' m37-locked site-lock':'')+'" href="#/matlab/block-names">تدريب أسماء البلوكات'+state+'</a></div>'+
-    (l7?'<p class="note">'+l7.note+'.</p>':'')+'</section><div class="grid">'+rows+'</div></div>';
+    '<section class="matlab-quiz-actions"><h2>اختبارات وتدريبات المقرر</h2><div class="site-quiz-links">'+examEntry('#/matlab/mock','الاختبار الشامل (٥٠ سؤال)')+' '+
+    examEntry('#/matlab/block-names','تدريب أسماء البلوكات',true)+'</div>'+
+    (l7?'<p class="note">الاختبار الشامل وتدريب أسماء البلوكات بيفتحوا مع المحاضرة ٧. '+l7.note+'.</p>':'')+'</section><div class="grid">'+rows+'</div></div>';
 }
 
 /* ---------- practice ---------- */
@@ -51,13 +55,16 @@ function runPractice(m, setIdx){
 function practiceEngine(m, setIdx){
   var qs = m.questions.slice(setIdx*10, setIdx*10+10);
   if (qs.length < 10) return;
+  var nSets = Math.ceil(qCount(m)/10);
+  var next = setIdx + 1 < nSets ? {href:'#/matlab/practice/' + m.id + '/' + (setIdx+1), label:'المجموعة التالية'}
+    : (qCount(m) >= 50 ? {href:'#/matlab/exam/' + m.id, label:'اختبار الوحدة ' + M37UI.digits(m.id)} : null);
   runQuestionList(qs, function(score, wrong){
     var p = prog();
     var key = m.id + '-' + setIdx;
     var prev = practiceScore(p, key);
     p.practice[key] = {done: true, score: (prev && prev.score > score) ? prev.score : score, total: qs.length};
     saveProg(p);
-  }, {back: '#/matlab/practice/' + m.id, backLabel: 'الرجوع للمجموعات', mid: m.id, fullReview: !!m.setTitles});
+  }, {back: '#/matlab/practice/' + m.id, backLabel: 'الرجوع للمجموعات', mid: m.id, fullReview: !!m.setTitles, next: next});
 }
 /* Shared practice runner with option shuffle, marks, and redo-wrong. */
 function runQuestionList(origQs, onFinish, ctx){
@@ -121,11 +128,14 @@ function runQuestionList(origQs, onFinish, ctx){
   function finish(){
     bar.style.width = '100%';
     if (qs === firstRun) onFinish(score, wrong);
+    var acts = [];
+    if (ctx.next) acts.push({href: ctx.next.href, label: ctx.next.label});
+    if (wrong.length) acts.push({label: 'أعِد الأسئلة التي أخطأت فيها (' + M37UI.digits(wrong.length) + ')', ghost: true, attrs: 'id="redo-wrong"'});
+    if (ctx.fullReview) acts.push({label: 'راجع الإجابات', ghost: true, attrs: 'id="jump-to-set-review"'});
+    acts.push({href: ctx.back, label: ctx.backLabel, link: true});
+    acts.push({href: '#/matlab/module/' + ctx.mid, label: 'صفحة الوحدة', link: true});
     var h = '<div class="q-result"><div class="q-score">' + M37UI.ratio(score,qs.length) + '</div>' +
-      '<p>' + M37UI.pct(Math.round(score / qs.length * 100)) + '</p><div class="q-result-actions" style="margin-top:10px">';
-    if (wrong.length) h += '<button class="btn" id="redo-wrong" type="button">أعِد الأسئلة التي أخطأت فيها (' + M37UI.digits(wrong.length) + ')</button> ';
-    if (ctx.fullReview) h += '<button class="btn ghost" id="jump-to-set-review" type="button">راجع الإجابات</button> ';
-    h += '<a class="btn ghost" href="' + ctx.back + '">' + ctx.backLabel + '</a> <a class="btn ghost" href="#/matlab/module/' + ctx.mid + '">صفحة الوحدة</a></div></div>';
+      '<p>' + M37UI.pct(Math.round(score / qs.length * 100)) + '</p>' + M37UI.resultActions(acts) + '</div>';
     if (ctx.fullReview) {
       prog.textContent = 'اكتمل التدريب';
       h += '<h3 dir="rtl" lang="ar" style="text-align:right">مراجعة إجاباتك</h3><div class="q-review" id="set-review" tabindex="-1">' + qs.map(function(q, j){

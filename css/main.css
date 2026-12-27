@@ -399,6 +399,13 @@
 .m37hub .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-bright)}
 .m37hub .btn.ghost:hover{background:var(--gold-tint)}
 .m37hub .btn:disabled{opacity:.5;cursor:default}
+.m37hub .result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;text-align:start}
+.m37hub .result-actions .btn{margin:0}
+.m37hub .q-result .result-actions{justify-content:center}
+.m37hub .result-actions .result-link{background:transparent;border:0;color:var(--gold);text-decoration:underline;text-underline-offset:3px;padding:8px 6px;min-height:44px}
+.m37hub .result-actions .result-link:hover{color:var(--gold-bright)}
+.m37hub button.btn.m37-locked{cursor:default}
+.m37hub button.btn.m37-locked:hover{color:var(--muted);border-color:var(--line)}
 .m37hub .progress-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .m37hub .progress-row .lbl{flex:0 0 200px;font-size:.88rem}
 @media(max-width:560px){.m37hub .progress-row .lbl{flex:0 0 120px}}

@@ -110,7 +110,8 @@ var M37TimedExam = (function(){
       }).join('');
       var pct=Math.round(correct/n*100), stored=settings.finish(pct);if(stored)fallback.delete(settings.key);else fallback.set(settings.key,null);
       var rows=settings.categoryOrder(Object.keys(per)).map(function(k){var v=per[k];return '<div class="progress-row"><span class="lbl">'+esc(settings.categoryName(k))+'</span><span class="p-bar"><span style="display:block;height:100%;width:'+Math.round(v.ok/v.n*100)+'%"></span></span><bdi class="pct">'+ar(v.ok)+' / '+ar(v.n)+'</bdi></div>';}).join('');
-      box.innerHTML='<header class="hmc-result"><div><p class="hmc-kicker">النتيجة'+(automatic?' · الوقت انتهى':'')+'</p><h2 class="hmc-heading" tabindex="-1">'+M37UI.ratio(correct,n)+'</h2><p><bdi dir="ltr">'+M37UI.pct(pct)+'</bdi></p></div>'+control('retry','أعد الاختبار','ghost')+'</header>'+
+      box.innerHTML='<header class="hmc-result"><div><p class="hmc-kicker">النتيجة'+(automatic?' · الوقت انتهى':'')+'</p><h2 class="hmc-heading" tabindex="-1">'+M37UI.ratio(correct,n)+'</h2><p><bdi dir="ltr">'+M37UI.pct(pct)+'</bdi></p></div></header>'+
+        M37UI.resultActions([{href:settings.back,label:'→ '+esc(settings.backLabel)},{label:'أعد الاختبار',ghost:true,attrs:'data-timed-action="retry"'}])+
         '<ul class="hmc-exam-summary" aria-label="تفاصيل النتيجة"><li>صح: '+ar(correct)+'</li><li>خطأ: '+ar(answered-correct)+'</li><li>بدون إجابة: '+ar(n-answered)+'</li></ul>'+
         (!stored?'<p class="hmc-note">الحفظ على الجهاز غير متاح، النتيجة ما اتحفظت.</p>':'')+
         '<details class="timed-breakdown"><summary>'+esc(settings.reportTitle)+'</summary>'+rows+'</details><h3 class="hmc-section-title">مراجعة الإجابات</h3><div class="hmc-review">'+review+'</div>';

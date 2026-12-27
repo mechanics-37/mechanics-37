@@ -265,7 +265,9 @@ function flipCard(){
   document.getElementById("trCardBtns").innerHTML =
     '<button class="btn" onclick="M37Trainer.cardKnow(true)">أعرفه</button>'+
     '<button class="btn ghost" onclick="M37Trainer.cardKnow(false)">لا أعرفه</button>'+
-    '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطَّ</button>';
+    '<button class="btn ghost" onclick="M37Trainer.nextCard()">تخطَّ</button>'+
+    (cardIx>0?'<button class="btn ghost" onclick="M37Trainer.prevCard()">البطاقة السابقة</button>':'')+
+    (cardIx<cardDeck.length-1?'<button class="btn ghost" onclick="M37Trainer.nextCard()">البطاقة التالية</button>':'');
   document.getElementById('trCardBtns').querySelector('button').focus();
 }
 function cardKnow(ok){
@@ -336,7 +338,8 @@ function quizDone(){
   stage('<section><div class="q-result">'+
     '<div class="muted">نتيجتك</div><div class="q-score">'+M37UI.ratio(quizScore,quiz.length)+' ('+M37UI.pct(pct)+')</div>'+
     '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
-    '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startQuiz()">جولة جديدة</button>'+backBtn()+'</div>');
+    M37UI.resultActions([{label:'راجع أخطاءك',attrs:'onclick="M37Trainer.startWeak()"'},{label:'جولة جديدة',ghost:true,attrs:'onclick="M37Trainer.startQuiz()"'}])+
+    '</div></section><div class="tr-row">'+backBtn()+'</div>');
 }
 
 /* ---------- اكتب الأمر ---------- */
@@ -392,7 +395,8 @@ function typeDone(){
   stage('<section><div class="q-result">'+
     '<div class="muted">نتيجتك</div><div class="q-score">'+M37UI.ratio(typeScore,typeList.length)+' ('+M37UI.pct(pct)+')</div>'+
     '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
-    '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startType()">جولة جديدة</button>'+backBtn()+'</div>');
+    M37UI.resultActions([{label:'راجع أخطاءك',attrs:'onclick="M37Trainer.startWeak()"'},{label:'جولة جديدة',ghost:true,attrs:'onclick="M37Trainer.startType()"'}])+
+    '</div></section><div class="tr-row">'+backBtn()+'</div>');
 }
 
 /* ---------- راجع أخطاءك والأوامر المستحقة ---------- */
@@ -518,7 +522,8 @@ function outDone(){
   stage('<section><div class="q-result">'+
     '<div class="muted">نتيجتك</div><div class="q-score">'+M37UI.ratio(outScore,outList.length)+' ('+M37UI.pct(pct)+')</div>'+
     '<div class="tr-ar" style="margin-top:8px">'+verdict(pct)+'</div>'+
-    '</div></section><div class="tr-row"><button class="btn" onclick="M37Trainer.startOut()">جولة جديدة</button>'+backBtn()+'</div>');
+    M37UI.resultActions([{label:'راجع أخطاءك',attrs:'onclick="M37Trainer.startWeak()"'},{label:'جولة جديدة',ghost:true,attrs:'onclick="M37Trainer.startOut()"'}])+
+    '</div></section><div class="tr-row">'+backBtn()+'</div>');
 }
 
 /* ---------- public API + mount ---------- */

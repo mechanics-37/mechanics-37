@@ -1,10 +1,10 @@
 {
-  "version": "20261226165620-3416c82",
+  "version": "20261227195739-de17867",
   "files": [
     {
       "path": "404.html",
       "bytes": 1386,
-      "sha256": "7c1e744347786ad5efd8ddd46508b7f76eb989b5ae33298002950da9734ebbad",
+      "sha256": "66af724c26bba68a5268e58de0b430b31258d0b0a1858bffaf8a45de309d400f",
       "mime": "text/html; charset=utf-8"
     },
     {
@@ -219,8 +219,8 @@
     },
     {
       "path": "css/main.css",
-      "bytes": 69343,
-      "sha256": "be5786c5b2cdba007dcf25bb1ce664d73e1741f3f7d975c9d8b197d203ea70ec",
+      "bytes": 69921,
+      "sha256": "040e7d9660935a0d28160d563218fb5acf727831785936f76e02aa751935bff1",
       "mime": "text/css; charset=utf-8"
     },
     {
@@ -231,8 +231,8 @@
     },
     {
       "path": "data/subjects/engineering-design-2.js",
-      "bytes": 34564,
-      "sha256": "134fd2510e0e281b93d9f0da2d7a90dc634d56693b40ed151e9d5465b94b949a",
+      "bytes": 35161,
+      "sha256": "1620dc27ca77b5bf1d66b8dc47ead18adebd24df96f01aa3e711bfcb678c60ea",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -273,8 +273,8 @@
     },
     {
       "path": "data/subjects/engineering-economics.js",
-      "bytes": 20294,
-      "sha256": "4758047228dffb7bd51c02299ac049e3401261b45e5ee27c005e41c6af9fa496",
+      "bytes": 21191,
+      "sha256": "ade1846f86ef162c58ef7a9d20deaf6ca0f621a11962dfc1c1bcecf53e309237",
       "mime": "text/javascript; charset=utf-8"
     },
     {
@@ -297,14 +297,14 @@
     },
     {
       "path": "data/subjects/heat-mass-transfer/mcq-view.js",
-      "bytes": 18511,
-      "sha256": "7ebc68114fcb68ae189c86ae7e850ef7729a6294e05f59e5543696a1f8200261",
+      "bytes": 18995,
+      "sha256": "67a0bcc28afb988c36b98fe4030ab7d39a4b9247aae465d7f9f2d05555641fd3",
       "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "data/subjects/matlab.js",
-      "bytes": 18796,
-      "sha256": "f027a7835e65a6e0a9817dcb300e84d406e0c8c1744054cbea7ca4a0ce5c8978",
+      "bytes": 18987,
+      "sha256": "04815b2e57c85a36ba171abfbb22da4f0fbb9516dd6aa8d6afbac19739d5ed7d",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -778,7 +778,7 @@
     {
       "path": "index.html",
       "bytes": 7335,
-      "sha256": "eed11627d36d066bdfe8ba08f6425dc870db85216d36e198fe9e90f0a99e264e",
+      "sha256": "b9889ee703508fd10f32208be6c9a038069c0992869d6372c11e61d4fbb85a76",
       "mime": "text/html; charset=utf-8"
     },
     {
@@ -819,14 +819,14 @@
     },
     {
       "path": "js/renderers/exam.js",
-      "bytes": 23984,
-      "sha256": "c52679adfa8b6a996e8696106de933c03f4ba1950351d8b96ea1e34774fba413",
+      "bytes": 24546,
+      "sha256": "3cac610319626a5c753c8a88c5ef3973db36952fcad5bd13e10dbb3322349ba8",
       "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "js/renderers/explanations.js",
-      "bytes": 6586,
-      "sha256": "aaea8a1b1f47bb124a4b9b81873e2cddaee9d1d6d9a6f439d3b23d38a229c345",
+      "bytes": 7204,
+      "sha256": "5494b22a6080c7c349535ac306d0611ed11863df6f5a12f67afe1ac33c3c6560",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -843,14 +843,14 @@
     },
     {
       "path": "js/renderers/timed-exam.js",
-      "bytes": 14568,
-      "sha256": "be3c6da822644fd35b9ae0345251e19df6037c792a68e47f5a58bb355d307af9",
+      "bytes": 14683,
+      "sha256": "bf6b0679d052fff4f14fb24e9ff698a3aa84d51e0c2f696d81601eb7c6bb5f33",
       "mime": "application/javascript; charset=utf-8"
     },
     {
       "path": "js/renderers/trainer.js",
-      "bytes": 28435,
-      "sha256": "926621a1f63b14a2f1bbe6fd365faf269cfe7f11817d6a88ca8b2c69387a7430",
+      "bytes": 28993,
+      "sha256": "61d24e5ebcdcdcd9155ede7de6bbd591ecbc4dcb0459c5bad252208f153388e2",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -952,7 +952,7 @@
     {
       "path": "manifest.json",
       "bytes": 1039,
-      "sha256": "641e39814bd9bec3e9749215bba834255887198574c3cd2472d64650dd43271e",
+      "sha256": "8637d5d4141585ab12179e9cb16e2a97f01ab271ac2cf9275f822de07226b89b",
       "mime": "application/json; charset=utf-8"
     },
     {
@@ -963,8 +963,8 @@
     },
     {
       "path": "version.json",
-      "bytes": 37,
-      "sha256": "e9d8c23292bac2310d8cd0c6cee97b99baf6485ca78d74447e9e93126cb26ac9",
+      "bytes": 36,
+      "sha256": "e7f55765c8da75a2aed887762315a1b13fabbf6a4a9a9d56b356e36115bc3bcf",
       "mime": "application/json; charset=utf-8"
     },
     {

@@ -103,9 +103,15 @@ window.M37_SUBJECT_ENGINEERING_DESIGN_2 = (function(){
     p['S' + key] = {score: (prev && prev.score > st.score0) ? prev.score : st.score0, total: st.total};
     p[key] = true; saveP(p);
     var stageHeading=st.a11y?' role="heading" aria-level="3" tabindex="-1"':'';
-    box.innerHTML = '<div class="q-result"><div class="q-score"'+stageHeading+'>' + M37UI.ratio(st.score,st.qs.length) + '</div><p>' + M37UI.pct(Math.round(st.score / st.qs.length * 100)) + '</p><div style="margin-top:10px">' +
-      (st.wrong.length ? '<button class="btn ed2-redo" type="button">راجع الأخطاء (' + ar(st.wrong.length) + ')</button> ' : '') +
-      '<button class="btn ghost ed2-start" type="button">أعد التدريب</button></div></div>' +
+    var c = cont(m, st.l), acts = [];
+    if (st.part === 'quiz' && c && c.extra && c.extra.length) acts.push({href:'#/engineering-design-2/practice/' + st.m + '/' + st.l + '/extra', label:'الأسئلة الإضافية'});
+    else if (st.l + 1 < m.lessons.length) acts.push({href:'#/engineering-design-2/module/' + st.m + '/lesson/' + (st.l + 2), label:'الدرس التالي'});
+    else acts.push({href:'#/engineering-design-2/fullquiz/' + st.m, label:'اختبار الوحدة'});
+    if (st.wrong.length) acts.push({label:'راجع الأخطاء (' + ar(st.wrong.length) + ')', ghost:true, cls:'ed2-redo'});
+    acts.push({label:'أعد التدريب', ghost:true, cls:'ed2-start'});
+    acts.push({href:'#/engineering-design-2/module/' + st.m + '/lesson/' + (st.l + 1), label:'صفحة الدرس', link:true});
+    box.innerHTML = '<div class="q-result"><div class="q-score"'+stageHeading+'>' + M37UI.ratio(st.score,st.qs.length) + '</div><p>' + M37UI.pct(Math.round(st.score / st.qs.length * 100)) + '</p>' +
+      M37UI.resultActions(acts) + '</div>' +
       '<h3 style="text-align:right;margin-top:14px">مراجعة الإجابات</h3><div class="q-review">' + (st.log || []).map(function(e, n){ return revItem(e.q, e.pick, n); }).join('') + '</div>';
     if(st.a11y)box.querySelector('.q-score').focus();
   }

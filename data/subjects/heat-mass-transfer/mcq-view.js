@@ -130,7 +130,13 @@ window.M37_SUBJECT_HEAT_MASS_TRANSFER = (function(){
       const correct=g.items.filter(q=>s.answers[q[0]]===q[4]).length;
       const answered=Object.keys(s.answers).length;
       const details=g.exam?'<ul class="hmc-exam-summary" aria-label="تفاصيل النتيجة"><li>صح: '+ar(correct)+'</li><li>خطأ: '+ar(answered-correct)+'</li><li>بدون إجابة: '+ar(n-answered)+'</li></ul>':'';
-      return '<header class="hmc-result"><div><p class="hmc-kicker">النتيجة</p><h2 class="hmc-heading" tabindex="-1">'+M37UI.ratio(correct,n)+'</h2></div><button type="button" class="btn ghost" data-hmc-action="retake">'+(g.exam?'امتحان جديد':'أعد المجموعة')+'</button></header>'+details+
+      const acts=[];
+      if(g.exam)acts.push({href:m.id?MODULE(m.id):ROOT,label:m.id?'ارجع لمجموعات المحاضرة '+ar(m.id):'ارجع لكل المحاضرات'});
+      else if(m.groups[g.id])acts.push({href:TOPIC(m.id,g.id+1),label:'المجموعة التالية'});
+      else acts.push({href:LECTURE_EXAM(m.id),label:'امتحان المحاضرة'});
+      acts.push({label:g.exam?'امتحان جديد':'أعد المجموعة',ghost:true,attrs:'data-hmc-action="retake"'});
+      if(!g.exam)acts.push({href:MODULE(m.id),label:'كل المجموعات',link:true});
+      return '<header class="hmc-result"><div><p class="hmc-kicker">النتيجة</p><h2 class="hmc-heading" tabindex="-1">'+M37UI.ratio(correct,n)+'</h2></div></header>'+M37UI.resultActions(acts)+details+
         '<h3 class="hmc-section-title">مراجعة الإجابات</h3><div class="hmc-review">'+g.items.map((q,i)=>{
           const a=s.answers[q[0]], ok=a===q[4];
           return '<details class="hmc-review-item" data-qid="'+q[0]+'"><summary><span class="hmc-review-meta"><span class="hmc-verdict '+(ok?'right':'miss')+'">'+(ok?'صح':a===undefined?'ما جاوبت':'خطأ')+'</span></span>'+en('span',ar(i+1)+'. '+q[2])+'</summary><div class="hmc-review-body"><p class="hmc-review-answer"><strong>الإجابة الصحيحة: </strong>'+en('bdi',ABC[q[4]]+'. '+q[3][q[4]])+'</p>'+(a!==undefined&&!ok?'<p class="hmc-your-answer">إجابتك: '+en('bdi',ABC[a]+'. '+q[3][a])+'</p>':'')+'<p class="hmc-explain">'+prettyArabic(q[5])+'</p><small>المحاضرة '+ar(Number(q[0][1]))+' · الشرائح <bdi dir="ltr">'+esc(q[1])+'</bdi></small></div></details>';

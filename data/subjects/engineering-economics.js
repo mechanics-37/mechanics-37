@@ -94,6 +94,18 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
     });});
   }
   function total(r){return r.reduce(function(n,row){return n+row.questions.length;},0);}
+  /* the next quiz that has questions of this mode: the following set, then the following lecture */
+  function hasMode(x,mode){return x.questions.some(function(q){return q.origin===mode&&!q.reviewOnly;});}
+  function nextRun(m,s,mode){
+    var later=m.sets.slice(m.sets.indexOf(s)+1).find(function(x){return hasMode(x,mode);});
+    if(later)return {lecture:m,set:later};
+    var i=lectures.findIndex(function(x){return x.id===m.id;});
+    for(var n=i+1;n<lectures.length;n++){
+      var set=lectures[n].sets.find(function(x){return hasMode(x,mode);});
+      if(set)return {lecture:lectures[n],set:set};
+    }
+    return null;
+  }
   function options(mid,setId){return '<option value="">كل الاختبارات</option>'+(mid?lectureOptions(mid,setId):'');}
   function lectureOptions(mid,setId){return lesson(mid).sets.map(function(s){return '<option value="'+s.id+'"'+(s.id===setId?' selected':'')+'>'+e(s.title)+'</option>';}).join('');}
   function bankView(m,initialSet,initialMode){
@@ -160,7 +172,10 @@ window.M37_SUBJECT_ENGINEERING_ECONOMICS = (function(){
           root.querySelector('#ec-start').addEventListener('click',restart);
         }
         function done(){
-          root.innerHTML='<div class="q-result"><h2 class="q-score">النتيجة: '+M37UI.ratio(right,total)+'</h2><p>'+M37UI.pct(Math.round(100*right/total))+'</p><button id="ec-retry" type="button" class="btn">أعد الاختبار</button></div>'+
+          var next=nextRun(m,s,mode);
+          var acts=next?[{href:runPath(next.lecture,next.set,mode),label:'الاختبار التالي · '+en(next.set.title)}]:[{href:path(m),label:'ارجع لمحاضرة '+ar(m.id)}];
+          acts.push({label:'أعد الاختبار',ghost:true,attrs:'id="ec-retry"'});
+          root.innerHTML='<div class="q-result"><h2 class="q-score">النتيجة: '+M37UI.ratio(right,total)+'</h2><p>'+M37UI.pct(Math.round(100*right/total))+'</p>'+M37UI.resultActions(acts)+'</div>'+
             (misses.length?'<details class="ed2-bank-lesson"><summary>راجع الأسئلة التي أخطأت فيها · '+badge(misses.length)+'</summary>'+misses.map(question).join('')+'</details>':'');
           focus(root.querySelector('h2'));root.querySelector('#ec-retry').addEventListener('click',restart);
         }
