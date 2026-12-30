@@ -9,16 +9,8 @@ window.M37_SUBJECT_VIBRATIONS = (function(){
   var offlineReady;
   function prepareOffline(){
     if(!offlineReady)offlineReady=new Promise(function(resolve){
-      var sw=navigator.serviceWorker;
-      if(!sw){resolve(false);return;}
-      var root=new URL('./',document.baseURI), worker=new URL('vibrations-offline.js',root);
-      worker.searchParams.set('v',window.M37_VERSION);
-      var timer=setTimeout(function(){finish(false);},8000);
-      function finish(ready){clearTimeout(timer);sw.removeEventListener('controllerchange',controlled);resolve(ready);}
-      function controlled(){if(sw.controller?.scriptURL===worker.href)finish(true);}
-      sw.addEventListener('controllerchange',controlled);
-      sw.register(worker.href,{scope:root.href}).then(controlled,function(){finish(false);});
-      controlled();
+      if(!window.M37Offline){resolve(false);return;}
+      window.M37Offline.ready().then(resolve,function(){resolve(false);});
     });
     return offlineReady;
   }

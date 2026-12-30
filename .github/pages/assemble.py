@@ -28,7 +28,7 @@ def build(source):
     mapping = json.loads((CONTROL/'current-map.json').read_text())
     need(mapping['base_path']==PROJECT, 'wrong project scope')
     rows = mapping['files']
-    need(len(rows)==len({x['path'] for x in rows})==162, 'expected 162 unique public paths')
+    need(len(rows)==len({x['path'] for x in rows})==163, 'expected 163 unique public paths')
     modes = {}
     for row in subprocess.check_output(['git','-C',str(source),'ls-files','-sz']).split(b'\0'):
         if row:
@@ -73,6 +73,14 @@ def build(source):
                 data=text.encode()
         outputs[name] = (data, row['mime'])
     need(sum('heat_redirect' in x for x in rows)==16, 'wrong Heat redirect count')
+    # The site worker carries the exact list of public files it fills in for offline use,
+    # taken from this map so it can never drift from what is published.
+    offline_mark=b'/*@OFFLINE_CONTENT@*/'
+    data,mime=outputs['sw.js']
+    need(data.count(offline_mark)==1, 'expected one offline content marker in sw.js')
+    offline=[n for n in sorted(outputs) if n not in ('sw.js','version.json') and not n.startswith('data/subjects/vibrations/audio/')]
+    need(len(offline)==len(outputs)-8, 'unexpected offline list length')
+    outputs['sw.js']=(data.replace(offline_mark, ','.join(json.dumps(n) for n in offline).encode()), mime)
     need(CLOCK_FILES <= set(outputs), 'missing release metadata')
     receipt = {'version':version,'files':[{'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'mime':mime} for name,(data,mime) in sorted(outputs.items())]}
     return outputs, receipt
