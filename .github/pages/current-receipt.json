@@ -1,16 +1,16 @@
 {
-  "version": "20261227195739-de17867",
+  "version": "20261230081500-ac239de",
   "files": [
     {
       "path": "404.html",
       "bytes": 1386,
-      "sha256": "66af724c26bba68a5268e58de0b430b31258d0b0a1858bffaf8a45de309d400f",
+      "sha256": "690eff129867385ad623aea729ca6d29d581c0d73ea80ba7f35ebca89bb99529",
       "mime": "text/html; charset=utf-8"
     },
     {
       "path": "README.md",
-      "bytes": 4619,
-      "sha256": "04e5fc80177dff47908a12fd1919d177d5703f4ca5cbe78149727cd2140470ad",
+      "bytes": 5631,
+      "sha256": "45c2bd315c557a4a51e12907982be6e77b63aeaf452ded797cb1924c5b79bc21",
       "mime": "text/markdown; charset=utf-8"
     },
     {
@@ -399,8 +399,8 @@
     },
     {
       "path": "data/subjects/vibrations/course.js",
-      "bytes": 13071,
-      "sha256": "d4ec2c2175bcbfb8cfb0416c041d50e8b850f6950a1598b0eebb454e911f4124",
+      "bytes": 12537,
+      "sha256": "76b725d231fbaa76295996b2dfc3e8fa08392adda5750f0e71f4da9a18bb6619",
       "mime": "text/javascript; charset=utf-8"
     },
     {
@@ -777,8 +777,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 7335,
-      "sha256": "b9889ee703508fd10f32208be6c9a038069c0992869d6372c11e61d4fbb85a76",
+      "bytes": 7398,
+      "sha256": "8bb02440593d934e22a81397ee72b4672c62a767e259c8a67ad24f820f5c5d5a",
       "mime": "text/html; charset=utf-8"
     },
     {
@@ -797,6 +797,12 @@
       "path": "js/course-loader.js",
       "bytes": 6762,
       "sha256": "18a1dba08f680688216610089e4a6328a2c253ff72d2e1497a2d441889aeef66",
+      "mime": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "js/offline.js",
+      "bytes": 2132,
+      "sha256": "7e6409798357f0ab0d06f2b19a51ea50867b8d237e80deeff0cf577eedd153cf",
       "mime": "application/javascript; charset=utf-8"
     },
     {
@@ -952,7 +958,7 @@
     {
       "path": "manifest.json",
       "bytes": 1039,
-      "sha256": "8637d5d4141585ab12179e9cb16e2a97f01ab271ac2cf9275f822de07226b89b",
+      "sha256": "d88afa6b76c9a124836fe4ad34b55c919a331a06923c46486e93b23a78c9d755",
       "mime": "application/json; charset=utf-8"
     },
     {
@@ -962,16 +968,16 @@
       "mime": "text/html; charset=utf-8"
     },
     {
-      "path": "version.json",
-      "bytes": 36,
-      "sha256": "e7f55765c8da75a2aed887762315a1b13fabbf6a4a9a9d56b356e36115bc3bcf",
-      "mime": "application/json; charset=utf-8"
+      "path": "sw.js",
+      "bytes": 12867,
+      "sha256": "41e256e1641f03c782078912af3ef115392df9af09584b4d85850362de590528",
+      "mime": "text/javascript; charset=utf-8"
     },
     {
-      "path": "vibrations-offline.js",
-      "bytes": 4497,
-      "sha256": "dd87b827a3812d492c5e8cd0d276148bb063f567fbe714b5b687e5cd848a8960",
-      "mime": "text/javascript; charset=utf-8"
+      "path": "version.json",
+      "bytes": 38,
+      "sha256": "9730412316aabac32e815e8e5e852477464c6bc7e817738abc29a6a1a76b23d3",
+      "mime": "application/json; charset=utf-8"
     }
   ]
 }
