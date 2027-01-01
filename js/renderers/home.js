@@ -214,7 +214,7 @@ function initHome(){
 
   /* ---- Finals countdown badge (top bar): whole-day count, refreshed while the app stays open ---- */
   var finalDay = new Date(2027, 0, 23);
-  var alternateDay = new Date(2027, 2, 14);
+  var alternateDay = new Date(2027, 2, 21);
   function updateBadge(){
     var b = document.getElementById("count-badge");
     if (!b) return;
